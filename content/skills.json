@@ -1,0 +1,49 @@
+[
+  {
+    "id": "software",
+    "label": "Software",
+    "items": [
+      { "name": "Canva", "level": "Mahir" },
+      { "name": "Figma", "level": "Dasar" },
+      { "name": "Adobe Illustrator", "level": "Dasar" },
+      { "name": "Microsoft Excel" },
+      { "name": "Google Sheets" }
+    ]
+  },
+  {
+    "id": "hard",
+    "label": "Hard Skills",
+    "items": [
+      { "name": "Graphic Design" },
+      { "name": "Social Media Design" },
+      { "name": "Visual Communication" },
+      { "name": "Layout Design" },
+      { "name": "Typography" },
+      { "name": "Color Theory" },
+      { "name": "Visual Hierarchy" },
+      { "name": "Copywriting" },
+      { "name": "Content Planning" }
+    ]
+  },
+  {
+    "id": "soft",
+    "label": "Soft Skills",
+    "items": [
+      { "name": "Creativity" },
+      { "name": "Attention to Detail" },
+      { "name": "Communication" },
+      { "name": "Teamwork" },
+      { "name": "Time Management" },
+      { "name": "Adaptability" },
+      { "name": "Planning" }
+    ]
+  },
+  {
+    "id": "languages",
+    "label": "Bahasa",
+    "items": [
+      { "name": "Indonesia", "level": "Profesional" },
+      { "name": "Inggris", "level": "Dasar" }
+    ]
+  }
+]

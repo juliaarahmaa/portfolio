@@ -1,0 +1,4 @@
+- Dislikes "AI slop" output — generic-looking UI patterns (uniform rounded card grids, pill everything, soft gradient washes, blanket scroll reveals) and AI-ish typography/writing. Wants a distinctive, intentional design direction instead. Confidence: 0.85
+- Communicates in Indonesian and expects replies in Indonesian. Confidence: 0.7
+- Wants UI motion to be smooth and subtle ("smooth dan tidak aneh") — dislikes jarring or gimmicky animations. Confidence: 0.55
+- Prefers mobile nav menus to behave as overlays — opening the hamburger menu must not push/shift the page content down. Confidence: 0.6

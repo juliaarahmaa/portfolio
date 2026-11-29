@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ybm-brilian",
+    "organization": "YBM BRILiaN RO Banten (BRI)",
+    "period": "Feb 2023 - Mar 2026",
+    "summary": "Menangani desain publikasi dan konten sosial media untuk program ZIS, Kurban, edukasi keislaman, dan Bright Scholarship.",
+    "categories": ["Campaign Sosial", "Edukasi", "Dokumentasi"],
+    "roles": [
+      {
+        "title": "Social Media & Content Coordinator",
+        "period": "Feb 2026 - Mar 2026",
+        "points": [
+          "Menyusun ±90 topik konten Ramadan 1447 H dengan lima content pillar: educational, entertainment, interaction, promotional, emotional.",
+          "Melakukan riset referensi, menulis hook dan copywriting, lalu mendesain konten di Canva.",
+          "Mengelola content calendar di Google Sheets serta mengatur publikasi.",
+          "Memantau performa lewat Instagram Insights; tayangan Reels dan postingan naik +42% dibanding bulan sebelumnya."
+        ]
+      },
+      {
+        "title": "Tim Media dan Desain",
+        "period": "Feb 2023 - Mar 2026",
+        "points": [
+          "Membuat desain publikasi untuk campaign Zakat, Infak, Sedekah, dan Kurban.",
+          "Mengolah materi kegiatan sosial dan edukasi keislaman menjadi konten visual.",
+          "Menulis copywriting dan caption pendamping publikasi."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hmj-agribisnis",
+    "organization": "HMJ Agribisnis UIN Jakarta",
+    "period": "Feb 2024 - Feb 2025",
+    "summary": "Membuat konten edukasi, ucapan, dan publikasi kegiatan organisasi sesuai design guideline.",
+    "categories": ["Edukasi", "Event & Komunitas"],
+    "roles": [
+      {
+        "title": "Staf Divisi Kreatif, Departemen Kominfo",
+        "period": "Feb 2024 - Feb 2025",
+        "points": [
+          "Mengolah materi agribisnis dan pertanian menjadi visual yang mudah dipahami.",
+          "Mengatur tata letak, elemen visual, dan komposisi konten.",
+          "Membuat materi ucapan hari besar dan kelulusan sesuai design guideline.",
+          "Mendesain publikasi kegiatan organisasi, termasuk kebutuhan publikasi mendadak."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gdgoc",
+    "organization": "Google Developer Groups on Campus UIN Jakarta",
+    "period": "Okt 2023 - Jul 2025",
+    "summary": "Memimpin tim kreatif untuk materi visual rangkaian acara dan perlengkapan event.",
+    "categories": ["Event & Komunitas", "Merchandise & Cetak", "Edukasi"],
+    "roles": [
+      {
+        "title": "Head of Media Creative",
+        "period": "Okt 2023 - Jul 2025",
+        "points": [
+          "Memimpin tim kreatif dalam produksi materi visual.",
+          "Menyiapkan feed, reels, live report, flyer, dan banner untuk Webinar, TechTalk, UI/UX Class, dan AI Class.",
+          "Mendesain perlengkapan event: lanyard, ID card, dan name tag.",
+          "Membuat sistem request desain lewat Google Sheets dan content calendar agar kebutuhan publikasi antar divisi lebih terstruktur."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bright-scholarship",
+    "organization": "Bright Scholarship UIN Jakarta",
+    "period": "Mei 2023 - Jun 2025",
+    "summary": "Mengelola desain feed, story, template publikasi, merchandise, dan yearbook digital.",
+    "categories": ["Campaign Sosial", "Edukasi", "Merchandise & Cetak", "Dokumentasi"],
+    "roles": [
+      {
+        "title": "Staf Digital Media Creative",
+        "period": "Mei 2023 - Jun 2025",
+        "points": [
+          "Mendesain feed, cover feed, cover highlight, dan story Instagram.",
+          "Membuat template live report dan brosur.",
+          "Merancang merchandise mousepad dan yearbook digital Bright Scholarship Batch 8."
+        ]
+      }
+    ]
+  }
+]

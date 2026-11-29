@@ -1,0 +1,4 @@
+allowBuilds:
+  antislop: false
+  sharp: false
+  unrs-resolver: false

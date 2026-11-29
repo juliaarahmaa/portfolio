@@ -1,0 +1,23 @@
+[
+  {
+    "id": "awardee-kontribusi-teraktif",
+    "title": "Awardee Kontribusi Teraktif",
+    "meta": "YBM BRILiaN RO Banten - Desember 2024",
+    "description": "Penghargaan atas keaktifan dan kontribusi di program Bright Scholarship YBM BRILiaN lewat desain publikasi, konten sosial media, video, dan live report.",
+    "variant": "award"
+  },
+  {
+    "id": "publikasi-ilmiah",
+    "title": "Publikasi Artikel Ilmiah",
+    "meta": "Jurnal Agribisnis Terpadu - Desember 2024",
+    "description": "\"Analisis Bibliometrik Ekonomi Sirkular: Strategi Mendukung Keberlanjutan Pembangunan Pertanian\" (bersama tim penulis), 9 sitasi di Google Scholar.",
+    "variant": "paper"
+  },
+  {
+    "id": "cum-laude",
+    "title": "Cum Laude",
+    "meta": "S1 Agribisnis - IPK 3,84",
+    "description": "Menyelesaikan studi S1 Agribisnis di UIN Syarif Hidayatullah Jakarta dengan IPK 3,84 dan predikat Cum Laude.",
+    "variant": "laude"
+  }
+]
