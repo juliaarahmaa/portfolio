@@ -12,8 +12,25 @@
     "Mendesain yearbook digital sebagai dokumentasi dan kenang-kenangan."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/merchandise-mousepad-yearbook-1.webp",
+      "alt": "Mousepad biru Bright Scholarship di meja kerja"
+    },
+    {
+      "src": "/merchandise-mousepad-yearbook-2.webp",
+      "alt": "Ilustrasi anggota untuk merchandise"
+    },
+    {
+      "src": "/merchandise-mousepad-yearbook-3.webp",
+      "alt": "Halaman perjalanan angkatan di buku tahunan"
+    },
+    {
+      "src": "/merchandise-mousepad-yearbook-4.webp",
+      "alt": "Kolase kegiatan tahun 2023"
+    }
+  ],
+  "cover": "/merchandise-mousepad-yearbook.webp",
   "featured": false,
   "order": 11
 }

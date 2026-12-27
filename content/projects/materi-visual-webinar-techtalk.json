@@ -12,8 +12,21 @@
     "Menyiapkan feed, reels, live report, flyer, dan banner acara."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/materi-visual-webinar-techtalk-1.webp",
+      "alt": "Poster Tech Talk dengan pembicara"
+    },
+    {
+      "src": "/materi-visual-webinar-techtalk-2.webp",
+      "alt": "Tech Talk AI dan machine learning"
+    },
+    {
+      "src": "/materi-visual-webinar-techtalk-3.webp",
+      "alt": "Banner Tech Talk Android"
+    }
+  ],
+  "cover": "/materi-visual-webinar-techtalk.webp",
   "featured": true,
   "order": 12
 }

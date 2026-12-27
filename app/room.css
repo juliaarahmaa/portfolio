@@ -1,0 +1,1576 @@
+.room {
+  font-family: var(--system);
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  position: relative;
+  background: var(--color-ink);
+  isolation: isolate;
+}
+.stage {
+  /* Trim only the outer margin so the shelf and desk remain in frame. */
+  width: clamp(100%, 177.68dvh, 120vw);
+  height: clamp(100%, 56.28vw, 105dvh);
+  position: absolute;
+  container-type: size;
+  transition: transform 0.76s var(--turn);
+}
+@media (min-aspect-ratio: 18/10) {
+  .stage {
+    top: -0.6%;
+    height: clamp(100.6%, 56.28vw, 105dvh);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/4) {
+  .stage {
+    width: 125%;
+  }
+}
+.stage picture,
+.stage img,
+.stage canvas,
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.stage img {
+  transition: filter 0.6s;
+}
+[data-night="true"] .stage img {
+  filter: brightness(0.55);
+}
+.dust i {
+  position: absolute;
+  background: var(--color-page);
+  border-radius: 50%;
+  width: 2px;
+  height: 2px;
+  box-shadow: 0 0 4px var(--color-paper);
+  animation: float 14s infinite linear;
+  opacity: 0;
+}
+.room[data-open] .dust i {
+  animation-play-state: paused;
+}
+@keyframes float {
+  0% {
+    opacity: 0;
+    transform: translate(-1vw, 4vh);
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4vw, -6vh);
+  }
+}
+.spot {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--edge);
+  outline-offset: -4px;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--color-page);
+  background: radial-gradient(var(--color-page) 22%, var(--shade) 25%);
+  box-shadow: 0 0 0 5px var(--line);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.24s,
+    transform 0.24s;
+}
+.spot:is(:focus-visible, :hover)::after {
+  opacity: 1;
+  transform: scale(1);
+}
+.spot:focus-visible {
+  outline-color: var(--color-page);
+  box-shadow: inset 0 0 0 6px var(--shade);
+}
+.display {
+  position: absolute;
+  overflow: clip;
+  border-radius: 0.76cqw;
+  background:
+    linear-gradient(transparent, var(--display-dim) 34%, var(--display-wash) 70%),
+    center/cover url("/senja.webp");
+  box-shadow:
+    inset 0 0 0 1px var(--shade),
+    inset 0 0 12px var(--line);
+  isolation: isolate;
+  color: var(--color-page);
+  transition: opacity 0.34s var(--turn);
+}
+.monitor > *,
+.dock {
+  transition: opacity 0.26s var(--turn);
+}
+.room[data-open] .monitor > *,
+.room[data-open] .dock {
+  opacity: 0;
+}
+.display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, var(--screen-glint), transparent 28%);
+}
+.room[data-open="karya"] .display {
+  opacity: 0;
+  transition-delay: 0.32s;
+}
+.spot.monitor {
+  inset: 0;
+  flex-direction: column;
+  gap: 0.64cqw;
+  padding-bottom: 1.7cqw;
+  text-shadow: 0 2px 9px var(--shade);
+}
+.monitor h1 {
+  font-size: 3.85cqw;
+  font-weight: 500;
+  line-height: 1.12;
+}
+.monitor p {
+  font-size: 1.03cqw;
+  letter-spacing: 0.015em;
+}
+.monitor::after {
+  display: none;
+}
+.screen-clock {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+  font: 500 max(10px, 0.76cqw) var(--system);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px var(--shade);
+}
+.dock {
+  position: absolute;
+  bottom: 4%;
+  width: 65%;
+  left: 17.5%;
+  display: flex;
+  justify-content: center;
+}
+.dock a {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 44px;
+  outline-color: var(--color-paper);
+}
+.dock .folder-icon {
+  width: 2.35cqw;
+  box-shadow: 0 2px 5px var(--shade);
+  transition: transform 0.23s var(--turn);
+}
+.dock .folder-icon::after {
+  box-shadow: 0 -3px 0 -1px var(--color-page);
+}
+.dock a:is(:hover, :focus-visible) .folder-icon {
+  transform: translateY(-4px);
+}
+.dock a:nth-child(2),
+.folders button:nth-child(2) {
+  --tab: var(--folder-sage);
+}
+.dock a:nth-child(3),
+.folders button:nth-child(3) {
+  --tab: var(--folder-rose);
+}
+.dock a:nth-child(4),
+.folders button:nth-child(4) {
+  --tab: var(--folder-blue);
+}
+.dock a:nth-child(5),
+.folders button:nth-child(5) {
+  --tab: var(--folder-honey);
+}
+.dock a:nth-child(6),
+.folders button:nth-child(6) {
+  --tab: var(--folder-clay);
+}
+[data-to="karya"] {
+  left: 29.7%;
+  top: 22.3%;
+  width: 39.9%;
+  height: 43.4%;
+}
+[data-to="pendidikan"] {
+  left: 64%;
+  top: 1%;
+  width: 14.5%;
+  height: 11%;
+}
+[data-to="sertifikasi"] {
+  left: 50%;
+  top: 0%;
+  width: 14%;
+  height: 13%;
+}
+[data-to="pencapaian"] {
+  left: 78.6%;
+  top: 0%;
+  width: 5%;
+  height: 12%;
+}
+[data-to="pengalaman"] {
+  left: 70.8%;
+  top: 20.6%;
+  width: 21.8%;
+  height: 31.7%;
+}
+[data-to="skill"] {
+  left: 23%;
+  top: 54%;
+  width: 6.3%;
+  height: 18%;
+}
+[data-to="tentang"] {
+  left: 16%;
+  top: 75.6%;
+  width: 16.4%;
+  height: 18%;
+}
+[data-to="kontak"] {
+  left: 71%;
+  top: 57%;
+  width: 14%;
+  height: 16%;
+}
+[data-to="cv"] {
+  left: 74%;
+  top: 75%;
+  width: 26%;
+  height: 21%;
+}
+.lamp {
+  left: 17%;
+  top: 40%;
+  width: 12.4%;
+  height: 10%;
+}
+.keys {
+  left: 34.5%;
+  top: 79%;
+  width: 31%;
+  height: 9%;
+}
+.window {
+  left: 0%;
+  top: 0%;
+  width: 17%;
+  height: 63%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    width: clamp(100%, 56.26dvh, 117vw);
+    height: clamp(100%, 177.74vw, 106dvh);
+  }
+  .display {
+    border-radius: 1.4cqw;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 96%,
+      13% 94%,
+      13% 91%,
+      11% 82%,
+      9% 79%,
+      5% 78%,
+      0 78%
+    );
+  }
+  .spot.monitor {
+    gap: 1.5cqw;
+    padding-bottom: 4.2cqw;
+  }
+  .monitor h1 {
+    font-size: 7.85cqw;
+  }
+  .monitor p {
+    font-size: 2.72cqw;
+    letter-spacing: 0;
+  }
+  .screen-clock {
+    font-size: 2.4cqw;
+  }
+  .dock {
+    width: 80%;
+    left: 14%;
+  }
+  .dock .folder-icon {
+    width: 5.35cqw;
+  }
+  [data-to="karya"] {
+    left: 10.6%;
+    top: 34%;
+    width: 78.7%;
+    height: 26.3%;
+  }
+  [data-to="pendidikan"] {
+    left: 55.5%;
+    top: 4%;
+    width: 20.5%;
+    height: 7%;
+  }
+  [data-to="sertifikasi"] {
+    left: 35%;
+    top: 3%;
+    width: 20.5%;
+    height: 9%;
+  }
+  [data-to="pencapaian"] {
+    left: 76%;
+    top: 4%;
+    width: 9%;
+    height: 7%;
+  }
+  [data-to="pengalaman"] {
+    left: 44%;
+    top: 15%;
+    width: 43%;
+    height: 16.5%;
+  }
+  [data-to="skill"] {
+    left: 11%;
+    top: 61%;
+    width: 13%;
+    height: 9%;
+  }
+  [data-to="tentang"] {
+    left: 28%;
+    top: 76%;
+    width: 30%;
+    height: 14%;
+  }
+  [data-to="kontak"] {
+    left: 74%;
+    top: 61%;
+    width: 25%;
+    height: 10%;
+  }
+  [data-to="cv"] {
+    left: 61%;
+    top: 76%;
+    width: 38%;
+    height: 14%;
+  }
+  .lamp {
+    left: 0%;
+    top: 54%;
+    width: 22%;
+    height: 6%;
+  }
+  .keys {
+    left: 23%;
+    top: 69%;
+    width: 48%;
+    height: 6%;
+  }
+  .window {
+    left: 0%;
+    top: 0%;
+    width: 27%;
+    height: 33%;
+  }
+}
+.round {
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--space-m));
+  right: var(--space-m);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-page);
+  background: var(--shade);
+  outline-color: var(--color-paper);
+}
+.round:hover {
+  background: var(--color-ink);
+}
+.room[data-open] .stage {
+  transform: var(--camera);
+}
+.viewer {
+  font-family: var(--font-body);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  overflow: clip;
+  color: var(--color-ink);
+}
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+.viewer::backdrop {
+  background: var(--veil);
+  animation: dim 0.5s both;
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.viewer[data-closing="true"]::backdrop {
+  animation: undim 0.38s both;
+}
+@keyframes undim {
+  to {
+    opacity: 0;
+  }
+}
+.viewer[data-closing="true"] > * {
+  animation: putdown 0.34s both;
+  pointer-events: none;
+}
+@keyframes putdown {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+  }
+}
+.panel {
+  width: min(92vw, 42rem);
+  max-height: calc(100dvh - 9rem);
+  overflow: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  box-shadow: var(--lift);
+  background: var(--color-paper);
+  padding: var(--gutter);
+  border-radius: var(--edge);
+  animation: pickup 0.55s 0.23s var(--turn) both;
+}
+@keyframes pickup {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateY(6vh) rotateX(15deg) scale(0.76);
+  }
+}
+.panel h2 {
+  margin-bottom: var(--space-m);
+}
+.panel footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  margin-top: var(--space-l);
+  border-top: 1px solid var(--line);
+}
+@media (max-height: 520px) {
+  .panel {
+    max-height: 94dvh;
+    width: min(78vw, 42rem);
+  }
+  .round {
+    top: var(--space-xs);
+    right: var(--space-xs);
+  }
+}
+
+/* The monitor becomes the frame of the desktop. */
+.panel.karya {
+  width: min(92vw, 1150px);
+  height: min(79dvh, 720px);
+  max-height: calc(100dvh - 9rem);
+  padding: 0;
+  border: 5px solid var(--color-ink);
+  outline: 2px solid var(--color-accent);
+  border-radius: var(--curve);
+  background: var(--forest);
+  color: var(--color-paper);
+  animation: screen 0.46s 0.37s both var(--turn);
+}
+@keyframes screen {
+  from {
+    opacity: 0;
+    transform: scale(0.89);
+  }
+}
+.desktop {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background:
+    linear-gradient(var(--display-dim), var(--display-wash)),
+    center/cover url("/senja.webp");
+}
+.desktop header,
+.filebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-m);
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-size: 0.86rem;
+  background: var(--color-ink);
+}
+.desktop header a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-align: right;
+}
+.desktop header a:hover {
+  text-decoration: underline;
+}
+.folders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: space-evenly;
+  justify-items: center;
+  max-width: 52rem;
+  width: 100%;
+  margin: auto;
+  height: 100%;
+  overflow: auto;
+  padding: var(--space-l) 0;
+  row-gap: var(--space-m);
+}
+.folders button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--space-s);
+  font-size: clamp(0.82rem, 1.2vw, 1rem);
+  text-shadow: 0 1px 3px var(--color-ink);
+  padding: var(--space-s);
+  outline-color: var(--color-paper);
+}
+.folder-icon {
+  position: relative;
+  width: clamp(58px, 9vw, 96px);
+  aspect-ratio: 1.4;
+  background: var(--tab, var(--color-accent));
+  border-radius: var(--edge);
+  box-shadow: 0 7px 12px var(--line);
+  isolation: isolate;
+}
+.folder-icon::before,
+.folder-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10%;
+  width: 45%;
+  height: 18%;
+  border-radius: 4px 6px 0 0;
+  background: inherit;
+}
+.folder-icon::after {
+  top: 17%;
+  width: 100%;
+  height: 83%;
+  background: linear-gradient(
+    color-mix(in srgb, var(--tab, var(--color-accent)), var(--color-page) 48%),
+    var(--tab, var(--color-accent))
+  );
+  border-radius: var(--edge);
+  box-shadow: 0 -6px 0 -2px var(--color-page);
+  transform-origin: bottom;
+  transition: transform 0.3s var(--turn);
+}
+.folders button:is(:hover, :focus-visible) i::after {
+  transform: perspective(250px) rotateX(-35deg);
+}
+.files {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.filebar {
+  background: var(--color-page);
+  padding: 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.filebar small {
+  margin-left: auto;
+  padding-right: var(--space-xs);
+  white-space: nowrap;
+}
+
+.files .prints {
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-l);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  align-content: start;
+  align-items: start;
+  animation: dim 0.28s both;
+}
+.files .print {
+  align-self: start;
+}
+.files .print:has(> span:first-child) {
+  align-self: center;
+}
+@media (max-width: 620px) {
+  .desktop header {
+    font-size: 0.75rem;
+    padding: 0 var(--space-s);
+  }
+  .folders {
+    grid-template-columns: 1fr 1fr;
+  }
+  .files .prints {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-s);
+    gap: var(--space-m);
+  }
+  .files .print {
+    font-size: 0.82rem;
+  }
+}
+@media (max-height: 520px) {
+  .panel.karya {
+    width: 78vw;
+    height: 92dvh;
+    max-height: 92dvh;
+  }
+  .folders {
+    padding: 0.5rem;
+  }
+  .folders i {
+    width: 42px;
+  }
+  .folders button {
+    gap: 0.35rem;
+  }
+  .folders {
+    align-content: start;
+  }
+}
+
+/* The back of the leather cover carries the mounted photograph. */
+.panel.tentang {
+  --backing:
+    0 0 0 1px var(--line), 0 2px 0 var(--color-accent), 0 4px 0 var(--color-paper),
+    0 5px 0 var(--color-muted), 0 7px 0 var(--color-accent), 0 8px 0 var(--black-cherry),
+    0 0 0 6px var(--leather), 0 5px 0 6px var(--black-cherry), var(--lift);
+  --flecks: repeating-linear-gradient(102deg, var(--paper-grain) 0 1px, transparent 1px 4px);
+  --opening: 1.04s 0.35s cubic-bezier(0.39, 0.05, 0.24, 0.99);
+  width: min(96vw, 62rem);
+  max-height: calc(100dvh - 7.6rem);
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  padding: var(--space-m);
+  animation: liftBook 1.36s var(--turn) both;
+}
+@keyframes liftBook {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) translate(-36%, 25%) rotateX(48deg) rotateZ(-9deg) scale(0.35);
+  }
+  28% {
+    opacity: 1;
+    transform: perspective(1600px) translateX(-23%) rotateX(9deg) rotateZ(-3deg) scale(0.86);
+  }
+  100% {
+    transform: perspective(1600px) translateX(0) rotateX(0) rotateZ(0) scale(1);
+  }
+}
+.journal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: var(--color-ink);
+  position: relative;
+  perspective: 2100px;
+  isolation: isolate;
+}
+.photo-page,
+.leaf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-paper);
+  padding: clamp(var(--space-xl), 3.7vw, 3.5rem);
+  box-shadow: var(--backing);
+}
+.photo-page {
+  z-index: 1;
+  position: relative;
+  border-radius: var(--curve) 0 0 var(--curve);
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--paper-light),
+      transparent 32%,
+      transparent 77%,
+      var(--line) 97%,
+      var(--paper-shadow)
+    ),
+    var(--flecks);
+  transform-origin: right;
+  backface-visibility: hidden;
+  transform: rotateY(0);
+  transition: transform var(--opening);
+}
+.leaf {
+  position: relative;
+  align-items: stretch;
+  border-radius: 0 var(--curve) var(--curve) 0;
+  background-image:
+    linear-gradient(
+      90deg,
+      var(--paper-shadow),
+      var(--line) 1.5%,
+      transparent 9%,
+      var(--paper-light) 32%,
+      transparent
+    ),
+    var(--flecks);
+}
+.leaf::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 8%;
+  width: 1.28rem;
+  height: 3.25rem;
+  background: linear-gradient(
+    90deg,
+    var(--leather),
+    var(--ribbon) 20%,
+    var(--ribbon) 82%,
+    var(--leather)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+.leaf h2 {
+  font-size: clamp(2.2rem, 3.5vw, 3.3rem);
+  margin-bottom: var(--space-l);
+}
+.leaf p {
+  font-size: clamp(0.91rem, 1.18vw, 1.03rem);
+  text-align: justify;
+  line-height: 1.65;
+  hyphens: auto;
+  text-wrap: wrap;
+}
+.leaf p + p {
+  margin-top: 0.88em;
+}
+.photo-page figcaption {
+  font: 500 1.4rem var(--font-display);
+  margin-top: var(--space-l);
+  transform: rotate(-2deg);
+}
+.binding {
+  position: absolute;
+  z-index: 2;
+  inset: -5px -5px -5px 50%;
+  border-radius: 0 var(--curve) var(--curve) 0;
+  background:
+    repeating-linear-gradient(44deg, var(--paper-grain) 0 1px, transparent 1px 3px),
+    linear-gradient(
+      90deg,
+      var(--black-cherry),
+      var(--leather) 3%,
+      var(--black-cherry) 5%,
+      var(--leather) 8%,
+      var(--ribbon) 72%,
+      var(--leather)
+    );
+  border: 2px solid var(--black-cherry);
+  color: var(--gilding);
+  text-align: center;
+  font: 500 clamp(2rem, 3.2vw, 3rem) var(--font-display);
+  box-shadow:
+    inset 0 0 26px var(--shade),
+    var(--lift);
+  outline: 3px double var(--gilding);
+  outline-offset: -1.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-l);
+  backface-visibility: hidden;
+  transform-origin: left;
+  pointer-events: none;
+  transform: rotateY(-180deg);
+  transition: transform var(--opening);
+}
+.binding svg {
+  width: 28%;
+}
+@starting-style {
+  .binding {
+    transform: rotateY(0);
+  }
+  .photo-page {
+    transform: rotateY(180deg);
+  }
+}
+.viewer[data-closing="true"] .tentang {
+  --opening: 0.47s 0s cubic-bezier(0.43, 0.17, 0.67, 0.96);
+  animation: lowerBook 0.65s both;
+}
+.viewer[data-closing="true"] .binding {
+  transform: rotateY(0deg);
+}
+.viewer[data-closing="true"] .photo-page {
+  transform: rotateY(180deg);
+}
+@keyframes lowerBook {
+  60% {
+    opacity: 1;
+    transform: translateX(-20%) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-26%, 18%) scale(0.56);
+  }
+}
+.portrait {
+  display: block;
+  cursor: zoom-in;
+  background: var(--color-page);
+  padding: 8px 8px var(--space-l);
+  box-shadow: 0 5px 15px var(--line);
+  transform: rotate(-3deg);
+  width: min(100%, 41dvh, 360px);
+  transition: transform 0.35s var(--turn);
+}
+.portrait span {
+  display: block;
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1.08;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 74%;
+}
+.portrait:is(:hover, :focus-visible) {
+  transform: rotate(0deg) scale(1.025);
+}
+.photo-view {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+.photo-view[open] {
+  display: grid;
+  place-items: center;
+}
+.photo-view::backdrop {
+  background: var(--shade);
+}
+.photo-view img {
+  object-fit: contain;
+  height: 95dvh;
+  width: min(95vw, 70dvh);
+  animation: screen 0.32s var(--turn) both;
+}
+.photo-view .round {
+  z-index: 1;
+}
+@media (max-width: 900px), (max-height: 780px) {
+  .panel.tentang {
+    overflow: auto;
+    max-height: calc(100dvh - 7.8rem);
+  }
+  .photo-page,
+  .leaf {
+    padding: var(--space-xl) var(--space-l);
+  }
+  .leaf {
+    padding-left: var(--space-xl);
+  }
+  .leaf p {
+    font-size: 0.91rem;
+    line-height: 1.52;
+  }
+  .leaf h2 {
+    margin-bottom: var(--space-s);
+  }
+  .leaf::before {
+    height: 1.9rem;
+    width: 0.95rem;
+  }
+}
+@media (max-width: 715px) {
+  .panel.tentang {
+    width: min(100%, 31rem);
+    padding: var(--space-m) var(--space-m) var(--space-l);
+    animation: pickup 0.62s both var(--turn);
+  }
+  .journal {
+    display: block;
+    border-radius: var(--edge) var(--curve) var(--curve) var(--edge);
+    box-shadow: var(--backing);
+    background:
+      linear-gradient(
+        90deg,
+        var(--paper-shadow),
+        transparent 6%,
+        var(--paper-light) 56%,
+        transparent
+      ),
+      var(--flecks), var(--color-paper);
+  }
+  .photo-page,
+  .leaf {
+    background: none;
+    box-shadow: none;
+    padding: 1.22rem var(--space-l);
+  }
+  .photo-page {
+    position: static;
+    padding-bottom: 0;
+    transform: none;
+    transition: none;
+  }
+  .photo-page::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: 8%;
+    width: 16px;
+    height: 44px;
+    background: var(--ribbon);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  }
+  .leaf::before {
+    display: none;
+  }
+  .leaf p {
+    line-height: 1.48;
+  }
+  .photo-page figcaption {
+    display: none;
+  }
+  .leaf h2 {
+    text-align: center;
+    font-size: 2.05rem;
+  }
+  .portrait {
+    width: min(80%, 23dvh);
+    padding: 4px 4px var(--space-s);
+  }
+  .binding {
+    left: -4px;
+  }
+  .viewer[data-closing="true"] .photo-page {
+    transform: none;
+  }
+  .viewer[data-closing="true"] .tentang {
+    animation: putdown 0.3s 0.34s both;
+  }
+}
+@media (max-height: 520px) {
+  .panel.tentang {
+    max-height: 100dvh;
+    width: 79vw;
+  }
+}
+.swatches ul,
+.honor > div {
+  animation: turn 0.46s var(--turn) both;
+  transform-origin: left;
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(58deg);
+  }
+}
+.pin img {
+  display: block;
+  background: var(--color-page);
+  padding: 8px 8px 28px;
+  box-shadow: 0 5px 15px var(--line);
+  width: 100%;
+  object-fit: contain;
+}
+.pengalaman {
+  border: 7px ridge var(--wood);
+  background: var(--color-paper);
+}
+.fold {
+  border-top: 1px solid var(--line);
+}
+.fold > button,
+.picker > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  text-align: left;
+  padding: var(--space-s) 0;
+  width: 100%;
+  font-weight: 550;
+}
+.fold > button::after,
+.picker > button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--turn);
+}
+.fold > button[aria-expanded="true"]::after,
+.picker > button[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+}
+.fold-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.42s var(--turn),
+    opacity 0.22s 0.05s;
+}
+.fold-body > div {
+  min-height: 0;
+  overflow: clip;
+}
+.fold-body[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-delay: 0s;
+}
+.accordion .accordion {
+  font-size: 0.94em;
+}
+.board .fold > button:focus-visible {
+  outline-offset: -3px;
+}
+.board button[aria-expanded="true"] {
+  color: var(--leather);
+}
+.picker {
+  position: relative;
+  min-width: 0;
+}
+.picker > button {
+  padding-inline: var(--space-xs);
+}
+.picker > button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.options {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  overflow: auto;
+  width: min(15rem, 65vw);
+  max-height: min(54dvh, 18rem);
+  padding: var(--space-xs);
+  background: var(--color-page);
+  box-shadow: var(--lift);
+  border-radius: var(--edge);
+  transform-origin: top;
+  transition:
+    transform 0.28s var(--turn),
+    opacity 0.19s;
+}
+.options[inert] {
+  pointer-events: none;
+  transform: translateY(-8px) scaleY(0.91);
+  opacity: 0;
+}
+.options button {
+  text-align: left;
+  width: 100%;
+  padding: 0 var(--space-s);
+}
+.options button:is(:hover, :focus-visible) {
+  background: var(--color-paper);
+}
+.options button[aria-pressed="true"] {
+  background: var(--forest);
+  color: var(--color-page);
+}
+.options button:focus-visible {
+  outline-offset: -3px;
+}
+.files,
+.folders {
+  animation: unfold 0.35s both var(--turn);
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.98);
+  }
+}
+@media (max-height: 520px) {
+  .options {
+    max-height: 48dvh;
+  }
+}
+.pin,
+.graduation {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: var(--space-l);
+  align-items: start;
+}
+.pin {
+  padding: var(--space-s) 0;
+}
+.pin img {
+  transform: rotate(-5deg);
+  transition: transform 0.4s var(--turn);
+  aspect-ratio: 4/5;
+}
+.pin a:hover {
+  transform: rotate(0);
+}
+.pin p,
+.pin ul {
+  margin: var(--space-s) 0;
+}
+.pin small {
+  font-size: 0.9em;
+}
+.graduation {
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+}
+.graduation .portrait span {
+  aspect-ratio: 4/5;
+}
+.graduation .portrait img {
+  object-position: 52% 84%;
+  transform: scale(1.36);
+  transform-origin: 53% 64%;
+}
+.graduation .portrait {
+  transform: rotate(2deg);
+  animation: develop 0.65s 0.4s both var(--turn);
+  max-height: unset;
+}
+@keyframes develop {
+  from {
+    transform: perspective(600px) rotateY(-88deg);
+  }
+}
+.graduation strong {
+  display: block;
+  font: 600 1.6rem var(--font-display);
+  color: var(--leather);
+  margin: var(--space-m) 0;
+}
+@media (max-width: 620px) {
+  .pin,
+  .graduation {
+    grid-template-columns: 1fr;
+  }
+  .pin img,
+  .graduation .portrait {
+    width: min(68%, 24dvh);
+    margin: auto;
+  }
+}
+.panel.pencapaian,
+.panel.kontak {
+  color: var(--color-paper);
+  background: var(--leather);
+  outline: 1px solid var(--color-accent);
+  outline-offset: -10px;
+  padding: max(var(--space-xl), var(--gutter));
+  --color-focus: var(--color-paper);
+}
+.honor {
+  text-align: center;
+}
+.honor > div > svg {
+  margin: 0 auto var(--space-l);
+  width: 50px;
+  height: 50px;
+  color: var(--color-accent);
+  stroke-width: 1;
+}
+.honor h2 + p {
+  color: var(--color-accent);
+  margin-bottom: var(--space-l);
+}
+.honor footer {
+  border-color: var(--color-accent);
+}
+.honor > div {
+  transform-origin: center;
+}
+.panel.skill {
+  max-width: 33rem;
+}
+.swatches > div {
+  display: flex;
+  gap: var(--space-s);
+}
+.swatches button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: var(--space-s);
+  font-size: 0.84rem;
+  line-height: 1.2;
+  padding-top: var(--space-m);
+}
+.swatches i {
+  display: block;
+  aspect-ratio: 1.65;
+  width: 100%;
+  background: var(--leather);
+  box-shadow: 0 3px 5px var(--line);
+  transition: transform 0.35s var(--turn);
+}
+.swatches button:nth-child(2) i {
+  background: var(--forest);
+}
+.swatches button:nth-child(3) i {
+  background: var(--brass);
+}
+.swatches button:nth-child(4) i {
+  background: var(--color-muted);
+}
+.swatches button[aria-pressed="true"] i {
+  transform: rotate(-6deg) translateY(-10px);
+}
+.swatches button[aria-pressed="true"] {
+  font-weight: 650;
+}
+.swatches ul {
+  margin-top: var(--space-l);
+}
+.swatches li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  border-top: 1px solid var(--line);
+  padding: var(--space-xs) 0;
+}
+
+.panel.sertifikasi {
+  border: 1px solid var(--forest);
+}
+.archive a {
+  display: block;
+  padding: var(--space-m) 0;
+  border-top: 1px solid var(--line);
+  animation: pull 0.46s 0.3s both var(--turn);
+}
+.archive a:nth-of-type(2) {
+  animation-delay: 0.37s;
+}
+.archive a:nth-of-type(3) {
+  animation-delay: 0.45s;
+}
+@keyframes pull {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+.archive span {
+  display: block;
+  font: 600 clamp(1.6rem, 3vw, 2rem)/1.15 var(--font-display);
+}
+.archive a:hover span,
+.archive a:focus-visible span {
+  text-decoration: underline;
+}
+.panel.cv {
+  color: var(--color-accent-ink);
+  max-width: 28rem;
+  background: var(--color-accent);
+  padding: var(--space-m);
+}
+.dossier a {
+  display: block;
+  padding: var(--gutter);
+  background: var(--color-page);
+  box-shadow: 0 2px 6px var(--line);
+  animation: unfile 0.65s 0.4s var(--turn) both;
+}
+@keyframes unfile {
+  from {
+    transform: translateY(35%) scale(0.94) rotate(-2deg);
+    opacity: 0;
+  }
+}
+.dossier p {
+  margin-bottom: 12vh;
+}
+.dossier h2 {
+  padding-top: var(--space-m);
+  margin-top: var(--space-s);
+  border-top: 1px solid var(--line);
+}
+.dossier span:last-child {
+  float: right;
+}
+.dossier a:hover span:last-child {
+  text-decoration: underline;
+}
+.phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gutter);
+  flex-wrap: wrap;
+}
+.phone a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-top: 1px solid var(--color-accent);
+}
+.phone p {
+  margin-bottom: var(--space-m);
+}
+.phone a:hover {
+  text-decoration: underline;
+}
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: min(52vw, 210px);
+  aspect-ratio: 1;
+  background: conic-gradient(
+    var(--brass),
+    var(--color-accent),
+    var(--brass),
+    var(--color-accent),
+    var(--brass)
+  );
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 0 0 5px var(--line),
+    0 5px 10px var(--shade);
+  animation: dial 0.95s 0.3s both;
+}
+.dial span {
+  display: grid;
+  place-items: center;
+  font: 600 3rem var(--font-display);
+  width: 48%;
+  aspect-ratio: 1;
+  border: 4px double var(--wood);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+.dial i {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wood);
+  box-shadow:
+    inset 0 5px 5px var(--color-ink),
+    0 1px var(--color-page);
+}
+@keyframes dial {
+  45% {
+    transform: rotate(-160deg);
+  }
+}
+.phone:has(a:hover) .dial {
+  animation: none;
+  transform: rotate(-50deg);
+  transition: transform 0.48s var(--turn);
+}
+@media (max-width: 440px) {
+  .swatches > div {
+    gap: var(--space-xs);
+  }
+  .swatches button {
+    font-size: 0.79rem;
+  }
+}
+
+.spot.window::after {
+  display: none;
+}
+.branches {
+  position: absolute;
+  left: 98%;
+  top: 0;
+  width: 70%;
+  height: 58%;
+}
+.butterfly {
+  --start-x: 12.4cqw;
+  --start-y: 47cqh;
+  --lift-x: 15.9cqw;
+  --lift-y: 32cqh;
+  --arc-x: 21.7cqw;
+  --arc-y: 25cqh;
+  --dip-x: 24cqw;
+  --dip-y: 28.6cqh;
+  --rise-x: 26.8cqw;
+  --rise-y: 16cqh;
+  --glide-x: 31.2cqw;
+  --glide-y: 15.2cqh;
+  --land-x: 33.3cqw;
+  --land-y: 21cqh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(var(--start-x), var(--start-y), 0) translate(-50%, -50%) rotate(-24deg);
+  width: clamp(32px, 3.65cqw, 72px);
+  aspect-ratio: 112/96;
+  perspective: 160px;
+  isolation: isolate;
+  filter: drop-shadow(0 3px 3px var(--shade));
+}
+.thorax,
+.wing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wing {
+  width: 50%;
+  left: 50%;
+  transform-origin: left;
+  animation: resting 5.5s ease-in-out infinite;
+}
+.wing.left {
+  scale: -1 1;
+}
+.window:is(:hover, :focus-visible) .butterfly:not([data-flying]) .wing {
+  animation: stir 0.52s ease-in-out 2;
+}
+@keyframes stir {
+  0%,
+  100% {
+    transform: rotateY(29deg);
+  }
+  50% {
+    transform: rotateY(68deg);
+  }
+}
+.butterfly[data-flying] .wing {
+  animation: beat 0.155s infinite alternate ease-in-out;
+}
+.window:focus-visible .butterfly {
+  outline: 2px solid var(--color-page);
+  outline-offset: 3px;
+}
+@keyframes resting {
+  0%,
+  42%,
+  60%,
+  90%,
+  100% {
+    transform: rotateY(29deg);
+  }
+  49%,
+  55% {
+    transform: rotateY(70deg);
+  }
+  52%,
+  85% {
+    transform: rotateY(14deg);
+  }
+}
+@keyframes beat {
+  from {
+    transform: rotateY(-22deg);
+  }
+  to {
+    transform: rotateY(78deg);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .branches {
+    width: 42%;
+    height: 90%;
+  }
+  .butterfly {
+    width: clamp(32px, 8.8cqw, 60px);
+    --start-x: 25cqw;
+    --start-y: 20.7cqh;
+    --lift-x: 22cqw;
+    --lift-y: 14cqh;
+    --arc-x: 35cqw;
+    --arc-y: 21.5cqh;
+    --dip-x: 30cqw;
+    --dip-y: 27cqh;
+    --rise-x: 19cqw;
+    --rise-y: 23cqh;
+    --glide-x: 23cqw;
+    --glide-y: 29cqh;
+    --land-x: 27cqw;
+    --land-y: 32.7cqh;
+  }
+}
+@media (max-aspect-ratio: 1/2) {
+  .lamp::after {
+    right: 18%;
+  }
+  [data-to="kontak"]::after {
+    left: 20%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer::backdrop {
+    animation: none !important;
+  }
+  .dust {
+    display: none;
+  }
+  .wing {
+    animation: none !important;
+  }
+}

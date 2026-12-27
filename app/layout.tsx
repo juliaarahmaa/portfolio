@@ -1,25 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
-import { InteractiveBackground } from "@/components/InteractiveBackground";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
+const signature = localFont({
+  src: "./cormorant.woff2",
+  weight: "300 700",
+  variable: "--cormorant",
+  preload: false,
   display: "swap",
 });
-
-const bodyFont = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+const text = localFont({
+  src: "./inter.woff2",
+  weight: "100 900",
+  variable: "--inter",
+  preload: false,
   display: "swap",
 });
 
@@ -29,7 +24,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: {
-    default: "Julia Rahma Utami - Graphic & Social Media Designer",
+    default: "Julia Rahma Utami — Graphic & Social Media Designer",
     template: "%s - Julia Rahma Utami",
   },
   description,
@@ -50,19 +45,19 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "/",
     siteName: "Portofolio Julia Rahma Utami",
-    title: "Julia Rahma Utami - Graphic & Social Media Designer",
+    title: "Julia Rahma Utami — Graphic & Social Media Designer",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Julia Rahma Utami - Graphic & Social Media Designer",
+    title: "Julia Rahma Utami — Graphic & Social Media Designer",
     description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdfaff",
+  themeColor: "#1C1815",
 };
 
 const personJsonLd = {
@@ -86,15 +81,11 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="id"
-      className={`${display.variable} ${bodyFont.variable} ${mono.variable}`}
-    >
+    <html lang="id" className={`${signature.variable} ${text.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Lewati ke konten
         </a>
-        <InteractiveBackground />
         {children}
         <script
           type="application/ld+json"

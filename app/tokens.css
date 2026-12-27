@@ -1,0 +1,51 @@
+:root {
+  --folder-sage: #9eb69d;
+  --folder-blue: #8eafc0;
+  --folder-clay: #cc9676;
+  --folder-rose: #cd9791;
+  --folder-honey: #d3ac5e;
+
+  --wing-rim: #281b15;
+  --wing: #ffa83f;
+  --paper-shadow: rgb(87 47 22 / 0.32);
+  --paper-light: rgb(255 255 255 / 0.65);
+  --paper-grain: rgb(99 58 18 / 0.035);
+  --ribbon: #8a3325;
+  --gilding: #dfbb80;
+  --black-cherry: #3b1813;
+  --display-wash: rgb(25 21 12 / 0.36);
+  --display-dim: rgb(24 19 12 / 0.18);
+  --screen-glint: rgb(255 235 188 / 0.15);
+  --system: system-ui, sans-serif;
+
+  --veil: rgb(21 13 7 / 0.56);
+  --color-accent-ink: var(--color-ink);
+  --color-ink: #1c1815;
+  --color-paper: #f3ebdd;
+  --color-accent: #c8a27a;
+  --color-muted: #65574b;
+  --color-focus: #834322;
+  --color-page: #fff9ee;
+  --wood: #583425;
+  --leather: #59251e;
+  --forest: #273d31;
+  --brass: #985e25;
+  --shade: rgb(28 24 21 / 0.54);
+  --line: rgb(70 40 20 / 0.22);
+  --lift: 0 18px 48px rgb(12 5 0 / 0.48), 0 3px 6px var(--line);
+  --font-display: var(--cormorant), Georgia, serif;
+  --font-body: var(--inter), Arial, sans-serif;
+  --text-md: clamp(0.93rem, 0.86rem + 0.22vw, 1.04rem);
+  --space-xs: 0.375rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --container: 76rem;
+  --gutter: clamp(1.2rem, 4vw, 3rem);
+  --turn: cubic-bezier(0.2, 0.74, 0.22, 1);
+  --edge: 4px;
+  --curve: 14px;
+}

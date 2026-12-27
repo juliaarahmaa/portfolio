@@ -12,8 +12,21 @@
     "Membuat cover highlight dan story Instagram."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/feed-highlight-story-instagram-1.webp",
+      "alt": "Pengumuman hasil seleksi Bright Scholarship"
+    },
+    {
+      "src": "/feed-highlight-story-instagram-2.webp",
+      "alt": "Publikasi Self Development"
+    },
+    {
+      "src": "/feed-highlight-story-instagram-3.webp",
+      "alt": "Story Bright Scholarship"
+    }
+  ],
+  "cover": "/feed-highlight-story-instagram.webp",
   "featured": false,
   "order": 9
 }

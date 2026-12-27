@@ -1,14 +1,9 @@
 import type { ReactNode } from "react";
 
-type ChipProps = {
-  children: ReactNode;
-  className?: string;
-};
-
-export function Chip({ children, className = "" }: ChipProps) {
+export function Chip({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center border border-ink px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-ink ${className}`}
+      className={`inline-flex items-center rounded-full bg-lavender-300/40 px-3 py-1 text-sm font-semibold text-ink ${className}`}
     >
       {children}
     </span>

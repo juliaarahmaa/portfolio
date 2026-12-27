@@ -8,6 +8,11 @@ export const categories = [
 
 export type Category = (typeof categories)[number];
 
+export type Folder = Category | "Semua";
+export const folders: Folder[] = ["Semua", ...categories];
+export function folderLabel(folder: Folder) {
+  return folder === "Semua" ? "Semua karya" : folder;
+}
 export type ProjectGalleryItem = {
   src: string;
   alt: string;
@@ -86,3 +91,8 @@ export type Certification = {
 export function isCategory(value: string): value is Category {
   return (categories as readonly string[]).includes(value);
 }
+
+export type ProjectPreview = Pick<
+  Project,
+  "slug" | "title" | "organization" | "cover" | "category" | "gallery"
+>;

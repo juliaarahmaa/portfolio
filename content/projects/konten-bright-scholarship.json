@@ -12,8 +12,17 @@
     "Membantu produksi video dan live report."
   ],
   "results": ["Awardee Kontribusi Teraktif, Desember 2024"],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/konten-bright-scholarship-1.webp",
+      "alt": "Dokumentasi tim Digital Media Creative"
+    },
+    {
+      "src": "/konten-bright-scholarship-2.webp",
+      "alt": "Publikasi anggota tim media kreatif"
+    }
+  ],
+  "cover": "/konten-bright-scholarship.webp",
   "featured": true,
   "order": 5
 }

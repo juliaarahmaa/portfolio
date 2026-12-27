@@ -12,8 +12,21 @@
     "Menyusun informasi program agar mudah dipahami."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/dokumentasi-program-sosial-1.webp",
+      "alt": "Penyaluran bantuan di Tangerang"
+    },
+    {
+      "src": "/dokumentasi-program-sosial-2.webp",
+      "alt": "Dokumentasi kegiatan YBM BRILiaN"
+    },
+    {
+      "src": "/dokumentasi-program-sosial-3.webp",
+      "alt": "Dokumentasi penyerahan bantuan"
+    }
+  ],
+  "cover": "/dokumentasi-program-sosial.webp",
   "featured": false,
   "order": 4
 }

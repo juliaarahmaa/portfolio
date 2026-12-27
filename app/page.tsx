@@ -1,12 +1,12 @@
 import { About } from "@/components/About";
 import { Achievements } from "@/components/Achievements";
 import { Certifications } from "@/components/Certifications";
+import { Resume } from "@/components/Resume";
 import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { Navbar } from "@/components/Navbar";
+import { Room } from "@/components/Room";
+import "./room.css";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import {
@@ -28,21 +28,45 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
-      <main id="main">
-        <div className="mx-auto w-full max-w-[1320px] border-x border-rule">
-          <Hero />
-          <About />
-          <Projects projects={projects} />
-          <Experience entries={experience} />
-          <Education entries={education} />
-          <Achievements items={achievements} />
-          <Skills groups={skills} />
-          <Certifications items={certifications} />
-        </div>
-        <Contact />
-      </main>
-      <Footer />
+      <link
+        rel="preload"
+        as="image"
+        href="/studio-landscape.webp"
+        media="(aspect-ratio > 1/1)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/studio-phone.avif"
+        type="image/avif"
+        media="(max-width:600px) and (max-aspect-ratio:1/1)"
+        fetchPriority="high"
+      />
+      <Room
+        panels={{
+          tentang: <About />,
+          karya: (
+            <Projects
+              projects={projects.map(({ slug, title, organization, cover, category, gallery }) => ({
+                slug,
+                title,
+                organization,
+                cover,
+                category,
+                gallery: gallery.slice(0, 1),
+              }))}
+            />
+          ),
+          pengalaman: <Experience entries={experience} />,
+          pendidikan: <Education entries={education} />,
+          pencapaian: <Achievements items={achievements} />,
+          skill: <Skills groups={skills} />,
+          sertifikasi: <Certifications items={certifications} />,
+          kontak: <Contact />,
+          cv: <Resume />,
+        }}
+      />
     </>
   );
 }
