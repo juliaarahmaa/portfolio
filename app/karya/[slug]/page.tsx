@@ -6,8 +6,6 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { ProjectCover } from "@/components/ProjectCover";
 import { getProject, getProjects, getRelatedProjects } from "@/lib/content";
 
-export const instant = false;
-
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
