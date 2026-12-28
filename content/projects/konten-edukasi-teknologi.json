@@ -12,8 +12,21 @@
     "Menyusun konten edukasi untuk kanal komunitas."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/konten-edukasi-teknologi-1.webp",
+      "alt": "Sampul carousel tentang Samsung dan Android"
+    },
+    {
+      "src": "/konten-edukasi-teknologi-2.webp",
+      "alt": "Pembuka cerita sejarah Android"
+    },
+    {
+      "src": "/konten-edukasi-teknologi-3.webp",
+      "alt": "Perkenalan Android Developers"
+    }
+  ],
+  "cover": "/konten-edukasi-teknologi.webp",
   "featured": false,
   "order": 14
 }

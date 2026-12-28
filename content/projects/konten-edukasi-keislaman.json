@@ -12,8 +12,21 @@
     "Menjaga keterbacaan dan hierarki visual."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/konten-edukasi-keislaman-1.webp",
+      "alt": "Pertanyaan tentang harta yang sesungguhnya"
+    },
+    {
+      "src": "/konten-edukasi-keislaman-2.webp",
+      "alt": "Penjelasan tentang makna harta"
+    },
+    {
+      "src": "/konten-edukasi-keislaman-3.webp",
+      "alt": "Amalan yang paling dicintai Allah"
+    }
+  ],
+  "cover": "/konten-edukasi-keislaman.webp",
   "featured": false,
   "order": 3
 }

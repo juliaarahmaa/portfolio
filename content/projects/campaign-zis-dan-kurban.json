@@ -12,8 +12,21 @@
     "Menulis copywriting dan caption pendamping."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/campaign-zis-dan-kurban-1.webp",
+      "alt": "Poster program Qurban BRILiaN"
+    },
+    {
+      "src": "/campaign-zis-dan-kurban-2.webp",
+      "alt": "Ilustrasi hewan kurban"
+    },
+    {
+      "src": "/campaign-zis-dan-kurban-3.webp",
+      "alt": "Panduan zakat fitrah"
+    }
+  ],
+  "cover": "/campaign-zis-dan-kurban.webp",
   "featured": false,
   "order": 2
 }

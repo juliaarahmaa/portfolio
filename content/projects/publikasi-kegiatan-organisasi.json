@@ -12,8 +12,21 @@
     "Merespons kebutuhan publikasi mendadak sesuai arahan guideline."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/publikasi-kegiatan-organisasi-1.webp",
+      "alt": "Publikasi Agri Berprestasi"
+    },
+    {
+      "src": "/publikasi-kegiatan-organisasi-2.webp",
+      "alt": "Sampul laporan transparansi keuangan"
+    },
+    {
+      "src": "/publikasi-kegiatan-organisasi-3.webp",
+      "alt": "Publikasi Berbagi Bersama Agri"
+    }
+  ],
+  "cover": "/publikasi-kegiatan-organisasi.webp",
   "featured": false,
   "order": 8
 }

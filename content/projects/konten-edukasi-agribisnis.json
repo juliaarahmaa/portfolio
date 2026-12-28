@@ -12,8 +12,17 @@
     "Menyederhanakan materi pertanian agar mudah dipahami."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/konten-edukasi-agribisnis-1.webp",
+      "alt": "Serai wangi sebagai pestisida organik"
+    },
+    {
+      "src": "/konten-edukasi-agribisnis-2.webp",
+      "alt": "Infografik manfaat dan kegunaan serai"
+    }
+  ],
+  "cover": "/konten-edukasi-agribisnis.webp",
   "featured": false,
   "order": 6
 }

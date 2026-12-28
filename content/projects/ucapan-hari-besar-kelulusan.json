@@ -12,8 +12,21 @@
     "Menjaga konsistensi visual antar unggahan."
   ],
   "results": [],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/ucapan-hari-besar-kelulusan-1.webp",
+      "alt": "Ucapan Hari Bumi Internasional"
+    },
+    {
+      "src": "/ucapan-hari-besar-kelulusan-2.webp",
+      "alt": "Hari Pangan Sedunia"
+    },
+    {
+      "src": "/ucapan-hari-besar-kelulusan-3.webp",
+      "alt": "Informasi Hari Pangan Sedunia"
+    }
+  ],
+  "cover": "/ucapan-hari-besar-kelulusan.webp",
   "featured": false,
   "order": 7
 }

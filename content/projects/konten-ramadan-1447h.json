@@ -15,8 +15,25 @@
   ],
   "process": ["Brief", "Riset referensi", "Konsep & hook", "Desain di Canva", "Publikasi & evaluasi"],
   "results": ["±90 konten Ramadan 1447 H", "+42% tayangan Reels & postingan vs bulan sebelumnya"],
-  "gallery": [],
-  "cover": null,
+  "gallery": [
+    {
+      "src": "/konten-ramadan-1447h-1.webp",
+      "alt": "Mitos atau fakta seputar zakat"
+    },
+    {
+      "src": "/konten-ramadan-1447h-2.webp",
+      "alt": "Kuis suasana hati untuk Instagram Story"
+    },
+    {
+      "src": "/konten-ramadan-1447h-3.webp",
+      "alt": "Jumat pertama di bulan Ramadan"
+    },
+    {
+      "src": "/konten-ramadan-1447h-4.webp",
+      "alt": "Sedekah lewat QRIS"
+    }
+  ],
+  "cover": "/konten-ramadan-1447h.webp",
   "featured": true,
   "order": 1
 }
