@@ -8,5 +8,5 @@ export const site = {
   whatsappMessage: "Halo Julia, saya ingin ngobrol soal proyek desain.",
   portfolioUrl: "https://s.id/PortfolioJulia",
   cvPath: "/assets/cv/CV_JULIA%20RAHMA%20UTAMI_2026.pdf",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "juliarahma.my.id",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://juliarahma.my.id",
 } as const;
