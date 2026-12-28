@@ -8,15 +8,17 @@ export function Achievements({ items }: { items: Achievement[] }) {
   return (
     <section className="honor" aria-label="Pencapaian">
       <div key={current.id} aria-live="polite">
-        <Icon
-          name={
-            current.variant === "award"
-              ? "pencapaian"
-              : current.variant === "paper"
-                ? "tentang"
-                : "pendidikan"
-          }
-        />
+        <span className="medallion" aria-hidden="true">
+          <Icon
+            name={
+              current.variant === "award"
+                ? "pencapaian"
+                : current.variant === "paper"
+                  ? "tentang"
+                  : "pendidikan"
+            }
+          />
+        </span>
         <h2>{current.title}</h2>
         <p>{current.meta}</p>
         <p>{current.description}</p>

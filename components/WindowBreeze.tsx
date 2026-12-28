@@ -108,7 +108,6 @@ export function WindowBreeze({ perched, onMove }: { perched: boolean; onMove: ()
       aria-label={perched ? "Kembalikan kupu-kupu ke tanaman" : "Terbangkan kupu-kupu ke monitor"}
       onClick={move}
     >
-      <span className="branches" aria-hidden="true" />
       <span ref={insect} aria-hidden="true" className="butterfly">
         <Wing side="left" />
         <Wing side="right" />

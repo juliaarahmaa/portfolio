@@ -73,6 +73,7 @@ export type Achievement = {
 export type SkillItem = {
   name: string;
   level?: string;
+  icon?: string;
 };
 
 export type SkillGroup = {

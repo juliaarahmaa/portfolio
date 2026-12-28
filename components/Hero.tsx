@@ -1,15 +1,22 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import { folders, folderLabel } from "@/lib/types";
 
+// Only the wall lettering is visible before an object opens.
 const nameFace = localFont({
-  src: "../app/cormorant-monitor.woff2",
+  src: "../app/bricolage-wall.woff2",
   display: "swap",
-  weight: "500",
+  weight: "565",
+  variable: "--wall-name",
 });
-const roleFace = localFont({ src: "../app/inter-monitor.woff2", display: "swap", weight: "400" });
+const roleFace = localFont({
+  src: "../app/instrument-wall.woff2",
+  display: "swap",
+  weight: "530",
+  variable: "--wall-role",
+});
 
 function Clock() {
   const [time, setTime] = useState("");
@@ -34,35 +41,51 @@ function Clock() {
   );
 }
 
-export function Hero() {
+export function Hero({ focused, children }: { focused: boolean; children: ReactNode }) {
   return (
-    <div className="display" data-to="karya">
-      <a
-        className="spot monitor"
-        href="#karya"
-        aria-haspopup="dialog"
-        onClick={() => window.dispatchEvent(new CustomEvent("portfolio:filter", { detail: null }))}
-      >
-        <Clock />
-        <h1 className={nameFace.className}>{site.name}</h1>
-        <p className={roleFace.className}>{site.role}</p>
-        <span className="visually-hidden">Buka karya di monitor</span>
-      </a>
-      <div className="dock">
-        {folders.map((folder) => (
+    <>
+      <header className={["wall-type", nameFace.variable, roleFace.variable].join(" ")}>
+        <h1>{site.name}</h1>
+        <p>{site.role}</p>
+      </header>
+      <div className="display" data-to="karya">
+        <div inert={focused}>
           <a
-            key={folder}
+            className="spot monitor"
             href="#karya"
-            aria-label={"Folder " + folderLabel(folder)}
-            aria-haspopup="dialog"
+            aria-controls="desktop"
+            aria-expanded={focused}
             onClick={() =>
-              window.dispatchEvent(new CustomEvent("portfolio:filter", { detail: folder }))
+              window.dispatchEvent(new CustomEvent("portfolio:filter", { detail: null }))
             }
           >
-            <i className="folder-icon" />
+            <Clock />
+            <span className="visually-hidden">Buka karya di monitor</span>
           </a>
-        ))}
+          <div className="mini-dock" aria-hidden="true">
+            {folders.map((folder) => (
+              <i className="folder-icon" key={folder} />
+            ))}
+          </div>
+          <div className="dock">
+            {folders.map((folder) => (
+              <a
+                key={folder}
+                href="#karya"
+                aria-label={"Folder " + folderLabel(folder)}
+                aria-controls="desktop"
+                aria-expanded={focused}
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent("portfolio:filter", { detail: folder }))
+                }
+              >
+                <i className="folder-icon" />
+              </a>
+            ))}
+          </div>
+        </div>
+        {children}
       </div>
-    </div>
+    </>
   );
 }

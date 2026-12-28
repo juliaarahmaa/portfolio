@@ -3,19 +3,19 @@ import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const signature = localFont({
-  src: "./cormorant.woff2",
-  weight: "300 700",
-  variable: "--cormorant",
-  preload: false,
+const display = localFont({
+  src: "./bricolage.woff2",
+  weight: "200 800",
+  variable: "--bricolage",
   display: "swap",
+  preload: false,
 });
 const text = localFont({
-  src: "./inter.woff2",
-  weight: "100 900",
-  variable: "--inter",
-  preload: false,
+  src: "./instrument.woff2",
+  weight: "400 700",
+  variable: "--instrument",
   display: "swap",
+  preload: false,
 });
 
 const description =
@@ -81,7 +81,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${signature.variable} ${text.variable}`}>
+    <html lang="id" className={`${display.variable} ${text.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Lewati ke konten

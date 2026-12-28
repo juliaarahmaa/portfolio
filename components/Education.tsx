@@ -1,3 +1,4 @@
+import { RoomIcon } from "./RoomIcon";
 import { Portrait } from "./Portrait";
 import type { EducationEntry } from "@/lib/types";
 export function Education({ entries }: { entries: EducationEntry[] }) {
@@ -12,11 +13,11 @@ export function Education({ entries }: { entries: EducationEntry[] }) {
           <h2>{e.degree}</h2>
           <p>{e.institution}</p>
           <strong>
-            {e.predicate} · {e.gpa}
+            {e.predicate} · IPK {e.gpa}
           </strong>
           <p>{e.notes.slice(1).join(" ")}</p>
           <a className="link" href="#sertifikasi">
-            Sertifikasi
+            Sertifikasi <RoomIcon name="arrow" />
           </a>
         </div>
       ))}

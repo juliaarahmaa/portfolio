@@ -1,3 +1,4 @@
+import { RoomIcon } from "./RoomIcon";
 import { site } from "@/lib/site";
 export function Contact() {
   return (
@@ -11,7 +12,9 @@ export function Contact() {
       <div>
         <h2>Kabari Julia</h2>
         <p>{site.location}</p>
-        <a href={"mailto:" + site.email}>Email ↗</a>
+        <a href={"mailto:" + site.email}>
+          Email <RoomIcon name="arrow" />
+        </a>
         <a
           href={
             "https://wa.me/" + site.whatsapp + "?text=" + encodeURIComponent(site.whatsappMessage)
@@ -19,7 +22,7 @@ export function Contact() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          WhatsApp ↗
+          WhatsApp <RoomIcon name="arrow" />
         </a>
       </div>
     </section>

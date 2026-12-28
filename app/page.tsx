@@ -31,18 +31,19 @@ export default function Home() {
       <link
         rel="preload"
         as="image"
-        href="/studio-landscape.webp"
-        media="(aspect-ratio > 1/1)"
+        href="/atelier.webp"
+        media="(aspect-ratio > 9/10)"
         fetchPriority="high"
       />
       <link
         rel="preload"
         as="image"
-        href="/studio-phone.avif"
+        href="/atelier-phone.avif"
         type="image/avif"
-        media="(max-width:600px) and (max-aspect-ratio:1/1)"
+        media="(max-width:600px) and (max-aspect-ratio:9/10)"
         fetchPriority="high"
       />
+      <link rel="preload" href="/senja.webp" as="image" fetchPriority="high" />
       <Room
         panels={{
           tentang: <About />,

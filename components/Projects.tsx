@@ -25,7 +25,7 @@ export function Projects({ projects }: { projects: ProjectPreview[] }) {
   return (
     <section className="desktop" aria-label="Desktop Julia">
       <header>
-        <b>{site.name}</b>
+        <b>Karya</b>
         <a href={site.portfolioUrl} target="_blank" rel="noopener noreferrer">
           Portofolio lengkap ↗
         </a>

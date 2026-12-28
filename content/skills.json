@@ -3,11 +3,11 @@
     "id": "software",
     "label": "Software",
     "items": [
-      { "name": "Canva", "level": "Mahir" },
-      { "name": "Figma", "level": "Dasar" },
-      { "name": "Adobe Illustrator", "level": "Dasar" },
-      { "name": "Microsoft Excel" },
-      { "name": "Google Sheets" }
+      { "name": "Canva", "icon": "/app-canva.svg", "level": "Mahir" },
+      { "name": "Figma", "icon": "/app-figma.svg", "level": "Dasar" },
+      { "name": "Adobe Illustrator", "icon": "/app-illustrator.svg", "level": "Dasar" },
+      { "name": "Microsoft Excel", "icon": "/app-excel.svg" },
+      { "name": "Google Sheets", "icon": "/app-sheets.png" }
     ]
   },
   {

@@ -116,24 +116,25 @@ export function RoomView({
       <picture>
         <source
           type="image/avif"
-          media="(max-width:600px) and (max-aspect-ratio: 1/1)"
-          srcSet="/studio-phone.avif"
-          width="720"
-          height="1280"
+          media="(max-width:600px) and (max-aspect-ratio: 9/10)"
+          srcSet="/atelier-phone.avif"
+          width="780"
+          height="1418"
         />
         <source
-          media="(max-aspect-ratio: 1/1)"
-          srcSet="/studio-portrait.webp"
-          width="840"
-          height="1493"
+          media="(max-aspect-ratio: 9/10)"
+          srcSet="/atelier-portrait.webp"
+          width="1200"
+          height="2182"
         />
         <Image
           unoptimized
           ref={image}
           loading="eager"
-          src="/studio-landscape.webp"
-          width="1672"
-          height="941"
+          decoding="sync"
+          src="/atelier.webp"
+          width="2160"
+          height="1215"
           alt=""
           fetchPriority="high"
           draggable={false}
