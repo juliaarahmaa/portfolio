@@ -8,7 +8,9 @@ Gunakan pnpm dan Node.js 22.17 atau lebih baru. Jalankan `pnpm install` lalu `pn
 
 Server pengembangan membaca dua nilai dari `.env.local`. Di komputer baru, tentukan `NOTES_ACCESS_CODE` untuk kode editor dan `NOTES_SESSION_SECRET` untuk rahasia sesi acak. Untuk membuat nilai rahasia, jalankan `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` di terminal pribadi. Gunakan nilai berbeda untuk lokal dan produksi. Jangan menambahkan awalan `NEXT_PUBLIC_`. Mulai ulang server setelah nilai berganti.
 
-Simpan catatan dengan tombol Simpan atau Cmd/Ctrl+S. Setiap catatan tersimpan sebagai satu baris JSON di `.notes/notes.txt` dengan teks, ID dan waktu pembaruan. Berkas ini dibuat saat menyimpan untuk pertama kali. Folder tersebut dan konfigurasi lokal diabaikan oleh Git. Catatan di komputer ini terpisah dari catatan produksi.
+Toolbar Catatan menyediakan tebal, miring, garis bawah, sorot kuning, daftar tugas dan poin. Pilih **Aa** untuk mengatur gaya paragraf, penomoran, coretan, dan warna sorotan. Untuk menandai tugas saat mengedit, klik lingkarannya atau tekan Cmd/Ctrl+Enter di baris tugas. Tekan Simpan agar statusnya juga terlihat oleh pengunjung. Gunakan Cmd/Ctrl+B, I, atau U untuk tebal, miring, dan garis bawah. Teks yang ditempel masuk tanpa gaya dari sumber. Simpan dengan tombol Simpan atau Cmd/Ctrl+S.
+
+Setiap catatan tersimpan sebagai satu baris JSON di `.notes/notes.txt` dengan teks, ID, waktu pembaruan dan data format opsional. Server memeriksa panjang setiap bagian dan jenis format. Catatan lama tetap dapat dibaca tanpa migrasi. Berkas ini dibuat saat menyimpan untuk pertama kali. Folder tersebut dan konfigurasi lokal diabaikan oleh Git. Catatan di komputer ini terpisah dari catatan produksi.
 
 Semua orang dapat membaca catatan tersimpan. Siapa pun yang mengetahui kode dapat mengubahnya. Pilih ikon gembok terbuka untuk mengakhiri sesi. Masa berlaku sesi satu jam. Server memeriksa asal permintaan dan tanda tangan kuki, serta membatasi percobaan masuk. [Rujukan sesi OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 

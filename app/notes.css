@@ -26,7 +26,7 @@
 .notebook button:enabled:hover {
   background: var(--mac-hover);
 }
-.notebook :is(input, textarea) {
+.notebook input {
   font: inherit;
   min-width: 0;
   background: transparent;
@@ -140,7 +140,7 @@
   width: 30cqw;
   padding-inline: 10px;
 }
-.note-columns h3 {
+.note-columns aside h3 {
   font-size: 14px;
   padding: 14px 9px 6px;
 }
@@ -177,6 +177,7 @@
   background: var(--selection);
 }
 .note-paper {
+  min-height: 0;
   padding: 12px clamp(18px, 4cqw, 48px) 24px;
   min-width: 0;
   display: flex;
@@ -190,8 +191,7 @@
   font-size: 12px;
   margin-bottom: 16px;
 }
-.note-paper article,
-.note-paper textarea {
+.note-body {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
   flex: 1;
@@ -199,14 +199,17 @@
   overflow: auto;
   font-size: 16px;
   line-height: 1.55;
-  resize: none;
+  -webkit-user-select: text;
+  user-select: text;
+  caret-color: var(--accent);
   outline-offset: 5px;
 }
-.note-paper textarea:focus {
-  outline: none;
+.note-body::selection,
+.note-body *::selection {
+  color: var(--mac-ink);
+  background: var(--selection);
 }
-.note-paper textarea::first-line,
-.note-paper article h2,
+.note-body h2,
 .note-blank h2 {
   font-size: 23px;
   line-height: 1.5;
@@ -412,5 +415,360 @@
   }
   .note-blank {
     padding-top: 20vh;
+  }
+}
+
+.note-body h3 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.note-body h4 {
+  font-size: 17px;
+}
+.note-body :is(h3, h4) {
+  margin-block: 0.35em 0.2em;
+}
+.note-body :is(ol, ul) {
+  margin: 0;
+  padding-inline-start: 1.6em;
+}
+.note-body ul {
+  list-style: disc;
+}
+.note-body ol {
+  list-style: decimal;
+}
+.note-body li {
+  padding-inline-start: 0.15em;
+}
+.note-body blockquote {
+  margin: 0.45em 0;
+  padding: 0.15em 0.8em;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--mac-muted);
+}
+.note-body [style*="background-color"] {
+  color: var(--note-marker-ink);
+  border-radius: 0.16em;
+}
+.note-body {
+  --note-marker-ink: #221f19;
+}
+.note-body:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--gold) 72%, transparent);
+  border-radius: 5px;
+}
+.note-body[contenteditable]:is(:empty, :has(> h2:only-child > br:only-child))::before {
+  content: "Judul";
+  position: absolute;
+  pointer-events: none;
+  color: var(--mac-muted);
+  font-size: 23px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+.note-paper .note-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: space-between;
+  margin: 18px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.note-foot [role="alert"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.note-format {
+  display: flex;
+  align-items: center;
+}
+.note-format .note-aa {
+  letter-spacing: -0.055em;
+  font-size: 19px;
+  font-weight: 500;
+}
+.note-format .note-aa[aria-expanded="true"],
+.note-format button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--selection);
+}
+.format-panel {
+  position: absolute;
+  top: calc(100% - 3px);
+  left: clamp(10px, calc(var(--rail) - 230px), 100cqw - 274px);
+  width: min(264px, 100cqw - 20px);
+  max-height: calc(100cqh - 76px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  background: var(--sheet);
+  color: var(--mac-ink);
+  border: 1px solid var(--mac-border);
+  box-shadow:
+    0 16px 44px #1713072b,
+    0 2px 6px #17130712;
+  border-radius: 19px;
+  padding: 6px 9px;
+  animation: page-reveal 0.18s ease-out;
+}
+.format-panel > div {
+  display: flex;
+  align-items: center;
+  padding: 3px 0;
+  gap: 2px;
+}
+.format-panel > div + div {
+  border-top: 1px solid var(--mac-border);
+}
+.format-panel button {
+  flex: 1;
+  border-radius: 10px;
+  padding: 0 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.quick-marks {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  height: 22px;
+  border-inline: 1px solid var(--mac-border);
+  padding-inline: 4px;
+}
+.note-format .quick-marks button {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.note-format [data-mark="bold"] {
+  font-weight: 800;
+}
+.note-format [data-mark="italic"] {
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+.note-format [data-mark="underline"] {
+  text-decoration: underline;
+}
+.note-format [data-mark="strikeThrough"] {
+  text-decoration: line-through;
+}
+.format-colors > span {
+  margin-inline: 10px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.format-colors button span {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+.format-panel .format-paragraphs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.format-paragraphs button {
+  justify-content: flex-start;
+  padding-left: 12px;
+  font-weight: 400;
+}
+.format-paragraphs [data-style="title"] {
+  font-size: 21px;
+  font-weight: 700;
+  grid-column: span 2;
+  letter-spacing: -0.03em;
+}
+.format-paragraphs [data-style="heading"] {
+  font-size: 18px;
+  font-weight: 680;
+}
+.format-paragraphs [data-style="subheading"] {
+  font-size: 16px;
+  font-weight: 600;
+}
+.format-paragraphs [data-style="quote"]::before {
+  content: "";
+  height: 1em;
+  width: 3px;
+  background: var(--gold);
+  margin-right: 6px;
+}
+.format-lists button {
+  gap: 8px;
+}
+.format-lists :is(span, svg) {
+  color: var(--accent);
+}
+@container (max-width:740px) {
+  .format-panel {
+    left: auto;
+    right: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .format-panel {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    width: min(340px, 100cqw - 20px);
+  }
+  .note-actions button {
+    padding: 0 9px;
+  }
+  .note-tools:has(.note-format) {
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .note-paper .note-foot {
+    font-size: 11px;
+  }
+}
+
+.note-format .marker-tool svg {
+  width: 20px;
+  height: 20px;
+}
+.note-tools:has(.note-format) .note-heading {
+  min-width: 0;
+}
+/* The hit area stays 44px tall, but the selection fits inside the pill. */
+.notebook .note-format > button,
+.notebook .note-format .quick-marks button {
+  height: 44px;
+  padding: 0;
+  border: solid transparent;
+  border-width: 7px 4px;
+  background-clip: padding-box;
+  border-radius: 15px;
+}
+.notebook .note-format > button:is(:first-child, :last-of-type) {
+  border-radius: 23px;
+}
+.notebook .note-format > button:enabled:hover,
+.notebook .note-format .quick-marks button:enabled:hover {
+  background-clip: padding-box;
+}
+
+.note-format button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 0.6px var(--mac-border);
+}
+.task-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mac-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+.task-progress progress {
+  appearance: none;
+  height: 5px;
+  width: 75px;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--mac-border);
+}
+.task-progress progress::-webkit-progress-bar {
+  background: transparent;
+}
+.task-progress progress::-webkit-progress-value {
+  background: var(--gold);
+  border-radius: 6px;
+  transition: width 0.24s var(--lift);
+}
+.task-progress progress::-moz-progress-bar {
+  background: var(--gold);
+}
+.note-body ul[data-tasks] {
+  padding: 0;
+  list-style: none;
+}
+.note-body ul[data-tasks] > li {
+  position: relative;
+  min-height: 36px;
+  padding: 6px 0 5px 34px;
+  transition: color 0.15s;
+}
+.note-body ul[data-tasks] > li[aria-checked="true"] {
+  color: var(--mac-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--gold);
+}
+.note-body li[role="checkbox"]::before,
+.note-body li[aria-checked="true"]::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+}
+.note-body li[role="checkbox"]::before {
+  width: 20px;
+  height: 20px;
+  border: 1.6px solid var(--mac-muted);
+  border-radius: 50%;
+  transition:
+    background 0.19s,
+    border-color 0.19s,
+    transform 0.19s var(--lift);
+}
+.note-body[contenteditable="true"] li[role="checkbox"]::before {
+  cursor: pointer;
+}
+.note-body li[aria-checked="true"]::before {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.note-body li[aria-checked="true"]::after {
+  width: 6px;
+  height: 11px;
+  border: solid var(--note-marker-ink);
+  border-width: 0 2px 2px 0;
+  transform: translate(7px, 3px) rotate(45deg);
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .note-body ul[data-tasks] > li {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-left: 44px;
+  }
+  .note-body li[role="checkbox"]::before,
+  .note-body li[aria-checked="true"]::after {
+    left: 10px;
+    top: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .notebook[data-editing="true"] .note-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 44px 44px;
+    gap: 4px;
+    padding: 0 6px 6px;
+  }
+  .notebook[data-editing="true"] .note-group {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .notebook[data-editing="true"] .note-columns {
+    top: 144px;
+  }
+  .note-format .quick-marks {
+    padding: 0;
+    gap: 0;
+  }
+  .note-format button {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 329px) {
+  .note-format > button[aria-label="Daftar berpoin"] {
+    display: none;
   }
 }

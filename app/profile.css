@@ -303,16 +303,19 @@
   margin: 20px 4px 0;
 }
 .dossier {
+  text-align: justify;
   font-size: 0.93em;
   overflow-wrap: anywhere;
 }
-.dossier .cv-profile {
+.dossier :is(h3, h4, p, li, .cv-line) {
+  max-width: none;
   text-align: justify;
   text-align-last: start;
   text-wrap: wrap;
   hyphens: auto;
 }
-.dossier header {
+.dossier header,
+.dossier header h2 {
   text-align: center;
 }
 .dossier h2 {
@@ -350,6 +353,9 @@
 .dossier section + section,
 .dossier section > div + div {
   margin-top: 0.86em;
+}
+.dossier li + li {
+  margin-top: 0.22em;
 }
 .dossier ul {
   list-style: disc;

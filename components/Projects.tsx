@@ -108,6 +108,7 @@ export function Projects({
   const [filter, setFilter] = useState<Filter>(null);
   const [start] = useState(() => Date.now());
   const [lastSection, rememberSection] = useState<Destination | null | undefined>(undefined);
+  const [entered, setEntered] = useState(false);
   const front = windows.filter((w) => w.mode === "open").at(-1)?.app;
   function open(app: MacApp) {
     const phone = isPhone();
@@ -143,11 +144,13 @@ export function Projects({
       open("finder");
     }
   }
-  if (section !== lastSection) {
+  // Preparing the desktop for the camera must not mount a window offscreen.
+  if (focused && (!entered || section !== lastSection)) {
+    setEntered(true);
     rememberSection(section);
-    if (focused && section) navigate(section);
-    else if (lastSection === undefined && !isPhone()) open("contacts");
-  }
+    if (section) navigate(section);
+    else if (!entered && !isPhone()) open("contacts");
+  } else if (!focused && lastSection) rememberSection(null);
   const onFilter = useEffectEvent((e: Event) => {
     const category = (e as CustomEvent<string>).detail;
     if (category === "Semua" || isCategory(category)) {

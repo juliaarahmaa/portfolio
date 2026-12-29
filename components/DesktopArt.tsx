@@ -179,7 +179,3 @@ export function AppArt({ app }: { app: (typeof dockApps)[number] }) {
     </i>
   );
 }
-
-export function DockArt() {
-  return dockApps.map((app) => <AppArt key={app} app={app} />);
-}

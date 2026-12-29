@@ -76,14 +76,6 @@
 .folders button:is(:hover, :focus-visible) .folder-icon::after {
   transform: perspective(5em) rotateX(-25deg);
 }
-.mini-bar,
-.mini-apps {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-.mini-apps,
 .app-dock {
   left: 50%;
   transform: translateX(-50%);

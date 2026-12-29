@@ -22,6 +22,10 @@
 .studio h1 {
   font-family: var(--desktop-font);
 }
+.viewfinder {
+  position: absolute;
+  inset: 0;
+}
 .scene {
   position: absolute;
   inset: 0;
@@ -91,7 +95,7 @@
   height: 68cqw;
   transform-origin: center bottom;
   transform-style: preserve-3d;
-  transform: rotateX(6deg);
+  transform: rotateX(0deg);
   transition: transform 0.84s cubic-bezier(0.36, 0.01, 0.19, 1);
 }
 [data-closed="true"] .lid {
@@ -139,16 +143,6 @@
   height: 100%;
   border-radius: 2.05cqw 2.05cqw 0.35cqw 0.35cqw;
   container-type: size;
-}
-.lcd::after {
-  content: "";
-  position: absolute;
-  top: -0.05%;
-  width: 12%;
-  height: 3.6%;
-  left: 44%;
-  background: radial-gradient(circle at 50% 41%, #30435a 1.5%, #16161a 6%, var(--graphite) 8%);
-  border-radius: 0 0 1cqw 1cqw;
 }
 .base {
   position: absolute;
@@ -331,8 +325,7 @@
   background-size: 2.2cqw 2.2cqw;
   box-shadow: 0 -0.3cqw 0.7cqw var(--soft);
 }
-.film::after,
-.signature::before {
+.film::after {
   content: "";
   position: absolute;
   top: -10%;
@@ -409,153 +402,11 @@
   stroke: var(--vanilla);
   stroke-width: 5;
 }
-.signature {
-  position: absolute;
-  top: 34%;
-  left: 31%;
-  width: max-content;
-  display: grid;
-  justify-items: center;
-  color: var(--merlot);
-
-  rotate: -5deg;
-}
-.signature b {
-  background: var(--vanilla);
-  padding: 1.4cqw 2cqw 1.8cqw;
-  font:
-    700 5.28cqw/1.08 Georgia,
-    serif;
-  letter-spacing: -0.06em;
-  clip-path: polygon(
-    0 4%,
-    7% 2%,
-    9% 4%,
-    17% 1%,
-    29% 4%,
-    33% 2%,
-    49% 3%,
-    57% 1%,
-    64% 4%,
-    79% 1%,
-    80% 3%,
-    99% 1%,
-    100% 12%,
-    99% 23%,
-    100% 51%,
-    99% 58%,
-    99.8% 99%,
-    75% 98%,
-    72% 95%,
-    66% 97%,
-    51% 96%,
-    47% 99%,
-    33% 96%,
-    21% 98%,
-    16% 96%,
-    0 99%,
-    1% 72%,
-    0 63%,
-    0.7% 48%,
-    0 33%,
-    1% 28%
-  );
-}
-.signature span {
-  font: 600 2.07cqw/1.3 var(--desktop-font);
-  letter-spacing: 0.01em;
-  margin-top: -0.22cqw;
-  rotate: 6.5deg;
-  background: var(--merlot);
-  color: var(--vanilla);
-  padding: 0.48cqw 1.3cqw 0.64cqw;
-}
-.signature::before {
-  top: -7%;
-  right: -1%;
-  height: 23%;
-  width: 23%;
-  z-index: 1;
-  transform: rotate(24deg);
-  background: #e8c3a2b5;
-}
-.studio .mini-bar {
-  inset: 0 0 auto;
-  height: 4.2%;
-  padding-inline: 2%;
-  gap: 1.45em;
-  font: 500 1.26cqw/1 var(--desktop-font);
-  color: var(--graphite);
-  background: #fffc;
-}
-.mini-bar svg {
-  width: 1.32em;
-  height: 1.32em;
-}
-.mini-bar svg:last-of-type {
-  margin-left: auto;
-}
-.mini-bar .screen-clock span {
-  margin-right: 0.6em;
-}
-.studio .mini-apps {
-  font-size: 4.36cqw;
-  gap: 0.28em;
-  padding: 0.22em;
-  bottom: 2.6%;
-  background: #fffa;
-}
-.workspace .signature {
-  left: 28%;
-  font-size: 1em;
-  scale: 0.84;
-  transform-origin: left center;
-}
-.workspace .cutout {
-  width: min(35cqw, 58cqh);
-  height: min(35cqw, 58cqh);
-}
-.workspace .wallpaper::after {
+.wallpaper::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, transparent 55%, #381b2226 83%, #2d131e56);
-}
-@container (max-width: 980px) {
-  .workspace .signature {
-    left: 14%;
-    scale: 0.89;
-    top: 24%;
-  }
-}
-@container (max-width: 650px) {
-  .workspace .collage {
-    width: 100%;
-  }
-  .workspace .signature {
-    top: 53%;
-    left: 28%;
-    scale: 1.3;
-  }
-  .workspace .cutout {
-    width: 52cqw;
-    height: 52cqw;
-    bottom: 3%;
-  }
-  .workspace .doodles {
-    height: 46%;
-    top: auto;
-    bottom: 4%;
-  }
-  .workspace .postcard {
-    height: 55%;
-  }
-  .workspace .checks {
-    height: 72%;
-  }
-  .workspace .wallpaper::after {
-    background: linear-gradient(#36101a45, transparent 60%);
-  }
 }
 /* Objects keep an independent grab offset so the hinge never moves under a finger. */
 .studio .prop:focus-visible {
@@ -607,10 +458,7 @@
     rotate 0.32s var(--lift),
     scale 0.32s var(--lift);
 }
-.prop:is(:hover, :focus-visible) .object {
-  translate: 0 -1.45cqw;
-  scale: 1.03;
-}
+
 .prop:is([data-held], :focus-visible) {
   z-index: 6;
 }
@@ -961,6 +809,14 @@ body:has(.offline) .scene {
     letter-spacing: -0.026em;
     background: none;
   }
+  .studio .explore-hint[data-expired] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.68s ease,
+      visibility 0s 0.68s;
+  }
   .studio:is([data-closed="true"], [data-focus="true"], :not([data-power="on"])) .explore-hint,
   .studio:has(.cup[data-falling], .prop[data-held], dialog[open]) .explore-hint {
     visibility: hidden;
@@ -968,24 +824,22 @@ body:has(.offline) .scene {
   body:has(.offline) .explore-hint {
     display: none;
   }
-  .studio[data-approach] .workspace[inert] {
+  .studio .workspace {
+    background: transparent;
+  }
+  .studio[data-projected] .workspace[inert] {
     visibility: visible;
-    opacity: 0;
-    transition: opacity 0.21s ease;
-
+    z-index: 1;
     pointer-events: none;
-    will-change: transform, opacity;
   }
-  .studio[data-preview] .workspace[inert] {
-    opacity: 1;
+  .studio:is([data-closed="true"], :not([data-power="on"])) .workspace[inert] {
+    visibility: hidden;
   }
-  .studio[data-approach] .lcd :is(.signature, .mini-apps, .mini-bar),
-  .studio[data-approach] .lcd::after {
-    transition: opacity 0.13s ease;
+  .studio[data-focus="true"] .scene :is(.pendant, .prop, .base) {
+    visibility: hidden;
   }
-  .studio[data-preview] .lcd :is(.signature, .mini-apps, .mini-bar),
-  .studio[data-preview] .lcd::after {
-    opacity: 0;
+  .studio[data-approach] .workspace[inert] {
+    will-change: transform;
   }
   .studio[data-approach] .mac-window {
     transition: none;
@@ -993,10 +847,7 @@ body:has(.offline) .scene {
   .studio[data-approach] .scene {
     will-change: transform;
   }
-  .studio[data-approach] .lid {
-    transform: rotateX(0deg);
-    transition-duration: 0.32s;
-  }
+
   .studio[data-approach] :is(.pendant, .prop, .prop .object, .explore-hint) {
     pointer-events: none;
   }

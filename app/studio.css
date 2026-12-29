@@ -6,7 +6,7 @@
   --twilight: #101917;
   transition: background-color 0.72s ease;
 }
-.scene::before {
+.studio::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -22,7 +22,7 @@
   --shade: rgb(0 0 0/0.67);
   --soft: rgb(0 0 0/0.3);
 }
-[data-night="true"] .scene::before {
+.studio[data-night="true"]::before {
   opacity: 1;
 }
 
@@ -36,9 +36,7 @@
 [data-night="true"] .lcd {
   box-shadow: 0 0 17cqw 3cqw #90caba30;
 }
-[data-night="true"] .mini-apps {
-  background: var(--frost);
-}
+
 [data-night="true"] .base {
   box-shadow: inset 0 0 0 70cqw #11333754;
 }
@@ -56,31 +54,22 @@
     inset -0.3cqw -0.6cqw 1.52cqw #862442ae,
     0 0 2.4cqw #eb557445;
 }
-/* Move the viewpoint over both planes and the props. Front and back have different depth. */
-.rig {
-  perspective-origin: calc(50% + var(--px, 0) * 25cqw) calc(var(--py, 0) * 10cqw);
-  transform: translate(calc(var(--px, 0) * 2.6cqw), calc(var(--py, 0) * 0.65cqw))
-    rotateZ(calc(var(--px, 0) * 1.15deg));
-  transition:
-    perspective-origin 0.48s var(--lift),
-    transform 0.48s var(--lift);
-}
-.studio .prop {
-  translate: calc(var(--px, 0) * var(--depth, 2.2cqw))
-    calc(var(--px, 0) * var(--tilt, -1.55cqw) + var(--py, 0) * var(--depth, 2.2cqw) * 0.42);
-  transition: translate 0.48s var(--lift);
-}
-.cup {
-  --tilt: 1.8cqw;
-  --depth: 2.7cqw;
-}
-.instant {
-  --tilt: -2.3cqw;
-  --depth: -1.6cqw;
-}
-.cube {
-  --tilt: 2.2cqw;
-  --depth: -1.1cqw;
+/* One view transform for all objects and the LCD overlay. The stationary
+   studio backdrop defines the table and never follows the cursor. */
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .viewfinder {
+    transform-origin: 50% 52%;
+    transition: transform 0.55s cubic-bezier(0.18, 0.73, 0.23, 1);
+  }
+  .studio[data-focus="false"]:not([data-approach]) .viewfinder {
+    transform: perspective(2400px)
+      translate3d(calc(var(--eye-x, 0) * 0.85vw), calc(var(--eye-y, 0) * 0.4vh), 0)
+      rotateY(calc(var(--eye-x, 0) * -5deg)) rotateX(calc(var(--eye-y, 0) * 2deg))
+      rotateZ(calc(var(--eye-x, 0) * 1.22deg));
+  }
+  .studio[data-approach] .viewfinder {
+    transition-duration: 0.38s;
+  }
 }
 .instant img {
   object-position: 50% 67%;
@@ -131,9 +120,7 @@
 [data-night="true"] .pendant span {
   opacity: 1;
 }
-.studio .pendant:hover {
-  transform: translateY(5px) rotate(3deg);
-}
+
 .studio .pendant[data-pull] {
   transition: none;
   transform: translateY(var(--pull, 0px));
@@ -276,7 +263,6 @@
     inset -0.3cqw -0.6cqw 1.52cqw #862442ae,
     0 0.21cqw 0.24cqw #89093b77;
   transform-origin: 50% 84%;
-  animation: jelly-breathe 5.4s ease-in-out infinite;
 }
 .glass img {
   width: 88%;
@@ -344,15 +330,6 @@
     scale(calc(0.94 + var(--squeeze, 0)), calc(1.13 - var(--squeeze, 0)));
   transition: transform 0.13s ease-out;
 }
-@keyframes jelly-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.035, 0.953) skewX(2deg);
-  }
-}
 @media (max-aspect-ratio: 9/10) {
   .studio .pendant {
     right: 44%;
@@ -370,10 +347,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio .prop,
   .rig {
-    translate: none;
-    transform: translate(var(--x, 0px), var(--y, 0px));
     perspective-origin: 50% 0;
   }
   .glass {
@@ -402,5 +376,83 @@
   }
   .cow {
     --top: -114cqw;
+  }
+}
+
+/* Keep the pivot at the contact patch, independent of the drag/idle transforms. */
+@media (prefers-reduced-motion: no-preference) {
+  .cube .object {
+    transform-origin: 50% 93%;
+    animation: jelly-in-drop 1.48s 0.12s ease-in-out backwards;
+  }
+  .cube::before,
+  .cube::after {
+    animation: jelly-in-shadow 1.48s 0.12s ease-in-out backwards;
+  }
+}
+@keyframes jelly-in-drop {
+  0% {
+    transform: translateY(-110dvh) rotate(-10deg) scale(0.93, 1.08);
+    animation-timing-function: cubic-bezier(0.36, 0, 0.67, 0.34);
+  }
+  38% {
+    transform: translateY(0) rotate(0) scale(0.94, 1.1);
+  }
+  43% {
+    transform: scale(1.28, 0.69) skewX(5deg);
+  }
+  48% {
+    transform: scale(0.9, 1.15) skewX(-4deg);
+    animation-timing-function: ease-out;
+  }
+  55% {
+    transform: translateY(-31%) rotate(3deg) scale(1.02, 0.98);
+    animation-timing-function: ease-in;
+  }
+  62% {
+    transform: scale(0.96, 1.07) skewX(-3deg);
+  }
+  66% {
+    transform: scale(1.14, 0.84) skewX(3deg);
+  }
+  72% {
+    transform: translateY(-5%) scale(0.945, 1.07) skewX(-2deg);
+  }
+  78% {
+    transform: scale(1.06, 0.94) skewX(1deg);
+  }
+  85% {
+    transform: scale(0.974, 1.03) skewX(-1deg);
+  }
+  92% {
+    transform: scale(1.01, 0.989);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes jelly-in-shadow {
+  0%,
+  17% {
+    opacity: 0;
+    scale: 1.85;
+  }
+  39%,
+  62%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  43% {
+    opacity: 1;
+    scale: 1.18 1.02;
+  }
+  55% {
+    opacity: 0.45;
+    scale: 1.24;
+  }
+  72% {
+    opacity: 0.85;
+    scale: 1.06;
   }
 }

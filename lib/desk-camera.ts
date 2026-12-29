@@ -1,58 +1,81 @@
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-// Measure in the hinge's untransformed coordinate system, independent of pointer tilt.
+// An accelerating dolly for the first half of the journey. Match the slope
+// at the midpoint, then brake smoothly as the glass reaches the viewport.
+function approach(t: number) {
+  if (t <= 0.5) return 1.5 * t * t;
+  const x = 2 * t - 1;
+  return 0.375 + x * (0.75 + x * (0.375 - 0.5 * x));
+}
+
 function cameraView(root: HTMLElement) {
   const table = root.querySelector<HTMLElement>(".table")!;
   const lid = table.querySelector<HTMLElement>(".lid")!;
   const lcd = lid.querySelector<HTMLElement>(".lcd")!;
-  const width = root.clientWidth;
-  const height = root.clientHeight;
-  const screenWidth = lcd.offsetWidth;
-  const screenHeight = lcd.offsetHeight;
+  const width = root.clientWidth,
+    height = root.clientHeight;
+  const screenWidth = lcd.offsetWidth,
+    screenHeight = lcd.offsetHeight;
   const centerX = table.offsetLeft + lcd.offsetLeft + screenWidth / 2;
   const centerY = table.offsetTop - lid.offsetHeight + lcd.offsetTop + screenHeight / 2;
-  const limit = Math.max(width / screenWidth, height / screenHeight) * 1.012;
+  const limit = Math.max(width / screenWidth, height / screenHeight) * 1.006;
+  const ratio = screenWidth / screenHeight / (width / height);
+  const wideMismatch = ratio < 0.84 || ratio > 1.18;
 
   return (scene: HTMLElement, workspace: HTMLElement, hint: HTMLElement, progress: number) => {
-    const scale = limit ** progress;
-    const x = mix(centerX, width / 2, progress);
-    const y = mix(centerY, height / 2, progress);
+    const travel = approach(progress);
+    const scale = mix(1, limit, travel);
+    const pan = 1 - (1 - travel) ** 2;
+    const x = mix(centerX, width / 2, pan);
+    const y = mix(centerY, height / 2, pan);
     scene.style.transform =
-      "translate3d(" +
-      (x - centerX * scale) +
-      "px," +
-      (y - centerY * scale) +
-      "px,0) scale(" +
-      scale +
-      ")";
-    hint.style.opacity = String(clamp(1 - progress * 5));
+      progress === 0
+        ? ""
+        : "translate3d(" +
+          (x - centerX * scale) +
+          "px," +
+          (y - centerY * scale) +
+          "px,0) scale(" +
+          scale +
+          ")";
+    if (!hint.hasAttribute("data-expired")) hint.style.opacity = String(clamp(1 - progress * 5));
 
-    // A short time-based crossfade stays legible even when scrolling stops mid-zoom.
-    if (progress > 0.38 && !root.hasAttribute("data-preview"))
-      root.setAttribute("data-preview", "");
-    else if (progress < 0.32) root.removeAttribute("data-preview");
-    const halfW = (screenWidth * scale) / 2;
-    const halfH = (screenHeight * scale) / 2;
-    const left = Math.max(0, x - halfW);
-    const top = Math.max(0, y - halfH);
-    const w = Math.min(width, x + halfW) - left;
-    const h = Math.min(height, y + halfH) - top;
-    // Match the visible LCD without stretching the menu bar or cutting off the Dock.
-    const fit = Math.min(w / width, h / height);
-    workspace.style.width = Math.round(w / fit) + "px";
-    workspace.style.height = Math.round(h / fit) + "px";
-    workspace.style.transform = "translate3d(" + left + "px," + top + "px,0) scale(" + fit + ")";
-    const radius = screenWidth * 0.02 * scale * clamp((0.99 - progress) * 6);
-    workspace.style.borderRadius = radius / fit + "px";
+    // Only the usable desktop follows the viewport edges. The wallpaper lives
+    // on the LCD itself so resizing the desktop cannot move the collage.
+    const halfW = (screenWidth * scale) / 2,
+      halfH = (screenHeight * scale) / 2;
+    const left = Math.max(0, x - halfW),
+      top = Math.max(0, y - halfH);
+    const w = Math.min(width, x + halfW) - left,
+      h = Math.min(height, y + halfH) - top;
+    let sx = w / width,
+      sy = h / height;
+    // Typical laptop screens keep their native layout throughout. For a portrait
+    // tablet, extend the virtual desktop so Julia and the icons stay proportional.
+    if (wideMismatch) {
+      const fit = Math.min(sx, sy);
+      const boxWidth = Math.round(w / fit) + "px",
+        boxHeight = Math.round(h / fit) + "px";
+      if (workspace.style.width !== boxWidth) workspace.style.width = boxWidth;
+      if (workspace.style.height !== boxHeight) workspace.style.height = boxHeight;
+      sx = sy = fit;
+    }
+    workspace.style.transform =
+      "translate3d(" + left + "px," + top + "px,0) scale(" + sx + "," + sy + ")";
+    const radius = screenWidth * 0.02 * scale * clamp((1 - travel) * 7);
+    workspace.style.borderRadius = radius / sx + "px";
   };
 }
 
-export function createDeskCamera(root: HTMLElement, prepare: () => void) {
+export function createDeskCamera(root: HTMLElement) {
   const scene = root.querySelector<HTMLElement>(".scene")!;
   const workspace = root.querySelector<HTMLElement>(".workspace")!;
   const hint = root.querySelector<HTMLElement>(".explore-hint")!;
-  const table = root.querySelector<HTMLElement>(".table")!;
+  const hideHint = window.setTimeout(() => {
+    hint.setAttribute("data-expired", "");
+    hint.style.removeProperty("opacity");
+  }, 10000);
   const phone = matchMedia("(max-width: 700px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let render: ReturnType<typeof cameraView> | null = null;
@@ -61,17 +84,29 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
     speed = 0;
   let frame = 0,
     lastTime = 0,
-    frequency = 17;
-  function clear() {
+    frequency = 12;
+  let snap = 0;
+  function reset() {
+    clearTimeout(snap);
     cancelAnimationFrame(frame);
     render = null;
     frame = lastTime = target = position = speed = 0;
     root.removeAttribute("data-approach");
-    root.removeAttribute("data-preview");
+
     scene.style.removeProperty("transform");
     hint.style.removeProperty("opacity");
     for (const name of ["transform", "width", "height", "border-radius"])
       workspace.style.removeProperty(name);
+  }
+  // Keep the real desktop mounted at both ends of the journey, including
+  // minimized apps, scroll positions, and open windows with unsaved drafts.
+  function clear() {
+    reset();
+    if (phone.matches) return;
+    const focused = root.dataset.focus === "true";
+    cameraView(root)(scene, workspace, hint, focused ? 1 : 0);
+    if (focused) workspace.style.removeProperty("transform");
+    root.setAttribute("data-projected", "");
   }
   function complete() {
     if (root.dataset.focus !== "true") location.hash = "desktop";
@@ -87,7 +122,10 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
     const rate = speed + distance * frequency;
     position = clamp(target + (distance + rate * seconds) * decay);
     speed = (speed - rate * seconds * frequency) * decay;
-    const settled = Math.abs(position - target) < 0.001 && Math.abs(speed) < 0.012;
+    const atEdge = target === 1 || target === 0;
+    const settled =
+      Math.abs(position - target) < (atEdge ? 0.009 : 0.0007) &&
+      Math.abs(speed) < (atEdge ? 0.09 : 0.009);
     if (settled) {
       speed = 0;
       position = target;
@@ -98,6 +136,7 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
     else if (target === 0) clear();
   }
   function move(next: number, rate: number) {
+    clearTimeout(snap);
     if (phone.matches) return;
     next = clamp(next);
     if (reduced.matches) {
@@ -108,9 +147,6 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
     if (target === next && render) return;
     if (!render) {
       if (next === 0 && position === 0) return;
-      prepare();
-      table.style.removeProperty("--px");
-      table.style.removeProperty("--py");
       root.setAttribute("data-approach", "");
       render = cameraView(root);
       render(scene, workspace, hint, position);
@@ -132,8 +168,13 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
     );
   }
   function scroll(pixels: number) {
-    const travel = Math.min(800, Math.max(500, root.clientHeight * 0.78));
-    move(target + pixels / travel, 17);
+    const travel = Math.max(840, root.clientHeight * 1.5);
+    move(target + pixels / travel, 12);
+    // Let small reversals stay under the user's control before finishing a gesture.
+    if (pixels > 0 && target >= 0.82 && target < 1)
+      snap = window.setTimeout(() => move(1, 12), 145);
+    else if (pixels < 0 && target > 0 && target < 0.085)
+      snap = window.setTimeout(() => move(0, 12), 145);
   }
   function wheel(e: WheelEvent) {
     if (
@@ -151,17 +192,17 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
   }
   function escape(event: KeyboardEvent) {
     // A wheel gesture may start while keyboard focus is still on the document.
-    if (render && !event.defaultPrevented && event.key === "Escape") move(0, 14);
+    if (render && !event.defaultPrevented && event.key === "Escape") move(0, 11);
   }
   function resize() {
-    if (!render) return;
-    if (phone.matches || reduced.matches) {
+    if (!render || phone.matches || reduced.matches) {
       clear();
       return;
     }
     render = cameraView(root);
     render(scene, workspace, hint, position);
   }
+  clear();
   scene.addEventListener("wheel", wheel, { passive: false });
   hint.addEventListener("wheel", wheel, { passive: false });
   window.addEventListener("resize", resize);
@@ -172,13 +213,13 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
       return !!render;
     },
     enter() {
-      move(1, 10.8);
+      move(1, 9);
     },
     withdraw() {
       move(0, 14);
     },
     touch(dy: number) {
-      if (canScroll()) scroll(dy * 2.4);
+      if (canScroll()) scroll(dy * 3.6);
     },
     exit() {
       if (phone.matches || reduced.matches) return;
@@ -188,7 +229,9 @@ export function createDeskCamera(root: HTMLElement, prepare: () => void) {
     },
     clear,
     destroy() {
-      clear();
+      reset();
+      root.removeAttribute("data-projected");
+      clearTimeout(hideHint);
       scene.removeEventListener("wheel", wheel);
       hint.removeEventListener("wheel", wheel);
       window.removeEventListener("resize", resize);

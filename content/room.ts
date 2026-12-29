@@ -20,7 +20,7 @@ export const certificates: Record<string, string> = {
   "pemasaran-digital": "/assets/sertifikat/Sertifikat Marketing Julia Rahma Utami.pdf",
 };
 
-export const exploreHint = "Click my laptop or scroll to explore ->";
+export const exploreHint = "Click my laptop or scroll to explore ↓";
 
 export const employer = "Kika Al Safar Tour & Travel";
 
