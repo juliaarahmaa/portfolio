@@ -1,5 +1,5 @@
 {
-  "name": "portfolio",
+  "name": "portfolio-julia",
   "compatibility_date": "2026-12-01",
   "main": "worker.ts",
   "r2_buckets": [{ "binding": "NOTES", "bucket_name": "portfolio-julia-notes" }],
