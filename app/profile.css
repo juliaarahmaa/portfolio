@@ -1,0 +1,532 @@
+.studio .desktop .menu-bar {
+  background: rgb(250 246 243/0.91);
+  color: var(--mac-ink);
+}
+.studio .pc-back {
+  color: var(--mac-ink);
+}
+.studio .menu-bar .options {
+  max-height: min(70cqh, 425px);
+}
+.studio .menu-bar .picker > button:is(:hover, [aria-expanded="true"]),
+.studio .finder-menu:hover,
+.studio .pc-back:hover {
+  background: var(--mac-hover);
+}
+.studio .folders button span {
+  background: rgb(34 15 22/0.52);
+  text-shadow: 0 1px 2px #281522;
+}
+.studio .folders button:is(:hover, :focus-visible) span {
+  background: var(--mac-active);
+}
+.studio .profile {
+  --status: 0px;
+  transform-origin: center;
+}
+.studio .profile .filebar {
+  display: flex;
+  justify-content: start;
+  grid-area: bar;
+}
+.profile .profile-body {
+  grid-area: content;
+  display: grid;
+  align-items: safe center;
+  justify-items: center;
+  padding: clamp(22px, 4cqw, 62px);
+  overflow: auto;
+  border-left: var(--mac-hairline);
+  background: var(--mac-white);
+  scrollbar-width: thin;
+  font: 400 clamp(15px, 1.18cqw, 17px)/1.54 var(--desktop-font);
+  scrollbar-color: var(--mac-border) transparent;
+  overscroll-behavior: contain;
+  outline-offset: -4px;
+}
+.profile-body > * {
+  max-width: 740px;
+  min-width: 0;
+  width: 100%;
+  animation: appear 0.26s var(--turn);
+}
+.profile-body :is(h2, h3) {
+  font-family: var(--desktop-font);
+  font-weight: 675;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+.profile-body h2 {
+  font-size: clamp(25px, 2.55cqw, 37px);
+  margin-bottom: 0.6em;
+}
+.profile-body small,
+.profile-body figcaption {
+  display: block;
+  font-size: 0.84em;
+  color: var(--mac-muted);
+}
+.profile-body figcaption {
+  text-align: center;
+}
+.profile-body p + p {
+  margin-top: 0.65em;
+}
+.profile-body .link {
+  color: var(--mac-blue);
+}
+.profile-body a:hover {
+  text-decoration: underline;
+}
+@keyframes appear {
+  from {
+    opacity: 0.15;
+    transform: translateY(6px);
+  }
+}
+.journal,
+.graduation {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 32% 1fr;
+  gap: clamp(20px, 3cqw, 46px);
+}
+.leaf p {
+  text-align: justify;
+}
+.graduation strong {
+  display: block;
+  color: var(--mac-blue);
+  margin-block: 12px;
+}
+.portrait,
+.portrait span {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.portrait img {
+  border-radius: var(--mac-radius);
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center 78%;
+}
+.photo-view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+}
+.photo-view[open] {
+  display: grid;
+  place-items: center;
+}
+.photo-view::backdrop {
+  background: rgb(12 12 14/0.86);
+}
+.photo-view img {
+  width: min(95vw, 68dvh);
+  height: 96dvh;
+  object-fit: contain;
+  animation: appear 0.28s var(--turn);
+}
+.photo-view .round {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 1;
+  background: var(--mac-white);
+  border-radius: 50%;
+  color: var(--mac-ink);
+}
+.employer,
+.pin,
+.contact-sheet,
+.archive a,
+.swatches > div,
+.honor footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.employer {
+  padding-bottom: 24px;
+}
+.employer img {
+  width: 62px;
+}
+.employer strong {
+  display: block;
+}
+.accordion .fold {
+  border-top: var(--mac-hairline);
+}
+.fold > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+.fold > button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  rotate: -45deg;
+  margin-right: 6px;
+  transition: rotate 0.3s var(--lift);
+}
+.fold > button[aria-expanded="true"]::after {
+  rotate: 45deg;
+}
+.fold-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.45s var(--turn),
+    opacity 0.32s;
+}
+.fold-body[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.fold-body > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.pin {
+  align-items: start;
+  margin-bottom: 15px;
+  font-size: 0.93em;
+}
+.pin > a {
+  width: 22%;
+  flex: none;
+}
+.pin img,
+.archive img {
+  border-radius: var(--mac-small);
+}
+.pin p,
+.pin ul {
+  margin: 6px 0 12px;
+}
+.honor,
+.contact-sheet {
+  text-align: center;
+}
+.medallion svg {
+  height: 72px;
+  width: 72px;
+  color: var(--mac-blue);
+  margin: 0 auto 22px;
+}
+.honor footer {
+  justify-content: center;
+  margin-top: 22px;
+}
+.honor button,
+.swatches button,
+.contact-sheet a {
+  background: var(--mac-surface);
+  border-radius: var(--mac-small);
+}
+.swatches > div {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 18px 0 24px;
+}
+.swatches button,
+.contact-sheet a {
+  padding-inline: 13px;
+  font-size: 0.9em;
+}
+.swatches button[aria-pressed="true"],
+.contact-sheet a:only-of-type {
+  background: var(--mac-blue);
+  color: var(--mac-white);
+}
+.swatches li {
+  padding-block: 9px;
+}
+.swatches .apps {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.apps img {
+  border-radius: var(--mac-radius);
+}
+.archive a {
+  border-top: var(--mac-hairline);
+  padding-block: 13px;
+}
+.archive img {
+  width: 21%;
+  height: 80px;
+  object-fit: contain;
+}
+.archive svg {
+  margin-left: auto;
+  flex: none;
+}
+.contact-sheet {
+  justify-content: center;
+  flex-direction: column;
+}
+.contact-sheet img {
+  width: 128px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 63%;
+  border-radius: 50%;
+}
+.contact-sheet h2 {
+  margin-bottom: 6px;
+}
+.contact-sheet a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 20px 4px 0;
+}
+.dossier {
+  font-size: 0.93em;
+  overflow-wrap: anywhere;
+}
+.dossier .cv-profile {
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: wrap;
+  hyphens: auto;
+}
+.dossier header {
+  text-align: center;
+}
+.dossier h2 {
+  text-transform: capitalize;
+  margin-bottom: 0.24em;
+}
+.dossier address,
+.cv-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.dossier address {
+  font-size: 0.92em;
+  justify-content: center;
+  font-style: normal;
+}
+.dossier a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mac-blue);
+  min-height: 44px;
+}
+.dossier h3 {
+  margin: 1.2em 0 0.45em;
+  font-size: 1.33em;
+  padding-bottom: 6px;
+  border-bottom: var(--mac-hairline);
+}
+.dossier h4 {
+  font-weight: 700;
+}
+.dossier section + section,
+.dossier section > div + div {
+  margin-top: 0.86em;
+}
+.dossier ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+@container (max-width:970px) {
+  .profile .profile-body {
+    border: 0;
+  }
+}
+@container (max-width:680px) or (max-height:474px) {
+  .studio .profile {
+    --toolbar: 46px;
+  }
+  .studio .profile .filebar {
+    grid-template: none;
+  }
+  .studio .profile .filebar .picker:not(.sort-picker) .options {
+    right: auto;
+    left: 0;
+  }
+  .studio .menu-bar .picker:nth-of-type(3) .options {
+    left: -97px;
+    width: 160px;
+  }
+  .journal,
+  .graduation {
+    grid-template-columns: 1fr;
+  }
+  .journal figure,
+  .graduation figure {
+    width: min(60%, 180px);
+    margin: auto;
+  }
+  .pin {
+    display: block;
+  }
+  .pin a {
+    display: block;
+    width: 112px;
+    margin-bottom: 8px;
+  }
+  .archive a {
+    gap: 10px;
+  }
+  .archive img {
+    height: 62px;
+  }
+}
+@container (max-width:490px) {
+  .studio .menu-bar .screen-clock {
+    display: none;
+  }
+  .studio .profile .filebar .picker:not(.sort-picker) .options {
+    left: auto;
+    right: 0;
+    width: 180px;
+  }
+  .studio .profile .filebar .picker > button {
+    font-size: 14px;
+  }
+}
+@container (max-width:365px) {
+  .studio .menu-bar .finder-menu svg {
+    display: none;
+  }
+  .studio .menu-bar > button,
+  .studio .menu-bar .picker > button {
+    padding-inline: 4px;
+  }
+}
+
+@container (max-width:650px) and (min-height:575px) {
+  .folders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    height: 53%;
+    padding-inline: 4px;
+    max-width: 520px;
+  }
+  .folders .folder-icon {
+    font-size: clamp(48px, 16cqw, 68px);
+  }
+  .folders button {
+    padding: 1px;
+    font-size: clamp(12px, 3.4cqw, 14px);
+  }
+  .folders button span {
+    padding-inline: 3px;
+  }
+}
+
+.files-title {
+  font-size: 16px;
+  margin-left: 15px;
+  letter-spacing: -0.025em;
+}
+.profile-body[data-root="true"] {
+  align-items: start;
+  padding: 20px 10px;
+}
+.file-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 14px 5px;
+}
+.file-shelf button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  grid-template-rows: 72px auto;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  font-weight: 520;
+  border-radius: var(--mac-radius);
+  padding: 12px 4px;
+  color: var(--mac-ink);
+  transition: background 0.18s;
+}
+.file-shelf button:hover {
+  background: var(--mac-hover);
+}
+.file-shelf .folder-icon {
+  font-size: 76px;
+  align-self: center;
+}
+.file-shelf .cv-file {
+  align-self: center;
+  scale: 1.12;
+}
+.file-shelf .desk-symbol {
+  display: none;
+}
+.profile-body {
+  animation: page-reveal 0.26s var(--turn);
+}
+@media (max-width: 700px) {
+  .files-title {
+    font-size: 18px;
+    margin: auto;
+  }
+  .profile-body[data-root="true"] {
+    padding: 0 18px;
+  }
+  .file-shelf {
+    display: block;
+  }
+  .file-shelf button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 16px;
+    border-radius: 0;
+    min-height: 65px;
+    font-size: 17px;
+    font-weight: 450;
+    border-bottom: 1px solid var(--mac-border);
+  }
+  .file-shelf button .desk-symbol {
+    display: block;
+    margin-left: auto;
+    color: var(--mac-muted);
+  }
+  .file-shelf .folder-icon {
+    font-size: 42px;
+  }
+  .file-shelf .cv-file {
+    height: 36px;
+    width: 28px;
+    margin-inline: 7px;
+    scale: 1;
+  }
+  .studio .mac-window .profile .filebar .files-home {
+    position: absolute;
+    left: 7px;
+    color: var(--mac-blue);
+  }
+}

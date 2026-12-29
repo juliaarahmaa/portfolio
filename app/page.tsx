@@ -1,3 +1,5 @@
+import { journal } from "@/content/room";
+import { site } from "@/lib/site";
 import { About } from "@/components/About";
 import { Achievements } from "@/components/Achievements";
 import { Certifications } from "@/components/Certifications";
@@ -7,7 +9,13 @@ import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
 import { Room } from "@/components/Room";
 import "./room.css";
-import { Projects } from "@/components/Projects";
+import "./desktop.css";
+import "./profile.css";
+import "./mac.css";
+import "./studio.css";
+import "./objects.css";
+import "./notes.css";
+import "./phone.css";
 import { Skills } from "@/components/Skills";
 import {
   getAchievements,
@@ -28,37 +36,14 @@ export default function Home() {
 
   return (
     <>
-      <link
-        rel="preload"
-        as="image"
-        href="/atelier.webp"
-        media="(aspect-ratio > 9/10)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href="/atelier-phone.avif"
-        type="image/avif"
-        media="(max-width:600px) and (max-aspect-ratio:9/10)"
-        fetchPriority="high"
-      />
       <link rel="preload" href="/senja.webp" as="image" fetchPriority="high" />
+      <link rel="preload" href="/calf.webp" as="image" />
+      <link rel="preload" href="/wisuda.webp" as="image" />
+      <link rel="preload" href="/paper-cup.webp" as="image" />
       <Room
+        projects={projects}
         panels={{
           tentang: <About />,
-          karya: (
-            <Projects
-              projects={projects.map(({ slug, title, organization, cover, category, gallery }) => ({
-                slug,
-                title,
-                organization,
-                cover,
-                category,
-                gallery: gallery.slice(0, 1),
-              }))}
-            />
-          ),
           pengalaman: <Experience entries={experience} />,
           pendidikan: <Education entries={education} />,
           pencapaian: <Achievements items={achievements} />,
@@ -68,6 +53,37 @@ export default function Home() {
           cv: <Resume />,
         }}
       />
+      <noscript>
+        <article className="offline container">
+          <h2>{site.name}</h2>
+          <strong>{site.role}</strong>
+          {journal.paragraphs.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <h3>Karya</h3>
+          <ul>
+            {projects.map((item) => (
+              <li key={item.slug}>
+                <a className="link" href={"/karya/" + item.slug}>
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={site.cvPath} className="link">
+            CV Julia
+          </a>
+          <a className="link" href={site.linkedin}>
+            LinkedIn
+          </a>
+          <a className="link" href={site.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a className="link" href={"mailto:" + site.email}>
+            Email Julia
+          </a>
+        </article>
+      </noscript>
     </>
   );
 }

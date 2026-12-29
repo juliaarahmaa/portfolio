@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node --experimental-strip-types scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "test:notes": "node --experimental-strip-types --test scripts/notes.test.mjs",
     "tools:install": "node scripts/install-tools.mjs",
     "slop": "antislop .",
     "unslop": "node scripts/run-tool.mjs unslop --recursive ."

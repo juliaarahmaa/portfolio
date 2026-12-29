@@ -1,0 +1,1153 @@
+.display {
+  --mac-white: #fff;
+  --mac-ink: #242426;
+  --mac-muted: #595a61;
+  --mac-blue: #0965c9;
+  --mac-active: #0069da;
+  --mac-sky: #56c2fe;
+  --mac-ice: #9adfff;
+  --mac-sea: #218ce0;
+  --mac-deep: #366eaa;
+  --mac-border: rgb(28 33 39 / 0.14);
+  --mac-dark: rgb(12 17 20 / 0.38);
+  --mac-glint: rgb(255 255 255 / 0.54);
+  --mac-glass: rgb(249 252 255 / 0.26);
+  --mac-bar: rgb(42 28 22 / 0.67);
+  --mac-rail: rgb(235 238 242 / 0.92);
+  --mac-surface: #f6f6f8;
+  --mac-tint: #dbebfd;
+  --mac-grey: #e8e9ec;
+  --mac-hover: rgb(27 36 47 / 0.075);
+  --mac-red: #ff605a;
+  --mac-yellow: #ffbd44;
+  --mac-green: #28c840;
+  --mac-shadow: 0 19px 45px -9px var(--mac-dark), 0 3px 10px var(--mac-border);
+  --mac-radius: 13px;
+  --mac-small: 6px;
+  --mac-hairline: 1px solid var(--mac-border);
+  color: var(--mac-white);
+  font-family: var(--desktop-font);
+}
+.desk-symbol {
+  flex: none;
+}
+.display :is(a, button):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+.folder-icon {
+  display: block;
+  position: relative;
+  width: 1em;
+  aspect-ratio: 1.26;
+  isolation: isolate;
+  flex: none;
+  filter: drop-shadow(0 0.035em 0.04em var(--mac-dark));
+}
+.folder-icon::before,
+.folder-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.folder-icon::before {
+  background: linear-gradient(165deg, var(--mac-sky), var(--mac-blue) 60%);
+  border-radius: 8% / 10%;
+  clip-path: polygon(0 0, 36% 0, 39% 1%, 47% 10%, 50% 11%, 96% 11%, 100% 14%, 100% 100%, 0 100%);
+  box-shadow: inset 0 0.016em var(--mac-glint);
+}
+.folder-icon::after {
+  inset: 21% 0 0;
+  background: linear-gradient(
+    to bottom,
+    var(--mac-ice),
+    var(--mac-sky) 65%,
+    color-mix(in srgb, var(--mac-sky) 70%, var(--mac-sea))
+  );
+  box-shadow:
+    0 -0.055em 0 -0.02em var(--mac-white),
+    0 -0.064em 0.03em -0.016em var(--mac-dark),
+    inset 0 0.015em 0.01em var(--mac-glint),
+    inset 0 -0.014em var(--mac-border);
+  border-radius: 6% 6% 8% 8% / 10% 10% 12% 12%;
+  transform-origin: bottom;
+  transition: transform 0.23s var(--turn);
+}
+.folders button:is(:hover, :focus-visible) .folder-icon::after {
+  transform: perspective(5em) rotateX(-25deg);
+}
+.mini-bar,
+.mini-apps {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.mini-apps,
+.app-dock {
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--mac-glass);
+  border: 1px solid var(--mac-glint);
+  box-shadow:
+    0 2px 9px var(--mac-border),
+    inset 0 0 0 1px var(--mac-border);
+  border-radius: 0.39em;
+  bottom: 2.3%;
+}
+/* Original vector and CSS artwork shared by the distant and focused Dock. */
+.dock-art {
+  overflow: hidden;
+  position: relative;
+  display: block;
+  width: 1em;
+  height: 1em;
+  border-radius: 23%;
+  background: var(--mac-white);
+  box-shadow:
+    0 0.037em 0.07em var(--mac-dark),
+    inset 0 0.02em 0.03em var(--mac-glint);
+}
+.dock-art svg {
+  width: 100%;
+  height: 100%;
+}
+.app-finder {
+  background: linear-gradient(var(--mac-sky), var(--mac-sea) 76%, var(--mac-blue));
+}
+.app-photos b {
+  position: absolute;
+  top: 6%;
+  left: 39%;
+  width: 22%;
+  height: 44%;
+  border-radius: 50%;
+  transform-origin: center bottom;
+}
+.app-browser::before,
+.app-browser::after {
+  content: "";
+  position: absolute;
+}
+.app-browser::before {
+  inset: 6%;
+  border-radius: 50%;
+  border: 0.052em dashed var(--mac-glint);
+  background: radial-gradient(
+    circle at 48% 20%,
+    var(--mac-ice),
+    var(--mac-sea) 60%,
+    var(--mac-blue)
+  );
+}
+.app-browser::after {
+  inset: 3% 40%;
+  background: linear-gradient(var(--mac-red) 50%, var(--mac-white) 50%);
+  clip-path: polygon(50% 0, 98% 50%, 50% 100%, 2% 50%);
+  transform: rotate(39deg);
+}
+.app-mail {
+  background: linear-gradient(var(--mac-blue), var(--mac-sky));
+}
+.app-notes {
+  background:
+    linear-gradient(var(--mac-yellow) 0 25%, transparent 25%),
+    repeating-linear-gradient(var(--mac-white) 0 18%, var(--mac-grey) 18% 20%);
+}
+.app-cv {
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+}
+.app-cv .folder-icon {
+  font-size: 0.94em;
+}
+.workspace {
+  font: 400 14px/1.35 var(--desktop-font);
+  letter-spacing: -0.012em;
+}
+.desktop {
+  --dock-size: clamp(38px, min(5cqw, 7.2cqh), 55px);
+  height: 100%;
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr) calc(var(--dock-size) + 38px);
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--mac-white);
+}
+.pc-back {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  color: var(--mac-white);
+}
+.menu-bar {
+  display: flex;
+  align-items: stretch;
+  padding: 0 48px 0 10px;
+  background: var(--mac-bar);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  z-index: 5;
+  white-space: nowrap;
+  box-shadow: 0 1px var(--mac-border);
+}
+.menu-bar > a,
+.menu-bar button,
+.filebar button,
+.finder-side button,
+.photo-meta a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.menu-bar > a,
+.menu-bar > button,
+.menu-bar .picker > button {
+  padding: 0 11px;
+}
+.menu-bar > a svg {
+  width: 14px;
+}
+.menu-bar > .desk-symbol {
+  margin: auto 3px auto auto;
+}
+.menu-bar .finder-menu {
+  font-weight: 700;
+  gap: 10px;
+}
+.menu-bar .finder-menu svg {
+  width: 21px;
+  height: 21px;
+}
+.menu-bar :is(a, button:not(.options button)):hover,
+.pc-back:hover,
+.menu-bar button[aria-expanded="true"] {
+  background: var(--mac-glass);
+}
+.menu-bar .screen-clock {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-inline: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.folders {
+  justify-self: end;
+  display: grid;
+  width: min(100%, clamp(298px, 29cqw, 410px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  align-content: space-evenly;
+  padding: 2cqh 2cqw 0 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.folders button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 6px;
+  gap: 5px;
+  text-shadow:
+    0 1px 3px var(--color-ink),
+    0 0 6px var(--mac-dark);
+  line-height: 1.25;
+  font-size: clamp(13px, 1.1cqw, 15px);
+  font-weight: 600;
+  border-radius: var(--mac-small);
+}
+.folders .folder-icon {
+  font-size: clamp(48px, 10.6cqh, 84px);
+}
+.folders button span {
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.folders button:is(:focus-visible, :hover) span {
+  background: var(--mac-active);
+  text-shadow: none;
+}
+.app-dock {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  bottom: 9px;
+  z-index: 2;
+  padding: 0.11em 0.13em 0.14em;
+  font-size: var(--dock-size);
+  gap: 0.08em;
+  background: color-mix(in srgb, var(--mac-white) 70%, transparent);
+}
+.app-dock :is(a, button) {
+  position: relative;
+  width: max(44px, 1.11em);
+  height: max(44px, 1.07em);
+  display: grid;
+  place-items: center;
+  border-radius: 0.25em;
+  font-size: inherit;
+}
+.app-dock .dock-art {
+  transition: transform 0.2s var(--turn);
+  transform-origin: bottom;
+}
+.app-dock :is(button, a):is(:hover, :focus-visible) .dock-art {
+  transform: translateY(-0.09em) scale(1.1);
+}
+.app-dock .dock-end {
+  margin-left: 0.2em;
+}
+.dock-end::before {
+  content: "";
+  position: absolute;
+  left: -0.16em;
+  height: 84%;
+  border-left: 1px solid var(--mac-glint);
+}
+.app-dock button[data-running="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: -0.09em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mac-white);
+}
+.dock-window {
+  display: grid;
+  place-items: center;
+  width: 0.98em;
+  height: 0.7em;
+  background: linear-gradient(var(--mac-grey) 22%, var(--mac-white) 22%);
+  border-radius: 4px;
+  color: var(--mac-blue);
+}
+@container (max-width:650px) {
+  .menu-bar {
+    padding-left: 3px;
+    font-size: 13px;
+  }
+  .menu-bar > a,
+  .menu-bar > .desk-symbol,
+  .menu-bar .screen-clock span {
+    display: none;
+  }
+  .menu-bar .menu-search {
+    margin-left: auto;
+  }
+  .menu-bar > button,
+  .menu-bar .picker > button {
+    padding-inline: 6px;
+  }
+  .menu-bar .finder-menu {
+    gap: 5px;
+  }
+  .folders {
+    width: 100%;
+    padding: 0 5%;
+    justify-self: center;
+    max-width: 430px;
+  }
+  .folders button {
+    font-size: 13px;
+  }
+  .app-dock {
+    gap: 0;
+  }
+  .app-dock .dock-end {
+    margin-left: 0.1em;
+  }
+  .dock-end::before {
+    left: -0.05em;
+  }
+}
+@container (max-width:350px) {
+  .menu-bar .finder-menu svg,
+  .app-dock:has(.dock-window) .dock-end {
+    display: none;
+  }
+}
+@container (max-height:430px) {
+  .folders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+    width: 100%;
+    max-width: 620px;
+    padding: 0;
+    justify-self: center;
+  }
+  .folders button {
+    font-size: 12px;
+    gap: 2px;
+    padding: 3px;
+  }
+  .folders .folder-icon {
+    font-size: 39px;
+  }
+}
+
+/* Finder floats above the desktop, constrained by the actual monitor. */
+.files {
+  --sidebar: clamp(195px, 19cqw, 236px);
+  --toolbar: 56px;
+  --status: 44px;
+  position: absolute;
+  inset: calc(44px + 2cqh) max(3cqw, (100% - 1120px) / 2) calc(var(--dock-size) + 42px);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  grid-template-rows: var(--toolbar) minmax(0, 1fr) var(--status);
+  grid-template-areas: "lights bar" "side content" "side status";
+  border-radius: var(--mac-radius);
+  box-shadow:
+    0 0 0 1px var(--mac-border),
+    var(--mac-shadow);
+  background: linear-gradient(
+    to right,
+    var(--mac-rail) var(--sidebar),
+    var(--mac-white) var(--sidebar)
+  );
+  color: var(--mac-ink);
+  transform-origin: 85% 95%;
+  transition:
+    opacity 0.16s,
+    transform 0.32s var(--turn),
+    inset 0.28s var(--turn),
+    border-radius 0.25s;
+  overflow: clip;
+}
+@starting-style {
+  .files {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+}
+.files[data-max="true"] {
+  inset: 44px 0 0;
+  border-radius: 0;
+}
+.files[data-min="true"] {
+  opacity: 0;
+  transform: translateY(4%) scale(0.08);
+  pointer-events: none;
+}
+.loading-window {
+  display: grid;
+  place-content: center;
+  grid-template: 1fr/1fr;
+  place-items: center;
+}
+.window-controls {
+  grid-area: lights;
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+}
+.window-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.window-controls i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  box-shadow: inset 0 0 0 1px var(--mac-border);
+  background: var(--mac-red);
+}
+.window-controls button:nth-child(2) i {
+  background: var(--mac-yellow);
+}
+.window-controls button:last-child i {
+  background: var(--mac-green);
+}
+.window-controls svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  stroke-width: 2.4;
+}
+.window-controls:is(:hover, :focus-within) svg {
+  opacity: 1;
+}
+.finder-side {
+  grid-area: side;
+  padding: 0 10px 15px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.finder-side p {
+  font-size: 12px;
+  color: var(--mac-muted);
+  font-weight: 650;
+  padding: 12px 10px 4px;
+}
+.finder-side button {
+  font-weight: 500;
+  font-size: 13px;
+  width: 100%;
+  text-align: left;
+  gap: 8px;
+  padding: 4px 9px;
+  border-radius: var(--mac-small);
+  justify-content: start;
+}
+.finder-side svg,
+.finder-status svg {
+  color: var(--mac-blue);
+}
+.finder-side button:hover,
+.filebar button:hover,
+.filebar .picker > button[aria-expanded="true"],
+.photo-canvas > button:not(.photo-stage):hover {
+  background: var(--mac-hover);
+}
+.finder-side button[aria-pressed="true"] {
+  background: var(--mac-border);
+}
+.filebar,
+.finder-status,
+.finder-content {
+  border-left: var(--mac-hairline);
+}
+.filebar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 6px;
+  border-bottom: var(--mac-hairline);
+  box-shadow: 0 2px 4px var(--mac-hover);
+  z-index: 2;
+}
+.filebar button {
+  border-radius: var(--mac-small);
+  color: var(--mac-muted);
+}
+.filebar .picker:not(.sort-picker) {
+  margin-right: auto;
+  min-width: 0;
+}
+.filebar .picker > button {
+  width: 100%;
+  padding-inline: 5px;
+  font-weight: 620;
+  font-size: 15px;
+  color: var(--mac-ink);
+}
+.filebar .picker > button span,
+.filename,
+.file-org,
+.finder-status > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.filebar .picker > button .desk-symbol:last-child {
+  width: 13px;
+}
+.filebar .sort-picker > button span {
+  display: none;
+}
+.finder-views {
+  display: flex;
+  position: relative;
+}
+.finder-views::before {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  border-radius: var(--mac-small);
+  background: var(--mac-surface);
+  pointer-events: none;
+}
+.finder-views button {
+  position: relative;
+}
+.finder-views button[aria-pressed="true"] {
+  color: var(--mac-ink);
+}
+.finder-views button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 6px 1px;
+  border-radius: var(--mac-small);
+  background: var(--mac-grey);
+  box-shadow: 0 1px 3px var(--mac-border);
+}
+.finder-views svg {
+  position: relative;
+}
+.finder-search {
+  display: flex;
+  align-items: center;
+  padding-left: 9px;
+  border: 2px solid var(--mac-blue);
+  border-radius: 8px;
+  max-width: min(240px, 29cqw);
+  min-width: 118px;
+  gap: 6px;
+}
+.finder-search input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  font-size: 16px;
+}
+.finder-search button {
+  min-height: 40px;
+}
+.finder-search:focus-within {
+  box-shadow: 0 0 0 2px var(--mac-tint);
+}
+.picker {
+  position: relative;
+}
+.options {
+  position: absolute;
+  z-index: 4;
+  top: 100%;
+  left: 0;
+  width: min(231px, 68cqw);
+  max-height: min(55cqh, 306px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--mac-hairline);
+  box-shadow: 0 6px 24px var(--mac-dark);
+  border-radius: 10px;
+  padding: 4px;
+  background: var(--mac-surface);
+  color: var(--mac-ink);
+  transform-origin: top;
+  transition:
+    transform 0.24s var(--turn),
+    opacity 0.16s ease-out,
+    display 0.24s allow-discrete;
+}
+.sort-picker .options {
+  left: auto;
+  right: 0;
+}
+@starting-style {
+  .options {
+    transform: translateY(-6px) scaleY(0.96);
+    opacity: 0;
+  }
+}
+.picker > button[aria-expanded="false"] + .options {
+  display: none;
+  transform: translateY(-6px) scaleY(0.96);
+  opacity: 0;
+}
+.picker .options button {
+  width: 100%;
+  font-weight: 450;
+  font-size: 14px;
+  padding: 0 9px;
+  justify-content: start;
+  border-radius: var(--mac-small);
+  gap: 8px;
+  color: var(--mac-ink);
+  text-align: left;
+  white-space: normal;
+}
+.options button[aria-pressed="false"] svg {
+  visibility: hidden;
+}
+.picker .options button:is(:focus-visible, :hover) {
+  background: var(--mac-active);
+  color: var(--mac-white);
+}
+.finder-status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 16px;
+  color: var(--mac-muted);
+  background: var(--mac-surface);
+  border-top: var(--mac-hairline);
+}
+.finder-status > span:nth-child(2) {
+  flex: none;
+}
+.finder-status svg {
+  display: inline;
+  margin-right: 6px;
+}
+.finder-status input {
+  width: min(24%, 106px);
+  accent-color: var(--mac-blue);
+  height: 44px;
+  cursor: pointer;
+}
+.finder-content {
+  grid-area: content;
+  min-height: 0;
+}
+.files :is(a, button, input[type="range"]):focus-visible {
+  outline-color: var(--mac-blue);
+  outline-width: 2px;
+}
+.file-items {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  height: 100%;
+  padding: 20px;
+  font-size: 13px;
+}
+[data-view="Ikon"] .file-items {
+  display: grid;
+  grid-auto-rows: max-content;
+  align-items: start;
+  gap: 20px 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--icon-size) + 34px), 1fr));
+  align-content: start;
+}
+.file-item {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 7px;
+  gap: 7px;
+  border-radius: var(--mac-small);
+  min-height: 44px;
+}
+.file-item:hover,
+.file-item:is(:focus-visible, [data-current="true"]) {
+  background: var(--mac-hover);
+}
+.file-item .thumbnail {
+  width: 100%;
+  height: var(--icon-size);
+  position: relative;
+  aspect-ratio: auto;
+}
+.file-item .thumbnail img,
+.photo-strip .thumbnail img {
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px var(--mac-dark));
+}
+.file-item > .desk-symbol {
+  height: var(--icon-size);
+  width: min(74%, var(--icon-size) * 0.82);
+  stroke-width: 0.72;
+  color: var(--mac-deep);
+  fill: var(--mac-surface);
+}
+.filename {
+  font-weight: 500;
+  padding: 2px 4px;
+  max-width: 100%;
+  border-radius: 5px;
+}
+[data-view="Ikon"] .filename {
+  white-space: normal;
+  text-align: center;
+  align-self: start;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.file-item:is(:focus-visible, [data-current="true"]) .filename {
+  background: var(--mac-active);
+  color: var(--mac-white);
+}
+[data-view="Daftar"] .file-items {
+  padding: 0 12px 8px;
+}
+.list-labels,
+[data-view="Daftar"] .file-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.6fr) minmax(0, 1fr) 40px;
+  justify-items: stretch;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+}
+.list-labels {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--mac-muted);
+  border-bottom: var(--mac-hairline);
+  background: var(--mac-white);
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 32px;
+}
+.list-labels span:first-child {
+  grid-column: 1/3;
+}
+[data-view="Daftar"] .file-item:nth-child(odd) {
+  background: var(--mac-surface);
+}
+[data-view="Daftar"] .file-item:is(:hover, :focus-visible, [data-current="true"]) {
+  background: var(--mac-tint);
+}
+[data-view="Daftar"] .file-item :is(.thumbnail, .desk-symbol) {
+  width: 30px;
+  height: 33px;
+}
+.file-org,
+.file-count {
+  color: var(--mac-muted);
+}
+.file-count,
+.list-labels span:last-child {
+  text-align: center;
+}
+.finder-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+  overflow: auto;
+}
+.finder-empty > svg {
+  width: 2em;
+  height: 2em;
+  color: var(--mac-muted);
+}
+.finder-empty button,
+.photo-meta a {
+  color: var(--mac-blue);
+  font-weight: 550;
+}
+
+.photo-browser {
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 20cqw, 266px);
+  grid-template-rows: minmax(0, 1fr) 84px;
+  grid-template-areas: "photo details" "strip details";
+}
+.photo-canvas {
+  grid-area: photo;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  touch-action: pan-y pinch-zoom;
+  min-height: 0;
+  grid-template-rows: 100%;
+  padding-block: 12px;
+}
+.photo-canvas > button {
+  border-radius: var(--mac-small);
+}
+.photo-canvas button:disabled {
+  background: none;
+  opacity: 0.3;
+}
+.photo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+.photo-stage img {
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px var(--mac-border));
+  animation: dim 0.24s both;
+}
+.photo-stage > svg {
+  height: 40%;
+  width: 42%;
+  stroke-width: 0.7;
+  color: var(--mac-deep);
+}
+.photo-meta {
+  grid-area: details;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 16px;
+  overflow: auto;
+  border-left: var(--mac-hairline);
+  font-size: 13px;
+  color: var(--mac-muted);
+}
+.photo-meta strong {
+  color: var(--mac-ink);
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.012em;
+}
+.photo-meta a {
+  justify-content: flex-start;
+  min-height: 44px;
+  flex: none;
+}
+.photo-meta a:hover {
+  text-decoration: underline;
+}
+.photo-strip {
+  grid-area: strip;
+  position: relative;
+  display: flex;
+  justify-content: safe center;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  background: var(--mac-surface);
+  gap: 5px;
+  padding-inline: 7px;
+}
+.photo-strip button {
+  flex: none;
+  width: 57px;
+  height: 62px;
+  border: 2px solid transparent;
+  border-radius: var(--mac-small);
+  padding: 3px;
+}
+.photo-strip .thumbnail {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.photo-strip button[aria-pressed="true"] {
+  background: var(--mac-tint);
+  border-color: var(--mac-blue);
+}
+.photo-strip button:hover {
+  background: var(--mac-grey);
+}
+.photo-browser[data-large="true"] {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  grid-template: 100% /100%;
+  grid-template-areas: "photo";
+  background: var(--mac-ink);
+  color: var(--mac-white);
+}
+.photo-browser[data-large="true"] :is(.photo-meta, .photo-strip) {
+  display: none;
+}
+.photo-browser[data-large="true"] .photo-stage {
+  cursor: zoom-out;
+}
+.photo-dismiss {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+.files:has(.photo-browser[data-large="true"])
+  :is(.window-controls, .filebar, .finder-side, .finder-status) {
+  visibility: hidden;
+}
+.desktop:has(.files[data-max="true"][data-min="false"]) .app-dock {
+  display: none;
+}
+@container (max-width:970px) or (max-height:565px) {
+  .files {
+    --sidebar: 0px;
+    --toolbar: 50px;
+    inset: 51px 10px calc(var(--dock-size) + 30px);
+    grid-template-columns: 136px minmax(0, 1fr);
+    grid-template-areas: "lights bar" "content content" "status status";
+  }
+  .finder-side {
+    display: none;
+  }
+  .window-controls {
+    padding-left: 3px;
+  }
+  .filebar {
+    border-left: 0;
+  }
+  .photo-meta {
+    padding: 12px;
+    gap: 6px;
+  }
+  .photo-browser {
+    grid-template-rows: minmax(0, 1fr) 61px;
+  }
+  .photo-strip button {
+    width: 45px;
+    height: 50px;
+  }
+}
+@container (max-width:870px) {
+  .filebar[data-search="true"] .finder-views {
+    display: none;
+  }
+}
+@container (max-width:680px) or (max-height:474px) {
+  .files {
+    inset: 48px 5px 6px;
+    --toolbar: 88px;
+    --status: 35px;
+  }
+  .desktop[data-window="true"] .app-dock {
+    display: none;
+  }
+  .filebar {
+    grid-column: 1/-1;
+    padding: 0 4px;
+    display: grid;
+    grid-template-columns: 132px minmax(44px, 1fr) 56px 50px;
+    grid-template-rows: 44px 44px;
+  }
+  .window-controls {
+    z-index: 3;
+    align-self: start;
+  }
+  .filebar .picker:not(.sort-picker) {
+    grid-row: 1;
+    grid-column: 2/-1;
+    justify-self: center;
+    margin: 0;
+    max-width: 100%;
+  }
+  .filebar .picker:not(.sort-picker) .options {
+    left: auto;
+    right: 0;
+  }
+  .finder-back {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .finder-views {
+    grid-row: 2;
+    grid-column: 1/3;
+    justify-self: end;
+    padding-right: 6px;
+  }
+  .sort-picker {
+    grid-row: 2;
+    grid-column: 3;
+  }
+  .search-toggle {
+    grid-row: 2;
+    grid-column: 4;
+  }
+  .finder-search {
+    grid-column: 1/-1;
+    grid-row: 2;
+    max-width: 100%;
+  }
+  .filebar[data-search="true"] :is(.finder-back, .sort-picker) {
+    display: none;
+  }
+  .finder-status {
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+  .file-items {
+    padding: 11px;
+    font-size: 12px;
+  }
+  [data-view="Ikon"] .file-items {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--icon-size) + 16px), 1fr));
+    gap: 12px 6px;
+  }
+  [data-view="Daftar"] .file-items {
+    padding: 0 3px 5px;
+  }
+  .list-labels,
+  [data-view="Daftar"] .file-item {
+    grid-template-columns: 32px minmax(0, 1fr) 34px;
+    padding-inline: 5px;
+  }
+  .file-org,
+  .list-labels span:nth-child(2) {
+    display: none;
+  }
+  .photo-browser {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto 56px;
+    grid-template-areas: "photo" "details" "strip";
+  }
+  .photo-canvas {
+    padding-block: 5px;
+  }
+  .photo-meta {
+    padding: 2px 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 0 10px;
+    align-items: center;
+  }
+  .photo-meta strong {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .photo-meta > span {
+    font-size: 12px;
+  }
+  .photo-meta a {
+    grid-area: 1/2/3/3;
+    gap: 1px;
+  }
+  .photo-meta :is(span span, p) {
+    display: none;
+  }
+  .menu-bar .picker:nth-of-type(2) .options {
+    left: -68px;
+    width: min(185px, 54cqw);
+  }
+}
+@container (max-width:480px) {
+  .filebar .picker:not(.sort-picker) .options {
+    right: 0;
+    width: min(206px, 57cqw);
+  }
+}
+@container (max-height:390px) {
+  .files {
+    --toolbar: 44px;
+    --status: 0px;
+    grid-template-rows: 44px minmax(0, 1fr) 0px;
+  }
+  .filebar {
+    display: flex;
+    grid-column: 2;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .filebar .picker:not(.sort-picker) {
+    margin-right: auto;
+  }
+  .filebar .picker:not(.sort-picker) .options {
+    left: 0;
+    right: auto;
+  }
+  .finder-status {
+    display: none;
+  }
+  .finder-views {
+    display: none;
+  }
+  .filebar[data-search="true"] .picker {
+    display: none;
+  }
+  .photo-strip {
+    display: none;
+  }
+  .photo-browser {
+    grid-template-rows: minmax(0, 1fr) auto 0px;
+  }
+}

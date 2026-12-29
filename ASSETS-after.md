@@ -1,10 +1,10 @@
-# Studio asset inventory (after)
+# MacBook asset inventory
 
-218 files, 613,745,042 bytes. Includes files in public and app, excluding generated builds and local tooling. Source references are not network requests. Originals with no direct reference may be the only editable or high resolution copy. Keep unless explicitly approved.
+217 files, 271,522,169 bytes. 85 files are at least 200,000 bytes each. This inventory includes public files, local fonts, licenses and app icons. Build output and local tooling are excluded. Source references do not imply an initial page request. The previous room and original high-resolution sources have been retained.
 
 | Path | Bytes | Referenced by | Review |
 | --- | ---: | --- | --- |
-| app/bricolage-wall.woff2 | 1,584 | components/Hero.tsx |  |
+| app/bricolage-wall.woff2 | 1,584 | No direct reference |  |
 | app/bricolage.woff2 | 40,908 | app/layout.tsx |  |
 | app/bricolagegrotesque-OFL.txt | 4,403 | Font license, keep with font |  |
 | app/carattere-OFL.txt | 4,484 | Font license, keep with font |  |
@@ -12,19 +12,21 @@
 | app/cormorant-OFL.txt | 4,387 | Font license, keep with font |  |
 | app/cormorant-monitor.woff2 | 1,968 | No direct reference |  |
 | app/cormorant.woff2 | 37,640 | No direct reference |  |
-| app/favicon.ico | 15,086 | Next.js file convention |  |
+| app/favicon.ico | 10,215 | Next.js file convention |  |
 | app/ibmplexmono-OFL.txt | 4,456 | Font license, keep with font |  |
-| app/icon.svg | 358 | Next.js file convention |  |
-| app/instrument-wall.woff2 | 2,180 | components/Hero.tsx |  |
+| app/icon.svg | 792 | Next.js file convention, app/phone.css |  |
+| app/instrument-wall.woff2 | 2,180 | No direct reference |  |
 | app/instrument.woff2 | 29,904 | app/layout.tsx |  |
 | app/instrumentsans-OFL.txt | 4,403 | Font license, keep with font |  |
 | app/inter-OFL.txt | 4,377 | Font license, keep with font |  |
 | app/inter-monitor.woff2 | 2,440 | No direct reference |  |
-| app/inter.woff2 | 48,368 | No direct reference |  |
+| app/inter.woff2 | 48,368 | app/mac.css (local SF Pro fallback) |  |
 | app/karla-OFL.txt | 4,384 | Font license, keep with font |  |
 | app/karla.woff2 | 32,116 | No direct reference |  |
 | app/plex.woff2 | 10,016 | No direct reference |  |
 | app/plexMedium.woff2 | 10,056 | No direct reference |  |
+| public/_headers | 43 | Cloudflare static asset headers for /opengraph-image |  |
+| public/acrylic.webp | 8,996 | No direct reference |  |
 | public/app-canva.svg | 3,558 | content/skills.json |  |
 | public/app-excel.svg | 1,644 | content/skills.json |  |
 | public/app-figma.svg | 585 | content/skills.json |  |
@@ -60,7 +62,7 @@
 | public/assets/bs/IMG-20261102-WA0050.jpg | 103,440 | No direct reference |  |
 | public/assets/bs/Story ABS Aktif dan WEBSITE BS 2024_20260809_110054_0000.png | 1,771,953 | No direct reference | Over 500 kB |
 | public/assets/bs/feed hasil seleksi hasil slie=de 1_20260808_200126_0001.png | 2,854,894 | No direct reference | Over 500 kB |
-| public/assets/cv/CV_JULIA RAHMA UTAMI_2026.pdf | 174,323 | lib/site.ts, source for content/resume.json |  |
+| public/assets/cv/CV_JULIA RAHMA UTAMI_2026.pdf | 190,651 | lib/site.ts, app/page.tsx, content/resume.json (public CV with personal number removed) |  |
 | public/assets/freelance/1_20260516_131456_0000.jpg | 1,482,618 | No direct reference | Over 500 kB |
 | public/assets/freelance/2_20260516_131456_0001.jpg | 1,533,865 | No direct reference | Over 500 kB |
 | public/assets/freelance/Copy of LUCKY DRAW QURBAN 2025 M  1447 H (30 x 20 cm)_20260807_200824_0000.png | 5,212,076 | No direct reference | Over 500 kB |
@@ -107,18 +109,9 @@
 | public/assets/hmj/[𝐒𝐞𝐥𝐚𝐦𝐚𝐭 𝐇𝐚𝐫𝐢 𝐏𝐚𝐧𝐠𝐚𝐧 𝐒𝐞𝐝𝐮𝐧𝐢𝐚]menurut FAO sekitar 690 juta orang diseluru.jpg | 321,289 | No direct reference |  |
 | public/assets/hmj/agri berprestasi_20260808_201636_0000.png | 3,423,571 | No direct reference | Over 500 kB |
 | public/assets/hmj/💫✨ [𝐁𝐄𝐑𝐁𝐀𝐆𝐈 𝐁𝐀𝐑𝐄𝐍𝐆 𝐀𝐆𝐑𝐈] ✨💫Hallo Agribisnisian 🌿😊🌿 𝐁𝐄𝐑𝐁𝐀𝐆𝐑𝐈 merupa.jpg | 222,158 | No direct reference |  |
-| public/assets/merchandise/12_20261012_081637_0008.png | 12,330,156 | No direct reference | Over 500 kB |
-| public/assets/merchandise/15_20261012_081648_0011.png | 37,807,595 | No direct reference | Over 500 kB |
-| public/assets/merchandise/22_20261012_081716_0018.png | 35,051,113 | No direct reference | Over 500 kB |
-| public/assets/merchandise/23_20261012_081721_0019.png | 41,125,616 | No direct reference | Over 500 kB |
 | public/assets/merchandise/IMG-20260704-WA0043.jpg | 210,179 | No direct reference |  |
 | public/assets/merchandise/design custom merchandise bs 8_20260704_125009_0000.jpg | 8,511,159 | No direct reference | Over 500 kB |
 | public/assets/merchandise/gift bs 8_20260825_175920_0000.png | 1,601,184 | No direct reference | Over 500 kB |
-| public/assets/merchandise/yearbook bs 8_20261012_083233_0000.png | 39,565,080 | No direct reference | Over 500 kB |
-| public/assets/merchandise/yearbook bs 8_20261012_084002_0000.png | 41,844,659 | No direct reference | Over 500 kB |
-| public/assets/merchandise/yearbook bs 8_20261012_110133_0000.png | 39,930,389 | No direct reference | Over 500 kB |
-| public/assets/merchandise/yearbook bs 8_20261012_110658_0000.png | 48,766,119 | No direct reference | Over 500 kB |
-| public/assets/merchandise/yearbook bs 8_20261012_194123_0000.png | 45,908,483 | No direct reference | Over 500 kB |
 | public/assets/merchandise/yearbook bs 8_20261013_212609_0000.png | 8,411,223 | No direct reference | Over 500 kB |
 | public/assets/photo/WhatsApp Image 2026-11-29 at 1.03.02 PM.jpeg | 32,373 | No direct reference |  |
 | public/assets/photo/WhatsApp Image 2026-11-29 at 1.03.47 PM.jpeg | 50,573 | No direct reference |  |
@@ -153,9 +146,11 @@
 | public/assets/ybm/Tabunganmu mau dipakai untuk apa-.png | 510,806 | No direct reference | Over 500 kB |
 | public/assets/ybm/Template story YBM_20260809_105557_0000.png | 405,378 | No direct reference |  |
 | public/assets/ybm/Template story YBM_20260809_105719_0000.png | 6,842,333 | No direct reference | Over 500 kB |
-| public/atelier-phone.avif | 46,785 | app/page.tsx, components/RoomView.tsx |  |
-| public/atelier-portrait.webp | 150,306 | components/RoomView.tsx |  |
-| public/atelier.webp | 181,454 | app/page.tsx, components/RoomView.tsx |  |
+| public/atelier-phone.avif | 46,425 | components/RoomView.tsx | Previous room, inactive |
+| public/atelier-portrait.webp | 148,390 | components/RoomView.tsx | Previous room, inactive |
+| public/atelier.webp | 181,132 | components/RoomView.tsx | Previous room, inactive |
+| public/calf-smile.webp | 17,418 | components/DeskProps.tsx |  |
+| public/calf.webp | 17,626 | app/page.tsx, components/DeskProps.tsx |  |
 | public/campaign-zis-dan-kurban-1.webp | 175,412 | content/projects/campaign-zis-dan-kurban.json |  |
 | public/campaign-zis-dan-kurban-2.webp | 79,784 | content/projects/campaign-zis-dan-kurban.json |  |
 | public/campaign-zis-dan-kurban-3.webp | 78,786 | content/projects/campaign-zis-dan-kurban.json |  |
@@ -170,7 +165,9 @@
 | public/feed-highlight-story-instagram-2.webp | 50,434 | content/projects/feed-highlight-story-instagram.json |  |
 | public/feed-highlight-story-instagram-3.webp | 89,976 | content/projects/feed-highlight-story-instagram.json |  |
 | public/feed-highlight-story-instagram.webp | 43,908 | content/projects/feed-highlight-story-instagram.json |  |
-| public/julia.webp | 45,894 | components/About.tsx, scripts/render-studio.py |  |
+| public/julia.webp | 45,894 | components/Hero.tsx, components/Polaroid.tsx, components/DeskProps.tsx, components/About.tsx, components/Settings.tsx, components/Contact.tsx, scripts/render-studio.py |  |
+| public/keys.svg | 18,685 | app/room.css | Keyboard texture from scripts/desk-assets.mjs |
+| public/kika.svg | 668 | components/DeskProps.tsx, components/Experience.tsx (redrawn from supplied sample) |  |
 | public/konten-bright-scholarship-1.webp | 168,786 | content/projects/konten-bright-scholarship.json |  |
 | public/konten-bright-scholarship-2.webp | 79,966 | content/projects/konten-bright-scholarship.json |  |
 | public/konten-bright-scholarship.webp | 51,506 | content/projects/konten-bright-scholarship.json |  |
@@ -190,7 +187,7 @@
 | public/konten-ramadan-1447h-3.webp | 153,230 | content/projects/konten-ramadan-1447h.json |  |
 | public/konten-ramadan-1447h-4.webp | 115,964 | content/projects/konten-ramadan-1447h.json |  |
 | public/konten-ramadan-1447h.webp | 36,044 | content/projects/konten-ramadan-1447h.json, scripts/render-studio.py |  |
-| public/landscape.glb | 88,284 | lib/roomScene.ts |  |
+| public/landscape.glb | 88,504 | lib/roomScene.ts | Previous room, inactive |
 | public/materi-visual-webinar-techtalk-1.webp | 89,828 | content/projects/materi-visual-webinar-techtalk.json |  |
 | public/materi-visual-webinar-techtalk-2.webp | 59,138 | content/projects/materi-visual-webinar-techtalk.json |  |
 | public/materi-visual-webinar-techtalk-3.webp | 37,732 | content/projects/materi-visual-webinar-techtalk.json |  |
@@ -200,13 +197,15 @@
 | public/merchandise-mousepad-yearbook-3.webp | 230,584 | content/projects/merchandise-mousepad-yearbook.json |  |
 | public/merchandise-mousepad-yearbook-4.webp | 382,844 | content/projects/merchandise-mousepad-yearbook.json |  |
 | public/merchandise-mousepad-yearbook.webp | 40,262 | content/projects/merchandise-mousepad-yearbook.json |  |
+| public/milk-tea.webp | 17,834 | No direct reference |  |
 | public/mobile.webp | 207,658 | No direct reference | Over 200 kB (check poster/cover) |
-| public/portrait.glb | 55,408 | lib/roomScene.ts |  |
+| public/portrait.glb | 55,596 | lib/roomScene.ts | Previous room, inactive |
 | public/publikasi-kegiatan-organisasi-1.webp | 145,960 | content/projects/publikasi-kegiatan-organisasi.json |  |
 | public/publikasi-kegiatan-organisasi-2.webp | 159,256 | content/projects/publikasi-kegiatan-organisasi.json |  |
 | public/publikasi-kegiatan-organisasi-3.webp | 180,516 | content/projects/publikasi-kegiatan-organisasi.json |  |
 | public/publikasi-kegiatan-organisasi.webp | 43,994 | content/projects/publikasi-kegiatan-organisasi.json |  |
-| public/senja.webp | 15,996 | app/page.tsx, app/room.css |  |
+| public/paper-cup.webp | 15,366 | app/page.tsx, components/TeaCup.tsx | [Brando Makes Branding](https://unsplash.com/photos/white-disposable-cup-qpRclYI9Fac), [Unsplash License](https://unsplash.com/license). White cup photo with separate custom ink overlay. |
+| public/senja.webp | 15,996 | app/page.tsx, app/room.css, app/phone.css |  |
 | public/sertifikat-canva-design.webp | 5,738 | components/Certifications.tsx |  |
 | public/sertifikat-graphic-design-fundamental.webp | 6,078 | components/Certifications.tsx |  |
 | public/sertifikat-pemasaran-digital.webp | 4,960 | components/Certifications.tsx |  |
@@ -215,10 +214,10 @@
 | public/studio-portrait.webp | 124,336 | No direct reference |  |
 | public/studio-tall.webp | 328,944 | No direct reference | Over 200 kB (check poster/cover) |
 | public/studio.webp | 378,728 | No direct reference | Over 200 kB (check poster/cover) |
-| public/surfaces.ktx2 | 16,612 | lib/roomScene.ts |  |
+| public/surfaces.ktx2 | 16,612 | lib/roomScene.ts | Previous room, inactive |
 | public/ucapan-hari-besar-kelulusan-1.webp | 114,620 | content/projects/ucapan-hari-besar-kelulusan.json |  |
 | public/ucapan-hari-besar-kelulusan-2.webp | 309,840 | content/projects/ucapan-hari-besar-kelulusan.json |  |
 | public/ucapan-hari-besar-kelulusan-3.webp | 191,364 | content/projects/ucapan-hari-besar-kelulusan.json |  |
 | public/ucapan-hari-besar-kelulusan.webp | 32,248 | content/projects/ucapan-hari-besar-kelulusan.json |  |
 | public/vscode-icons-license.txt | 1,087 | Icon license, keep with icons |  |
-| public/wisuda.webp | 26,260 | components/Education.tsx |  |
+| public/wisuda.webp | 26,260 | app/page.tsx, components/Polaroid.tsx, components/DeskProps.tsx, components/Education.tsx, app/phone.css |  |
