@@ -97,3 +97,8 @@ export type ProjectPreview = Pick<
   Project,
   "slug" | "title" | "organization" | "cover" | "category" | "gallery"
 >;
+
+export type FinderProject = ProjectPreview & Pick<Project, "period">;
+
+export const views = ["Ikon", "Daftar", "Galeri"] as const;
+export type FinderView = (typeof views)[number];

@@ -1,5 +1,15 @@
 {
   "name": "portfolio",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+  "main": "worker.ts",
+  "r2_buckets": [{ "binding": "NOTES", "bucket_name": "portfolio-julia-notes" }],
+  "ratelimits": [
+    { "name": "NOTES_LIMIT", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } },
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
 }

@@ -1,0 +1,459 @@
+/* The enlarged print stays in the top layer, independent of the camera and the desktop. */
+.studio {
+  --photo-stock: #fffdf5;
+  --photo-ink: #423c35;
+  --print-ease: cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.print-view {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--photo-ink);
+  perspective: 1500px;
+  touch-action: manipulation;
+}
+.print-view[open] {
+  display: grid;
+  place-items: center;
+}
+.print-view::backdrop {
+  background: rgb(22 20 18/0.68);
+  animation: veil-in 0.32s ease-out both;
+}
+.print-view[data-closing="true"]::backdrop {
+  animation: veil-out 0.32s ease-in both;
+}
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes veil-out {
+  to {
+    opacity: 0;
+  }
+}
+.studio .print-turn {
+  position: relative;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(80vw, calc(81dvh * var(--print-ratio)), 480px);
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: var(--print-ratio);
+  transform-style: preserve-3d;
+  container-type: inline-size;
+}
+.print-paper,
+.print-front,
+.print-back {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.print-paper {
+  transform: rotateZ(-3deg);
+  transform-style: preserve-3d;
+  transition: transform 0.98s var(--print-ease);
+}
+.print-turn[data-back="true"] .print-paper {
+  transform: rotateZ(2deg) rotateY(180deg);
+}
+.print-view[data-closing="true"] .print-paper {
+  transition-duration: 0.28s;
+  transform: rotateY(0deg);
+}
+.print-front,
+.print-back {
+  border-radius: 0.6cqw;
+  backface-visibility: hidden;
+  box-shadow:
+    inset 0 0 0 1px #48321e10,
+    0 2px 0 #d9d2c5,
+    0 12px 38px #140d094d;
+  background: var(--photo-stock);
+}
+.print-front {
+  padding: 5%;
+}
+.print-front img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 0 1px 1px #29222419;
+}
+.print-back {
+  transform: rotateY(180deg);
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(135deg, transparent 0 2px, #90785d08 2px 3px), #f4efdf;
+}
+.print-back::before {
+  content: "";
+  position: absolute;
+  inset: 5% 5% 8%;
+  box-shadow:
+    inset 0 0 0 1px #695d4730,
+    inset 0 2px 4px #6c5d4713;
+  border-radius: 1cqw;
+  background: #fffdf436;
+}
+.print-back span {
+  position: relative;
+  display: block;
+  rotate: -4deg;
+  padding: 2cqw 1cqw;
+  font: 550 6.4cqw/1.3 var(--desktop-font);
+  letter-spacing: -0.045em;
+  border-bottom: 1px solid #93744d5c;
+}
+.print-back span::before {
+  content: "";
+  display: block;
+  margin: 0 auto 3.6cqw;
+  width: 11cqw;
+  aspect-ratio: 1;
+  background: url(/icon.svg) center / contain no-repeat;
+}
+.print-view .print-close {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: var(--photo-stock);
+  color: var(--photo-ink);
+  box-shadow: var(--small-shadow);
+}
+.print-view .print-close:hover {
+  background: white;
+}
+.studio .print-turn:focus-visible {
+  outline-color: var(--photo-stock);
+  outline-offset: 10px;
+}
+.cube[aria-expanded="true"] {
+  z-index: 7;
+}
+.cube .jelly-note {
+  position: absolute;
+  pointer-events: none;
+  left: calc(50% + var(--caption-offset, 0px));
+  top: calc(100% + 6px);
+  translate: -50% 0;
+  display: block;
+  width: min(280px, 72vw);
+  text-wrap: balance;
+  text-align: center;
+  font: 600 clamp(13px, 1.1vw, 16px)/1.35 var(--desktop-font);
+  letter-spacing: -0.024em;
+  color: var(--merlot);
+}
+.cube[data-above] .jelly-note {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+.cube .jelly-note:not(:empty) {
+  animation: caption-in 0.42s var(--lift) both;
+}
+[data-night="true"] .jelly-note {
+  color: #ffc1d7;
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.96);
+  }
+}
+
+/* The artwork tips at the bottom of the paper cup. Only its shadow spreads on impact. */
+.studio .cup[data-falling] {
+  cursor: default;
+  z-index: 7;
+}
+.studio .cup[data-falling] .object {
+  rotate: none;
+  scale: none;
+  translate: none;
+  transition: none;
+}
+.cup::before,
+.cup::after {
+  transition:
+    opacity 0.2s,
+    scale 0.23s;
+}
+.cup[data-landed]::before {
+  scale: 1.8 1.45;
+  opacity: 0.68;
+}
+.cup[data-landed]::after {
+  opacity: 0.35;
+}
+.machine[aria-busy="true"] {
+  cursor: progress;
+}
+.fault,
+.boot-screen {
+  pointer-events: none;
+}
+[data-power="fault"] .fault {
+  animation: signal-loss 0.32s ease-out both;
+}
+@keyframes signal-loss {
+  0% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.9;
+    transform: skewX(-4deg);
+  }
+  53% {
+    opacity: 0.75;
+    transform: skewX(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.boot-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #070708;
+  opacity: 1;
+}
+[data-power="fault"] .boot-screen {
+  animation: veil-in 0.18s 0.14s ease-in both;
+}
+[data-power="waking"] .boot-screen {
+  animation: veil-out 0.52s ease-in-out both;
+}
+.boot-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+[data-power="booting"] .boot-mark {
+  opacity: 1;
+  animation: veil-in 0.3s ease both;
+}
+.boot-mark svg {
+  width: 12.2%;
+  margin-top: -4%;
+}
+.boot-mark i {
+  position: absolute;
+  top: 71%;
+  height: max(2px, 0.72cqw);
+  width: 30%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #545459;
+}
+.boot-mark i::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: currentColor;
+  border-radius: inherit;
+}
+[data-power="booting"] .boot-mark i::after {
+  animation: boot-progress 2.4s 0.14s ease-in-out both;
+}
+@keyframes boot-progress {
+  0% {
+    transform: scaleX(0.03);
+  }
+  25% {
+    transform: scaleX(0.34);
+  }
+  48% {
+    transform: scaleX(0.48);
+  }
+  57% {
+    transform: scaleX(0.5);
+  }
+  88% {
+    transform: scaleX(0.88);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print-paper,
+  .print-turn[data-back="true"] .print-paper {
+    transform: none;
+  }
+  .print-turn[data-back="true"] .print-front,
+  .print-turn[data-back="false"] .print-back {
+    visibility: hidden;
+  }
+  .print-turn .print-back {
+    transform: none;
+  }
+  [data-power="fault"] .fault {
+    animation: none;
+  }
+}
+
+/* A white sweep, with the back seam and front bevel anchoring the objects. */
+.studio:not([data-night="true"]) {
+  --tabletop: #faf9f7;
+  --desk-surface: #fff;
+  --horizon: #e2dfdb;
+  --desk-edge: #eeece9;
+}
+.studio[data-night="true"] {
+  --desk-surface: #20312f;
+  --horizon: #0b1211;
+  --desk-edge: #17211f;
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: calc(var(--axis) - var(--w) * 0.23) 0 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 85%,
+      #44331b06 88%,
+      var(--desk-surface) 88.25%,
+      var(--desk-edge) 89%,
+      transparent 94%
+    ),
+    radial-gradient(ellipse 65% 70% at 30% 48%, var(--desk-surface), transparent),
+    linear-gradient(
+      var(--horizon),
+      var(--desk-edge) 1px,
+      var(--desk-surface) 11%,
+      var(--tabletop) 88%,
+      var(--desk-edge)
+    );
+  box-shadow:
+    0 -1px 2px #4029090c,
+    0 -8px 25px #46342307,
+    0 -30px 85px #47371e0b;
+}
+.studio .cup {
+  --air: 0px;
+  --rise: 0;
+}
+.studio .cup .object {
+  translate: none;
+  scale: none;
+  rotate: none;
+  transform: translateY(calc(-1 * var(--air)));
+  transition: opacity 0.4s;
+}
+.studio .cup::before,
+.studio .cup::after {
+  pointer-events: none;
+  opacity: calc(1 - var(--rise) * 0.73);
+  transform: scale(calc(1 + var(--rise) * 0.9), calc(1 + var(--rise) * 1.6));
+  scale: none;
+  transform-origin: center;
+  transition: none;
+}
+.studio .cup::before {
+  bottom: -5%;
+  height: 11%;
+  width: 76%;
+  left: 12%;
+  filter: blur(calc(var(--rise) * 12px));
+}
+.studio .cup::after {
+  height: 17%;
+  bottom: -4%;
+  left: 5%;
+  width: 134%;
+  rotate: -7deg;
+}
+.studio .cup[data-landed] {
+  pointer-events: none;
+}
+.studio .cup[data-landed] .object {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.studio .cup[data-landed]::before,
+.studio .cup[data-landed]::after {
+  transform: translate(var(--rest-x), var(--rest-y)) scale(2.6, 1.4);
+}
+.studio .cup[data-landed]:focus-visible {
+  outline: 0;
+}
+.studio .cup[data-landed]:focus-visible .object {
+  outline: 3px solid var(--mac-blue);
+}
+@media (min-width: 701px) and (max-aspect-ratio: 9/10) {
+  .studio {
+    --w: 43vw;
+    --axis: calc(50% + var(--w) * 0.14);
+  }
+  .studio .cow {
+    --left: -59cqw;
+    --top: -24cqw;
+    --size: 35cqw;
+  }
+  .studio .instant {
+    --left: -61cqw;
+    --top: 12cqw;
+    --size: 26cqw;
+  }
+  .studio .instant.second {
+    --left: -50cqw;
+    --top: 26cqw;
+  }
+  .studio .cup {
+    --left: 116cqw;
+    --top: -48cqw;
+    --size: 23cqw;
+  }
+  .studio .cube {
+    --left: 118cqw;
+    --top: 12cqw;
+    --size: 32cqw;
+  }
+  .studio .pendant {
+    right: 7%;
+  }
+}
+
+.studio .instant {
+  pointer-events: none;
+}
+.studio .instant .object {
+  pointer-events: auto;
+}
+
+.studio .cup .splash {
+  position: absolute;
+  max-width: none;
+}
+.studio .cup[data-landed] {
+  z-index: 4;
+}

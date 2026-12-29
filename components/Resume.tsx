@@ -1,21 +1,19 @@
 import cv from "@/content/resume.json";
-import { site } from "@/lib/site";
 
 // The three-page CV is typeset as flowing text so phone readers can zoom and select it.
 export function Resume() {
-  const [email, phone, city] = cv.contact;
+  const [email, city] = cv.contact;
   return (
     <article className="dossier" tabIndex={0} aria-label="Curriculum vitae Julia">
       <header>
         <h2>{cv.name.toLowerCase()}</h2>
         <address>
           <a href={"mailto:" + email}>{email}</a>
-          <a href={"https://wa.me/" + site.whatsapp}>{phone}</a>
           <span>{city}</span>
         </address>
       </header>
       <h3>Profil</h3>
-      <p>{cv.profile}</p>
+      <p className="cv-profile">{cv.profile}</p>
       <h3>Pendidikan</h3>
       <div className="cv-line">
         <strong>{cv.degree}</strong>

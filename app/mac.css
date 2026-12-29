@@ -1,0 +1,995 @@
+@font-face {
+  font-family: "Inter UI";
+  src: url("./inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.display {
+  --frost: rgb(255 255 255/0.8);
+  --pane: #f1f1f6;
+  --sidebar-fill: #fafafc;
+  --sheet: #fff;
+  --small-shadow: 0 4px 16px #1514281c, 0 0 1px #10101c33;
+  --window-radius: 21px;
+  --inner-radius: 16px;
+  --bar-height: 32px;
+  --bar-fill: rgb(252 250 250/0.84);
+  --mac-shadow: 0 24px 54px -14px #18132159, 0 4px 14px #180f221f;
+  -webkit-font-smoothing: antialiased;
+}
+.studio[data-night="true"] {
+  --pane: #232428;
+  --sidebar-fill: #2d2e32;
+  --sheet: #37383d;
+  --frost: rgb(30 30 35/0.89);
+  --bar-fill: rgb(24 24 29/0.9);
+  --mac-ink: #fafaff;
+  --mac-muted: #c3c4cc;
+  --mac-hover: rgba(235, 240, 255, 0.1);
+  --mac-border: #f6f6ff2b;
+  --mac-glint: #ffffff38;
+  --small-shadow: 0 6px 16px #0003, 0 0 1px #fff6;
+  color-scheme: dark;
+}
+[data-night="true"] .mac-window {
+  --mac-rail: #2a2c30ed;
+  --mac-surface: #34363a;
+  --mac-tint: #2c4a68;
+  --mac-grey: #47484d;
+  --mac-blue: #71bcff;
+  --mac-white: #232428;
+}
+[data-night="true"]
+  .mac-window
+  :is(.options, .picker, .profile-body, .finder-side, .finder-content) {
+  color: var(--mac-ink);
+}
+.studio :is(.desktop, .mini-bar, .signature b) {
+  font-family: var(--desktop-font);
+  font-optical-sizing: auto;
+}
+.studio .desktop {
+  --dock-size: clamp(36px, min(5.35cqw, 7.25cqh), 58px);
+  --lower: calc(var(--dock-size) + 43px);
+  display: block;
+  letter-spacing: -0.018em;
+}
+.studio .desktop .menu-bar {
+  height: var(--bar-height);
+  display: flex;
+  align-items: center;
+  padding: 0 13px 0 10px;
+  z-index: 22;
+  background: var(--bar-fill);
+  color: var(--mac-ink);
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  font-weight: 450;
+}
+.studio .desktop .menu-bar :is(button, a) {
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  padding-inline: 11px;
+  height: 100%;
+  min-height: 0;
+  border-radius: 5px;
+}
+.studio .desktop .menu-bar :is(button, a):hover {
+  background: var(--mac-hover);
+}
+.apple-home svg {
+  width: 15px;
+  height: 18px;
+  margin-top: -2px;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 15px;
+  padding-right: 8px;
+}
+.status-icons .desk-symbol {
+  stroke-width: 2.7;
+}
+.studio .desktop .menu-bar .screen-clock {
+  display: block;
+  min-width: 51px;
+}
+.studio .mini-bar {
+  background: var(--bar-fill);
+  color: var(--mac-ink);
+}
+.mini-bar svg:first-child {
+  width: 1.06em;
+}
+.mini-bar svg:nth-of-type(2) {
+  margin-left: auto;
+  width: 2em;
+}
+.mini-bar svg:last-of-type {
+  margin-left: 0;
+}
+.user-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  left: 2%;
+  top: calc(var(--bar-height) + 22px);
+  background: var(--frost);
+  box-shadow: var(--small-shadow);
+  border: 1px solid var(--mac-glint);
+  border-radius: 25px;
+  padding: 12px 29px 12px 15px;
+  color: var(--mac-ink);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.037em;
+}
+.studio .avatar {
+  border-radius: 50%;
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+  object-position: 60% 61%;
+}
+.studio .desktop .folders {
+  position: absolute;
+  right: 1.5vw;
+  top: calc(var(--bar-height) + 18px);
+  width: 124px;
+  height: auto;
+  max-height: calc(100% - var(--lower) - var(--bar-height) - 24px);
+  padding: 0;
+  grid-template: repeat(3, auto) / 1fr;
+  gap: 10px;
+  font-weight: 500;
+}
+.studio .folders button {
+  min-height: 68px;
+}
+.studio .folders .folder-icon {
+  font-size: clamp(50px, 7.65cqh, 64px);
+}
+.cv-file {
+  display: block;
+  width: 39px;
+  height: 51px;
+  background:
+    linear-gradient(135deg, #e0e0e3 50%, white 50%) top right/12px 12px no-repeat,
+    repeating-linear-gradient(#a3a0a0 0 1px, transparent 1px 4px) 50% 70%/70% 60% no-repeat,
+    white;
+  box-shadow: var(--small-shadow);
+  border-radius: 3px;
+  clip-path: polygon(0 0, 68% 0, 100% 24%, 100% 100%, 0 100%);
+}
+.studio .desktop .app-dock {
+  display: flex;
+  gap: 0.05em;
+  background: var(--frost);
+  padding: 0.11em 0.14em 0.17em;
+  bottom: max(9px, env(safe-area-inset-bottom));
+  z-index: 21;
+}
+.dock-art {
+  --mac-white: white;
+  --mac-ink: #132437;
+  --mac-blue: #1072f4;
+  --mac-grey: #d8d8da;
+  --mac-glint: #ffffffb0;
+}
+.app-contacts {
+  background: linear-gradient(#d8d5cb, #bfbdb5);
+  color: #a09e94;
+}
+.app-settings {
+  background: linear-gradient(130deg, #bcbec4, #808289 80%);
+}
+
+.app-photos b {
+  height: 42%;
+  top: 8%;
+  width: 24%;
+  left: 38%;
+  border-radius: 60% 60% 37% 37%;
+}
+.app-browser::before {
+  border-width: 0.042em;
+}
+.app-notes {
+  background:
+    linear-gradient(#ffdf68, #ffca36 24%, #e3af48 25%, transparent 25%),
+    repeating-linear-gradient(white 0 14%, #e0e0e0 14% 15.8%);
+}
+.app-mail {
+  background: linear-gradient(#3385fa, #57bfff);
+}
+.app-dock button[data-running="true"]::after {
+  background: var(--mac-ink);
+  bottom: -0.115em;
+  width: 4px;
+  height: 4px;
+}
+.app-dock button::before {
+  content: attr(aria-label);
+  position: absolute;
+  left: 50%;
+  bottom: 140%;
+  transform: translateX(-50%);
+  line-height: 1.3;
+  font-size: 13px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--sidebar-fill);
+  box-shadow: var(--small-shadow);
+  color: var(--mac-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.app-dock button:focus-visible::before {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .app-dock button:hover::before {
+    opacity: 1;
+    transition-delay: 0.32s;
+  }
+  .app-dock button:hover .dock-art {
+    transform: translateY(-0.16em) scale(1.24);
+  }
+  .app-dock button:has(+ button:hover) .dock-art,
+  .app-dock button:hover + button .dock-art {
+    transform: translateY(-0.04em) scale(1.065);
+  }
+}
+.app-dock button:active .dock-art {
+  filter: brightness(0.72);
+}
+.mac-window {
+  --ww: min(100% - 28px, 980px);
+  --wh: min(100% - var(--lower) - var(--bar-height) - 25px, 665px);
+  --dx: 0px;
+  --dy: 0px;
+  position: absolute;
+  width: var(--ww);
+  height: var(--wh);
+  left: clamp(6px, calc((100% - var(--ww)) / 2 + var(--dx)), calc(100% - var(--ww) - 6px));
+  top: clamp(
+    calc(var(--bar-height) + 6px),
+    calc((100% + var(--bar-height) - var(--lower) - var(--wh)) / 2 + var(--dy)),
+    calc(100% - var(--wh) - var(--lower))
+  );
+  box-shadow:
+    0 0 0 1px var(--mac-border),
+    var(--mac-shadow);
+  border-radius: var(--window-radius);
+  background: var(--pane);
+  color: var(--mac-ink);
+  overflow: clip;
+  transition:
+    width 0.29s var(--turn),
+    height 0.29s var(--turn),
+    left 0.29s var(--turn),
+    top 0.29s var(--turn),
+    box-shadow 0.22s;
+  container-type: size;
+  outline: none;
+}
+.mac-window[data-app="contacts"] {
+  --ww: min(100% - 20px, 494px);
+  --wh: min(100% - var(--lower) - var(--bar-height) - 24px, 590px);
+}
+.mac-window[data-app="settings"] {
+  --ww: min(100% - 22px, 768px);
+  --wh: min(100% - var(--lower) - var(--bar-height) - 24px, 558px);
+  --dx: -40px;
+}
+.mac-window[data-app="mail"] {
+  --ww: min(100% - 20px, 380px);
+  --wh: min(100% - var(--lower) - var(--bar-height) - 24px, 360px);
+  --dx: 12vw;
+  --dy: 4vh;
+}
+.mac-window[data-app="browser"] {
+  --ww: min(100% - 18px, 855px);
+  --dx: 6vw;
+  --dy: 28px;
+}
+.mac-window[data-app="notes"] {
+  --dx: -5vw;
+}
+.mac-window[data-app="photos"] {
+  --dx: 4vw;
+  --dy: -16px;
+}
+.mac-window[data-moving] {
+  transition: none;
+  user-select: none;
+}
+.mac-window[data-zoom="true"] {
+  width: 100%;
+  height: calc(100% - var(--bar-height) - var(--lower) + 5px);
+  top: var(--bar-height) !important;
+  left: 0 !important;
+  border-radius: 8px;
+}
+.mac-window[data-front="false"] {
+  box-shadow:
+    0 0 0 1px var(--mac-border),
+    var(--small-shadow);
+}
+.mac-window[inert] {
+  pointer-events: none;
+}
+.mac-window .files {
+  inset: 0;
+  transition: none;
+  transform: none;
+  opacity: 1;
+  box-shadow: none;
+  border-radius: 0;
+}
+.mac-window .window-controls {
+  grid-area: auto;
+  position: absolute;
+  top: 0;
+  left: 10px;
+  z-index: 9;
+  padding: 0;
+  touch-action: none;
+  color: #29252b;
+}
+.mac-window .window-controls button {
+  min-width: 20px;
+  width: 20px;
+  min-height: 44px;
+}
+.mac-window .window-controls i {
+  height: 12px;
+  width: 12px;
+  box-shadow: inset 0 0 0 0.6px #0001;
+}
+.mac-window .window-controls svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.7;
+}
+.mac-window[data-front="false"] .window-controls:not(:hover) i {
+  background: #bdbdc3;
+}
+.handle,
+.mac-window .filebar {
+  touch-action: none;
+  user-select: none;
+}
+.handle {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 44px;
+  z-index: 4;
+  cursor: default;
+}
+.mac-window :is(h2, h3, h4) {
+  font-family: var(--desktop-font);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+.personal,
+.setting-page,
+.reader-page {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mac-border) transparent;
+  outline-offset: -4px;
+}
+.mac-window:is([data-app="mail"], [data-app="contacts"]) > .handle {
+  background: linear-gradient(var(--pane) 65%, transparent);
+}
+.personal {
+  padding: 40px clamp(12px, 7cqw, 36px) 25px;
+  text-align: center;
+}
+.about-page,
+.setting-page {
+  font-size: 16px;
+  letter-spacing: -0.022em;
+}
+.about-page {
+  max-width: 550px;
+  margin: auto;
+}
+.about-page .portrait {
+  width: clamp(94px, 23cqw, 114px);
+  min-width: 0;
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px #15142626;
+}
+.about-page .portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 59% 60%;
+  border-radius: 50%;
+}
+.personal h2,
+.setting-page h2 {
+  font-size: clamp(23px, 5.7cqw, 29px);
+  margin: 14px 0 4px;
+  line-height: 1.1;
+}
+.about-page > p,
+.contact-sheet p,
+.setting-page > a {
+  color: var(--mac-muted);
+  font-size: 15px;
+}
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 12cqw - 32px, 25px);
+  margin: 24px auto 25px;
+}
+.contact-actions a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-size: 13px;
+  min-width: 50px;
+}
+.contact-actions i {
+  height: 48px;
+  width: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: var(--small-shadow);
+  background: var(--sheet);
+  transition: transform 0.2s var(--lift);
+}
+.contact-actions svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.2;
+}
+.contact-actions a:hover i {
+  transform: translateY(-3px);
+}
+.contact-actions a:active i {
+  transform: scale(0.93);
+}
+.bio,
+.settings-group {
+  background: var(--sheet);
+  border-radius: var(--inner-radius);
+  text-align: left;
+  padding: 18px 20px;
+}
+.bio h3 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+.bio p {
+  line-height: 1.42;
+  margin-top: 0.8em;
+}
+.bio > a,
+.reader-page article > a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--mac-blue);
+  min-height: 44px;
+  margin-top: 6px;
+}
+.contact-sheet {
+  height: 100%;
+  justify-content: safe center;
+}
+.contact-sheet nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 20px;
+}
+.contact-sheet nav a {
+  background: var(--sheet);
+  margin: 0;
+  padding-inline: 5px;
+  gap: 3px;
+}
+.contact-sheet nav svg {
+  width: 15px;
+}
+.settings-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(202px, 29%) 1fr;
+  padding: 7px;
+}
+.settings-grid nav {
+  padding: 45px 9px 8px;
+  background: var(--sidebar-fill);
+  box-shadow: var(--small-shadow);
+  border-radius: calc(var(--window-radius) - 5px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.settings-grid nav button {
+  justify-content: flex-start;
+  font-weight: 450;
+  letter-spacing: -0.023em;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  border-radius: 10px;
+  padding: 5px 8px;
+  min-height: 40px;
+}
+.settings-grid nav .account {
+  margin-bottom: 12px;
+  line-height: 1.2;
+  min-height: 54px;
+}
+.account strong {
+  font-size: 13px;
+}
+.account small {
+  display: block;
+  margin-top: 3px;
+  color: var(--mac-muted);
+}
+.settings-grid .account img {
+  width: 36px;
+  height: 36px;
+}
+.settings-grid nav i {
+  background: var(--mac-sea);
+  color: white;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+.settings-grid nav button:nth-of-type(2) i {
+  background: #26273c;
+}
+.settings-grid nav button:nth-of-type(3) i {
+  background: #5856d6;
+}
+.settings-grid nav button:nth-of-type(4) i {
+  background: #8e8e93;
+}
+.settings-grid nav button[aria-pressed="true"] {
+  background: var(--mac-border);
+}
+.settings-grid nav button:hover {
+  background: var(--mac-hover);
+}
+.setting-page {
+  text-align: center;
+  padding: 42px clamp(12px, 3.3cqw, 36px) 14px;
+  animation: appear 0.19s;
+}
+.setting-page .avatar {
+  width: 92px;
+  height: 92px;
+  margin: auto;
+}
+.setting-page h2 {
+  font-size: 25px;
+}
+.setting-page > a {
+  overflow-wrap: anywhere;
+}
+.settings-group {
+  padding: 0 16px;
+  font-size: 14.5px;
+  margin-top: 20px;
+}
+.settings-group > * {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
+}
+.settings-group > * + * {
+  border-top: var(--mac-hairline);
+}
+.settings-group :is(span, svg) {
+  text-align: right;
+  color: var(--mac-muted);
+  max-width: 68%;
+}
+.settings-group :is(button, a):hover,
+.setting-page a:hover {
+  color: var(--mac-blue);
+}
+.sky-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 320px;
+  margin: 32px auto 0;
+}
+.sky-switch input {
+  appearance: none;
+  width: 100%;
+  height: 92px;
+  border-radius: 60px;
+  cursor: grab;
+  padding: 0 15px;
+  background: linear-gradient(#74b9e6, #ffe3b5);
+  box-shadow: inset 0 3px 16px #0e193632;
+}
+.sky-switch input::-webkit-slider-thumb {
+  appearance: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #ffef9b;
+  box-shadow: 0 0 21px #fff8c9;
+  transition: background 0.28s;
+}
+.sky-switch input::-moz-range-thumb {
+  width: 62px;
+  height: 62px;
+  background: #ffef9b;
+  border: 0;
+  border-radius: 50%;
+}
+[data-night="true"] .sky-switch input {
+  background:
+    radial-gradient(circle at 30% 25%, white 1px, transparent 2px),
+    radial-gradient(circle at 48% 72%, white 1px, transparent 2px),
+    linear-gradient(#18243e, #495271);
+}
+[data-night="true"] .sky-switch input::-webkit-slider-thumb {
+  background: radial-gradient(circle at 71% 33%, #263350 44%, #f6edd8 46%);
+  box-shadow: 0 0 25px #f7d69236;
+}
+.reader {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 48px 44px minmax(0, 1fr);
+}
+.reader .handle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 80px;
+  height: 48px;
+}
+.reader .handle span {
+  border-radius: 8px;
+  background: var(--sheet);
+  width: min(100%, 370px);
+  padding: 6px;
+  text-align: center;
+  color: var(--mac-muted);
+  font-size: 13px;
+}
+.reader .handle button {
+  position: absolute;
+  right: 8px;
+  font-size: 23px;
+  color: var(--mac-muted);
+}
+.tabs {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: none;
+  background: var(--mac-hover);
+  padding: 3px;
+  gap: 4px;
+}
+.tabs > div {
+  display: flex;
+  flex: 1;
+  min-width: 145px;
+  align-items: center;
+  border-radius: 9px;
+  color: var(--mac-muted);
+  animation: tab-in 0.22s var(--turn);
+}
+.tabs > div[data-selected="true"] {
+  background: var(--sheet);
+  box-shadow: var(--small-shadow);
+  color: var(--mac-ink);
+}
+.tabs button {
+  font-size: 13px;
+  min-height: 38px;
+}
+.tabs button:first-child {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+}
+.tabs button:last-child {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 13px;
+}
+.tabs > div[data-closing="true"] {
+  animation: tab-out 0.16s both;
+  pointer-events: none;
+}
+@keyframes tab-in {
+  from {
+    opacity: 0.1;
+    transform: translateY(8px) scale(0.91);
+  }
+}
+@keyframes tab-out {
+  to {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+.reader-page {
+  background: var(--sheet);
+}
+.reader-page article {
+  margin: auto;
+  max-width: 760px;
+  padding: clamp(18px, 4cqw, 45px);
+  font-size: 16px;
+  line-height: 1.48;
+}
+.reader-page h2 {
+  font-size: clamp(24px, 4.1cqw, 34px);
+  margin: 9px 0 18px;
+}
+.reader-page :is(p, section, .gallery) {
+  margin-top: 1em;
+}
+.reader-page ul {
+  list-style: disc;
+  padding-left: 1.3em;
+  margin-top: 10px;
+}
+.reader-index,
+.reader-page .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 18px;
+}
+.reader-index button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.reader-index .thumbnail {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+}
+.reader-index img {
+  object-fit: contain;
+}
+@media (pointer: coarse) {
+  .display {
+    --bar-height: 44px;
+  }
+  .mac-window .window-controls {
+    left: 2px;
+  }
+  .mac-window .window-controls button {
+    min-width: 44px;
+  }
+  .mac-window .window-controls i {
+    width: 16px;
+    height: 16px;
+  }
+  .mac-window .window-controls button:first-child i {
+    translate: 10px;
+  }
+  .mac-window .window-controls button:last-child i {
+    translate: -10px;
+  }
+  .reader .handle {
+    padding-inline: 130px 56px;
+  }
+  .settings-grid nav button {
+    min-height: 44px;
+  }
+}
+@container (max-width:680px) {
+  .studio .desktop {
+    --dock-size: clamp(32px, 10.3cqw, 47px);
+  }
+  .studio .desktop .app-dock {
+    gap: 0;
+  }
+  .studio .desktop .menu-bar {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .studio .desktop .menu-bar :is(button, a) {
+    padding-inline: 6px;
+  }
+  .studio .desktop .menu-bar .screen-clock {
+    min-width: 44px;
+    padding: 0 5px;
+  }
+  .status-icons {
+    gap: 9px;
+    padding: 0 5px;
+  }
+  .status-icons svg:first-child {
+    width: 19px;
+  }
+  .app-dock button:first-child::before {
+    left: 100%;
+  }
+  .app-dock button:last-child::before {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .studio .desktop .folders {
+    width: 105px;
+  }
+  .user-tile {
+    font-size: 16px;
+    padding: 8px 16px 8px 8px;
+    border-radius: 20px;
+  }
+  .user-tile .avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .mac-window {
+    --ww: calc(100% - 14px);
+    --wh: calc(100% - var(--lower) - var(--bar-height) - 12px);
+  }
+  .settings-grid {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 4px;
+  }
+  .settings-grid nav {
+    padding: 4px;
+    display: flex;
+    flex: none;
+    justify-content: space-evenly;
+  }
+  .settings-grid nav button {
+    width: 48px;
+    justify-content: center;
+  }
+  .settings-grid nav .account {
+    min-height: 44px;
+    margin: 0;
+  }
+  .settings-grid nav span {
+    display: none;
+  }
+  .setting-page {
+    flex: 1;
+    padding-top: 46px;
+  }
+  .settings-group {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .reader .handle span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .studio .mac-window .profile .filebar {
+    padding-left: 132px;
+    grid-column: 1/-1;
+  }
+  .studio .mac-window .profile .filebar .picker:not(.sort-picker) {
+    max-width: 100%;
+    margin: auto;
+  }
+}
+@container (max-width:410px) {
+  .studio .desktop .menu-bar :is(button, a) {
+    padding-inline: 4px;
+  }
+  .status-icons svg:first-child {
+    display: none;
+  }
+  .status-icons {
+    padding: 0;
+  }
+  .bio {
+    padding: 15px;
+  }
+  .about-page {
+    font-size: 15px;
+  }
+  .contact-actions a {
+    min-width: 44px;
+    font-size: 12px;
+  }
+  .contact-actions i {
+    width: 44px;
+    height: 44px;
+  }
+}
+@container (max-width:342px) {
+  .studio .desktop .menu-bar button:nth-of-type(3) {
+    display: none;
+  }
+  .studio .desktop .app-dock {
+    padding-inline: 0;
+  }
+}
+@container (max-height:440px) {
+  .studio .desktop {
+    --dock-size: 34px;
+    --lower: 72px;
+  }
+  .studio .desktop .folders {
+    grid-template: 1fr/1fr 1fr 1fr;
+    width: 52%;
+  }
+}
+
+.workspace .signature {
+  transition: opacity 0.2s;
+}
+.workspace:has(.desktop[data-window="true"]) .signature {
+  opacity: 0;
+}
+.studio .desktop {
+  touch-action: none;
+}
+.studio .mac-window {
+  touch-action: pan-y pinch-zoom;
+}
+.studio .mac-window :is(.window-controls, .handle, .filebar) {
+  touch-action: none;
+}
+.studio .desktop .mac-window .tabs {
+  touch-action: pan-x;
+}
+.mac-window .reader-page .preview {
+  color: var(--mac-ink);
+  background: var(--sheet);
+}
+.studio .employer img {
+  background: #fff;
+}
+.mac-window:focus-visible {
+  outline: 2px solid var(--mac-blue);
+  outline-offset: -2px;
+}
+.mac-window .personal:focus-visible,
+.mac-window .reader-page:focus-visible {
+  outline: 2px solid var(--mac-blue);
+}
+.studio .settings-grid nav button:focus-visible {
+  outline-color: var(--mac-blue);
+}
+@container (max-width:680px) {
+  .studio .settings-grid nav button {
+    justify-content: center;
+  }
+}

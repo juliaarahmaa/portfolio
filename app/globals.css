@@ -1,13 +1,3 @@
-/* Hallmark · shape: room · theme: custom · genre: editorial · redesign: full · job: hire · hero: studio · idea: "Julia’s work lives on the desktop in her sunlit studio" · vibe: "late afternoon" · display: Bricolage Grotesque · body: Instrument Sans · posture: committed · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V5 · weakest: object discovery, addressed with keyboard focus and subtle hover cues */
-/* Hallmark · dropped eye, file, pointer, label toggle and sleep action · the room uses unlabelled objects and a CV folder. All destinations, external links, filters and dialog controls remain. */
-/* Hallmark · reworded "#pendidikan", "#tentang" · object anchors are generated from destinations and still use these hashes. */
-/* Hallmark · dropped #menu, menu · user requested direct object navigation without a hamburger. */
-/* Hallmark · reworded "https://s.id/PortfolioJulia", "mailto:", "whatsappLink" · contact links now read directly from site settings inside the desktop and phone. */
-/* Hallmark · dropped setLabels(!labels), setSleeping(true), setNoteOpen · the label switch, sleep switch and missing CV notice were removed. */
-/* Hallmark · reworded "setActive(filter)", "setNight(!night)" · folders select the category and the lamp toggles via a functional state update. */
-/* Hallmark · reworded "onCancel={(event)", "event.target === event.currentTarget" · both dialog close handlers use a shorter event parameter. */
-/* Hallmark · reworded "onClick={handleToggle}" · the experience rows now use a shared accordion with a reversible grid transition. */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css";
@@ -207,7 +197,7 @@ small {
   }
 }
 
-button:enabled:active,
+button:enabled:active:not(.machine, .phone-body, .prop, .print-turn),
 .link:active {
   opacity: 0.74;
 }

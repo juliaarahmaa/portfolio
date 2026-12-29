@@ -1,15 +1,15 @@
 // TODO: [ISI] Konfirmasi izin publikasi tiap karya organisasi dan bukti Instagram Insights.
 // TODO: [ISI] Sampul serta galeri untuk template live report dan perlengkapan acara GDGoC.
 export const destinations = {
-  karya: ["Karya", "Monitor"],
-  tentang: ["Tentang Julia", "Buku catatan"],
-  pengalaman: ["Pengalaman", "Papan foto"],
-  pendidikan: ["Pendidikan", "Toga"],
-  pencapaian: ["Pencapaian", "Piala"],
-  skill: ["Keahlian", "Pensil"],
-  sertifikasi: ["Sertifikasi", "Rak buku"],
-  cv: ["CV Julia", "Map"],
-  kontak: ["Kontak", "Telepon"],
+  karya: "Karya",
+  tentang: "Tentang Julia",
+  pengalaman: "Pengalaman",
+  pendidikan: "Pendidikan",
+  pencapaian: "Pencapaian",
+  skill: "Keahlian",
+  sertifikasi: "Sertifikasi",
+  cv: "CV Julia",
+  kontak: "Kontak",
 } as const;
 
 export type Destination = keyof typeof destinations;
@@ -20,11 +20,25 @@ export const certificates: Record<string, string> = {
   "pemasaran-digital": "/assets/sertifikat/Sertifikat Marketing Julia Rahma Utami.pdf",
 };
 
+export const exploreHint = "Click my laptop or scroll to explore ->";
+
+export const employer = "Kika Al Safar Tour & Travel";
+
+export const position = "Admin";
+
+export const graduationSession = {
+  caption: "Photoshoot wisuda",
+  prints: [
+    { src: "/wisuda.webp", width: 666, alt: "Julia mengenakan toga saat pemotretan wisuda" },
+    { src: "/julia.webp", width: 563, alt: "Julia memegang ijazah saat pemotretan wisuda" },
+  ],
+} as const;
+
 export const journal = {
   title: "Tentang Julia",
   paragraphs: [
-    "Saya Julia, desainer grafis asal Bogor. Saya lulus cum laude dari S1 Agribisnis UIN Syarif Hidayatullah Jakarta dengan IPK 3,84.",
-    "Untuk organisasi kampus dan YBM BRILiaN, saya membuat konten edukasi pertanian hingga kampanye Ramadan. Saya mencari referensi, menulis naskah, lalu menyusun visualnya di Canva.",
-    "Saya senang bertukar ide dengan tim. Saat ini saya juga belajar Figma dan Adobe Illustrator lewat pelatihan dan latihan mandiri.",
+    `Saya Julia, desainer grafis asal Bogor. Saat ini saya bekerja sebagai ${position} di ${employer}.`,
+    "Saya membuat konten edukasi pertanian untuk organisasi kampus dan materi kampanye Ramadan untuk YBM BRILiaN. Saya menulis naskah dan menyusun visualnya di Canva.",
+    "Saya lulus cum laude dari S1 Agribisnis UIN Syarif Hidayatullah Jakarta dengan IPK 3,84.",
   ],
 };

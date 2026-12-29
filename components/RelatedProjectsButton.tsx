@@ -5,7 +5,6 @@ import type { Category } from "@/lib/types";
 export function RelatedProjectsButton({ category }: { category: Category }) {
   const handleClick = () => {
     window.dispatchEvent(new CustomEvent("portfolio:filter", { detail: category }));
-    window.location.hash = "karya";
   };
 
   return (

@@ -116,7 +116,6 @@ straw = paint("Butterscotch", "ecac4a")
 card = paint("Card", "d09a62")
 ink = paint("Graphite", "25222a", 0.4)
 black = paint("Black", "0d1016", 0.24)
-silver = paint("Champagne", "cdbaa7", 0.32, 0.64)
 blue = paint("Ocean", "4a6c84")
 green = paint("Forest", "274e42")
 leafm = [paint("Leaf", c, 0.39) for c in ["53794c", "75923e", "325835", "99ae59"]]
@@ -362,36 +361,87 @@ for y in [-0.43, 0.36]:
     tube((W / 2 - 0.113, y, 0), (W / 2 - 0.177, y, 0.67), 0.033, nut, end=0.061)
     tube((W / 2 - 0.113, y, 0), (W / 2 - 0.12, y, 0.083), 0.035, brass, end=0.038)
 
-# Screen plane stays parallel to the sensor. Browser content is set inside the bezel.
-mw = 0.82 if tall else 1.10
-mh = mw * 0.572
+# Dimensions in millimetres from the silver iMac reference. The display is
+# upright so that HTML pixels and the camera projection share a flat plane.
+unit = (1.57 if tall else 1.84) / 1000
 my = 0.145
-mz = 1.197
-box((0, my + 0.033, mz), (mw + 0.044, 0.053, mh + 0.043), cream, 0.022)
-box((0, my + 0.009, mz), (mw + 0.018, 0.016, mh + 0.018), black, 0.007)
-box((0, my + 0.094, 0.933), (0.131, 0.058, 0.28), silver, 0.019)
-box((0, my + 0.024, 0.796), (0.388, 0.294, 0.031), silver, 0.015)
-light((0, my - 0.04, 1.15), (0, -0.27, 0.78), 2, (0.8, 0.84, 1), 0.48)
-# Keyboard and mouse
-box((0, -0.286, 0.795), (0.579, 0.192, 0.031), cream, 0.013)
-for j in range(5):
-    for i in range(15):
-        if j == 0 and 4 < i < 10:
-            continue
-        space = j == 0 and i == 4
-        box(
-            (-0.26 + i * 0.037 + 0.093 * space, -0.355 + j * 0.035, 0.817),
-            (0.213 if space else 0.033, 0.03, 0.017),
-            blush if i in [0, 14] or space else white,
-            0.004,
-        )
-ball(
-    (0.357 if tall else 0.381, -0.248, 0.801),
-    (0.039, 0.07, 0.034),
-    cream,
-    rot=(0, 0, 0.22),
-    power=0.77,
-)
+mac = group((0, my, desk), scale=unit)
+aluminium = paint("Aluminium", "d9e4f1", 0.38, 0.61, 0.025, 0.78, 0.40)
+trim = paint("Porcelain", "f5faff", 0.25, 0.08, glow=0.66)
+chin = paint("Satin silver", "dde6f2", 0.38, 0.37, glow=0.37)
+lens = paint("Camera", "0c172b", 0.13, 0.3)
+keycap = paint("Keycap", "f4f6fa", 0.42, glow=0.24)
+rubber = paint("Rubber", "8d939c", 0.68)
+# The base bends into a stand behind the panel. Each strip follows the
+# cross section of the folded sheet, keeping highlight edges continuous.
+def bracket():
+    profile = [(-68, 2.3), (54, 2.3)]
+    for i in range(1, 17):
+        a = i * 105 * pi / (16 * 180)
+        profile.append((54 + 25 * sin(a), 27.3 - 25 * cos(a)))
+    profile.append((16, 184))
+    vertices = [(x,y,z) for y,z in profile for x in (-64.87,64.87)]
+    faces = [(i, i+1, i+3, i+2) for i in range(0,len(vertices)-2,2)]
+    support = mesh(vertices, faces, aluminium, parent=mac, smooth=True)
+    sheet = support.modifiers.new("Sheet", "SOLIDIFY")
+    sheet.thickness = 4.8
+    sheet.offset = 1
+    edge = support.modifiers.new("Soft edge", "BEVEL")
+    edge.width = 1.2
+    edge.segments = 4
+    support.modifiers.new("Normals", "WEIGHTED_NORMAL")
+
+bracket()
+box((0, -4, 1.25), (126, 138, 2.5), rubber, 1.1, par=mac)
+tube((-64.87, 15, 183), (64.87, 15, 183), 6, aluminium, mac)
+box((0, 6.65, 273), (546.5, 10.8, 376), aluminium, 4.9, par=mac)
+box((0, 0.84, 300.75), (546.1, 1.95, 320.3), trim, 0.95, par=mac)
+box((0, 0.89, 112.85), (546.1, 1.95, 55.25), chin, 0.97, par=mac)
+sw = 520.54
+sh = sw * 9 / 16
+center = 301.5
+box((0, -0.19, center), (sw + 2.1, 0.55, sh + 2.1), ink, 0.2, par=mac)
+box((0, -0.52, center), (sw, 0.26, sh), black, 0.11, par=mac)
+for radius, y, mat in [(3.6, -0.26, ink), (2.4, -0.45, lens)]:
+    tube((0, y, 454.3), (0, y+0.2, 454.3), radius, mat, mac)
+ball((-0.76, -0.54, 455.3), (0.52, 0.05, 0.52), white, mac)
+light((0, my - 0.05, 1.19), (0, -0.27, 0.78), 2, (0.8, 0.84, 1), 0.48)
+
+# Report the HTML screen rectangle as percentages of the render, not of the viewport.
+def screen_rectangle():
+    factor = distance / (my - 0.65 * unit - cam.location.y)
+    w = unit * sw * factor / field
+    h = unit * sh * factor * aspect / field
+    y = ((top-eye) + (eye-desk-center*unit) * factor) * aspect / field
+    return [round(v * 100, 4) for v in ((1-w)/2, y-h/2, w, h)]
+
+print("Screen left, top, width, height", screen_rectangle(), flush=True)
+
+# Low aluminium keyboard, white keycaps, and a matching curved mouse.
+kb = group((0, -0.286, desk), (0.033, 0, 0), 0.00184)
+box((0, 0, 5.5), (278.3, 114.9, 7.2), aluminium, 3.5, par=kb)
+box((0,0,9), (272,110,0.7), rubber, 0.25, par=kb)
+legends = ["", " ZXCVBNM,./", " ASDFGHJKL;", " QWERTYUIOP", " 1234567890", ""]
+for row in range(6):
+    spans = [
+        [1.4, 1, 1, 1.25, 5.2, 1.25, 1, 1, 1, 1],
+        [2.2] + [1]*10 + [2.2],
+        [1.75] + [1]*11 + [1.65],
+        [1.5] + [1]*12 + [1],
+        [1]*13 + [1.5],
+        [1]*14,
+    ][row]
+    pitch = 269 / sum(spans)
+    x = -134.5
+    for key, span in enumerate(spans):
+        key_width = pitch * span
+        box((x+key_width/2, -45+row*18.3, 10.3), (key_width-1.8, 16.4, 3.2), keycap, 1.45, par=kb)
+        if key < len(legends[row]) and legends[row][key] != " ":
+            label((x+key_width/2, -45+row*18.3, 12), legends[row][key], 5.8, ink, kb, (0,0,0))
+        x += key_width
+mouse = group((0.357 if tall else 0.381, -0.248, desk), (0,0,0.22), 0.00166)
+ball((0,0,6), (27.6,55.3,6), aluminium, mouse, power=0.69)
+ball((0,0,11), (28.5,56.9,10.8), keycap, mouse, power=0.81)
 
 # The visitor seat is turned away from the desk.
 ch = group((-0.10, -0.99, 0), (0, 0, -0.58), 0.88 if tall else 1)
@@ -1101,7 +1151,7 @@ def depth_mesh():
                     grain = 1
                 if mat in ("Flax", "Boucle", "Rose velvet", "Sage", "Tulip", "Leaf"):
                     grain = 2
-                if mat in ("Bronze", "Gold", "Champagne", "Lacquer"):
+                if mat in ("Bronze", "Gold", "Lacquer", "Aluminium", "Satin silver"):
                     grain = 3
                 if mat in ("Leaf", "Tulip"):
                     wind = 1

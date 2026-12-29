@@ -1,14 +1,27 @@
 "use client";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { folders, folderLabel, type Folder } from "@/lib/types";
 
-export function CategoryPicker({
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { DesktopIcon, type DesktopSymbol } from "./DesktopArt";
+
+type PickerProps<T extends string> = {
+  label: string;
+  value: T;
+  items: readonly T[];
+  select: (item: T) => void;
+  title?: string;
+  icon?: DesktopSymbol;
+  format?: (item: T) => string;
+};
+
+export function CategoryPicker<T extends string>({
+  label,
   value,
+  items,
   select,
-}: {
-  value: Folder;
-  select: (value: Folder) => void;
-}) {
+  title,
+  icon,
+  format = (item) => item,
+}: PickerProps<T>) {
   const [expanded, setExpanded] = useState(false);
   const id = useId();
   const group = useRef<HTMLDivElement>(null);
@@ -23,6 +36,7 @@ export function CategoryPicker({
     document.addEventListener("pointerdown", outside);
     return () => document.removeEventListener("pointerdown", outside);
   }, [expanded]);
+
   function close() {
     setExpanded(false);
     trigger.current?.focus({ preventScroll: true });
@@ -38,15 +52,16 @@ export function CategoryPicker({
     e.preventDefault();
     const buttons = Array.from(options.current!.querySelectorAll("button"));
     const pos = buttons.findIndex((b) => b === document.activeElement);
-    let next = pos < 0 ? folders.indexOf(value) : pos + (e.key === "ArrowUp" ? -1 : 1);
+    let next = pos < 0 ? items.indexOf(value) : pos + (e.key === "ArrowUp" ? -1 : 1);
     if (e.key === "Home") next = 0;
     if (e.key === "End") next = buttons.length - 1;
     setExpanded(true);
     requestAnimationFrame(() => buttons[(next + buttons.length) % buttons.length].focus());
   }
+
   return (
     <div
-      className="picker"
+      className={"picker" + (icon ? " sort-picker" : "")}
       ref={group}
       onKeyDown={navigate}
       onBlur={(e) => {
@@ -55,12 +70,14 @@ export function CategoryPicker({
     >
       <button
         ref={trigger}
-        aria-label={"Kategori karya, " + folderLabel(value)}
+        aria-label={label + ", " + format(value)}
         aria-controls={id}
         aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
       >
-        <span>{folderLabel(value)}</span>
+        {icon && <DesktopIcon name={icon} />}
+        <span>{title ?? format(value)}</span>
+        {!title && <DesktopIcon name="down" />}
       </button>
       <div
         className="options"
@@ -68,18 +85,19 @@ export function CategoryPicker({
         ref={options}
         inert={!expanded}
         role="group"
-        aria-label="Kategori karya"
+        aria-label={label}
       >
-        {folders.map((folder) => (
+        {items.map((item) => (
           <button
-            key={folder}
-            aria-pressed={folder === value}
+            key={item}
+            aria-pressed={item === value}
             onClick={() => {
-              select(folder);
               close();
+              select(item);
             }}
           >
-            {folderLabel(folder)}
+            <DesktopIcon name="check" />
+            {format(item)}
           </button>
         ))}
       </div>

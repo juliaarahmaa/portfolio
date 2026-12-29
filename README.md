@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Julia Rahma Utami
 
-## Getting Started
+Situs ini memakai Next.js dengan ekspor statis. Aplikasi Catatan memakai endpoint `/api/notes`. Foto, CV, data karya, dan antarmuka perangkat tetap disajikan dari hasil build. [Panduan interaksi dan hasil pengujian](ROOM-REPORT.md) serta [inventaris aset](ASSETS-after.md) tersedia di repositori ini.
 
-First, run the development server:
+## Menjalankan di komputer
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Gunakan pnpm dan Node.js 22.17 atau lebih baru. Jalankan `pnpm install` lalu `pnpm dev`. Buka [pratinjau lokal](http://127.0.0.1:3000). Jika server lama masih menjalankan `next dev` secara langsung, jalankan ulang melalui `pnpm dev` agar endpoint Catatan ikut aktif.
+
+Server pengembangan membaca dua nilai dari `.env.local`. Di komputer baru, tentukan `NOTES_ACCESS_CODE` untuk kode editor dan `NOTES_SESSION_SECRET` untuk rahasia sesi acak. Untuk membuat nilai rahasia, jalankan `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` di terminal pribadi. Gunakan nilai berbeda untuk lokal dan produksi. Jangan menambahkan awalan `NEXT_PUBLIC_`. Mulai ulang server setelah nilai berganti.
+
+Simpan catatan dengan tombol Simpan atau Cmd/Ctrl+S. Setiap catatan tersimpan sebagai satu baris JSON di `.notes/notes.txt` dengan teks, ID dan waktu pembaruan. Berkas ini dibuat saat menyimpan untuk pertama kali. Folder tersebut dan konfigurasi lokal diabaikan oleh Git. Catatan di komputer ini terpisah dari catatan produksi.
+
+Semua orang dapat membaca catatan tersimpan. Siapa pun yang mengetahui kode dapat mengubahnya. Pilih ikon gembok terbuka untuk mengakhiri sesi. Masa berlaku sesi satu jam. Server memeriksa asal permintaan dan tanda tangan kuki, serta membatasi percobaan masuk. [Rujukan sesi OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+## Menyiapkan Cloudflare
+
+Jalankan `pnpm build`. Hasil statis berada di `out/`. Untuk pratinjau lengkap, gunakan Wrangler lokal dengan `pnpm dlx wrangler dev --local --env-file .env.local`. Emulator menyimpan datanya sendiri, terpisah dari `.notes/notes.txt`.
+
+Untuk produksi, siapkan bucket R2 privat bernama `portfolio-julia-notes` sesuai binding `NOTES` di `wrangler.jsonc`. Worker menulis satu objek `notes.txt` dan memeriksa versi saat menyimpan agar dua perubahan tidak saling menimpa. Lihat [binding R2](https://developers.cloudflare.com/workers/runtime-apis/bindings/r2/).
+
+Atur `NOTES_ACCESS_CODE` dan `NOTES_SESSION_SECRET` sebagai [secret Worker](https://developers.cloudflare.com/workers/configuration/secrets/). Ganti kode sementara sebelum publikasi. Gunakan HTTPS dan pertahankan bucket privat. Publikasikan Worker bersama aset statis. Jika hanya folder `out/` yang disajikan, endpoint Catatan tidak tersedia. Lihat [perutean Worker dan aset](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/).
+
+## Verifikasi
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test:notes
+pnpm build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

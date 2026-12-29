@@ -75,7 +75,7 @@ Aturan: **konten terpisah dari tampilan.** Teks, daftar project, dan data CV hid
 2. Angka yang **boleh** dipakai: ±90 konten Ramadan 1447 H, +42% tayangan Reels & postingan vs bulan sebelumnya, IPK 3,84 (Cum Laude), 9 sitasi Google Scholar.
 3. Level skill ditulis jujur: Canva (utama), Figma & Illustrator = **Dasar**. Jangan pakai progress bar persen palsu.
 4. Data yang belum ada (foto, gambar karya, screenshot Insights, tautan sosial) ditandai `TODO: [ISI]` di konten dan dirender sebagai placeholder yang jelas, bukan stok foto atau gambar AI.
-5. Nomor HP/email tampil sebagai **tombol** (`mailto:` dan `wa.me/628991099272`); jangan menampilkan teks lengkap berulang di banyak tempat.
+5. Tampilkan kontak melalui tombol email (`mailto:`). Jaga privasi Julia dengan menghapus nomor pribadi dari halaman, data publik, dan CV publik.
 6. Gunakan Bahasa Indonesia yang hangat, jelas, kalimat pendek. Hindari klise: "passionate", "dedicated", "crafting", "elevate", "seamless", "cutting-edge", "creative enthusiast".
 7. Peran YBM BRILiaN (Tim Media dan Desain + Social Media & Content Coordinator) ditampilkan dalam **satu grup organisasi**, bukan dua entri yang tampak bertabrakan.
 
@@ -192,7 +192,7 @@ Daftarkan token ke Tailwind (`theme.extend.colors`) agar dipakai lewat class (`b
 5. `#pencapaian` — Awardee Kontribusi Teraktif (Des 2024), publikasi Jurnal Agribisnis Terpadu (9 sitasi), Cum Laude.
 6. `#skill` — software, hard skills, soft skills, bahasa.
 7. `#sertifikasi` — 3 sertifikat (MySkill ×2, LSP UIN Jakarta).
-8. `#kontak` — headline ramah, tombol Email, WhatsApp, Unduh CV, link portofolio.
+8. `#kontak` — headline ramah, tombol Email, Unduh CV, link portofolio.
 
 Halaman lain: `/karya/[slug]` (detail project dengan galeri, peran, proses, hasil, rekomendasi project lain) dan `/404` kustom yang lucu.
 
@@ -289,4 +289,4 @@ Agent tidak boleh mengisi ini sendiri; tandai sebagai `TODO: [ISI]`:
 
 - Produk, konten, dan kriteria penerimaan: `PRD-Portfolio-Julia-Rahma-Utami.md`
 - Portofolio saat ini: https://s.id/PortfolioJulia
-- Kontak (untuk tombol saja): Juliaarhm888@gmail.com · wa.me/628991099272
+- Kontak (untuk tombol saja): Juliaarhm888@gmail.com

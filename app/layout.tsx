@@ -1,3 +1,4 @@
+import { employer, position } from "@/content/room";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { site } from "@/lib/site";
@@ -57,14 +58,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1C1815",
+  themeColor: "#faf9f7",
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
-  jobTitle: site.role,
+  jobTitle: [site.role, position],
+  worksFor: { "@type": "Organization", name: employer },
   email: `mailto:${site.email}`,
   url: site.siteUrl,
   address: {
@@ -76,7 +78,7 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "UIN Syarif Hidayatullah Jakarta",
   },
-  sameAs: [site.portfolioUrl],
+  sameAs: [site.linkedin, site.github, site.portfolioUrl],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

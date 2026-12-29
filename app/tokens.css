@@ -9,18 +9,12 @@
   --tape: rgb(238 195 135 / 0.73);
   --phone-case: #bc5449;
   --phone-shadow: #7d2c26;
-  --sign-face: #fae8d4;
-  --sign-edge: #fff6e9;
-  --sign-rim: #876858;
-  --sign-side: #ac8065;
-  --sign-role: #594438;
+  --sign-face: #704b3d;
+  --sign-edge: #efd3bf;
+  --sign-side: #513429;
+  --sign-role: #49352c;
   --sign-occlusion: rgb(77 45 25 / 0.68);
   --sign-cast: rgb(91 51 28 / 0.34);
-  --folder-sage: #9eb69d;
-  --folder-blue: #8eafc0;
-  --folder-clay: #cc9676;
-  --folder-rose: #cd9791;
-  --folder-honey: #d3ac5e;
 
   --wing-rim: #281b15;
   --wing: #ffa83f;
@@ -32,6 +26,10 @@
   --black-cherry: #3b1813;
   --display-wash: rgb(25 21 12 / 0.36);
   --display-dim: rgb(24 19 12 / 0.18);
+  --display-bar: #513829;
+  --desktop-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro", "SF Pro Text", "SF Pro Display", "San Francisco",
+    "Inter UI", system-ui, sans-serif;
   --screen-glint: rgb(255 235 188 / 0.15);
   --system: system-ui, sans-serif;
 

@@ -28,7 +28,7 @@ Saat ini portofolio hanya berupa tautan (`s.id/PortfolioJulia`). Website ini men
 
 1. Membuat recruiter / hiring manager yakin dalam **< 60 detik** bahwa Julia layak dipanggil interview untuk posisi Graphic Designer / Social Media Designer / Content Creator.
 2. Menampilkan karya terbaik secara visual dan terorganisir per kategori.
-3. Memberi jalur kontak yang jelas (email, WhatsApp, LinkedIn/Instagram jika ada).
+3. Memberi jalur kontak yang jelas (email, LinkedIn/Instagram jika ada).
 
 ### 3.2 Tujuan Sekunder
 
@@ -334,11 +334,13 @@ Tampilan: chip berkelompok. Untuk tools, tampilkan **level jujur** (Canva: Mahir
 
 - Judul ramah, contoh: "Yuk ngobrol soal desain" / "Ada proyek? Kabari Julia".
 - **Email:** Juliaarhm888@gmail.com
-- **WhatsApp:** +62 899-1099-272 (tombol `wa.me/628991099272` dengan pesan awal otomatis)
+- Privasi kontak mengikuti permintaan Julia. Gunakan email saja dan hilangkan nomor telepon pribadi dari CV yang dipublikasikan.
 - **Lokasi:** Bogor, Indonesia
 - **Portofolio lengkap:** https://s.id/PortfolioJulia
 - **Tombol:** Unduh CV (PDF)
-- Opsional: LinkedIn, Instagram, Behance `[ISI]`
+- [LinkedIn Julia Rahma Utami](https://www.linkedin.com/in/julia-rahma-utami/)
+- [GitHub Julia Rahma Utami](https://github.com/juliaarahmaa)
+- Instagram dan Behance bersifat opsional `[ISI]`
 - Form kontak sederhana (nama, email, pesan) **opsional**, bisa memakai layanan form statis (Formspree / Web3Forms). Jika tidak, cukup tombol email & WA.
 
 > **Privasi:** nomor telepon dan email tampil publik. Pertimbangkan hanya menampilkan tombol (tidak teks lengkap) atau obfuscation sederhana untuk mengurangi spam.
@@ -353,7 +355,7 @@ Tampilan: chip berkelompok. Untuk tools, tampilkan **level jujur** (Canva: Mahir
 | F-04 | Halaman/modal detail project dengan galeri & tombol next/prev           | P0          |
 | F-05 | Timeline pengalaman yang bisa di-expand                                 | P0          |
 | F-06 | Section pencapaian, skill, sertifikasi                                  | P0          |
-| F-07 | Section kontak dengan tautan email, WhatsApp, portofolio                | P0          |
+| F-07 | Section kontak dengan tautan email, portofolio                          | P0          |
 | F-08 | Unduh CV (PDF)                                                          | P0          |
 | F-09 | Lightbox gambar (zoom, swipe di mobile, tombol ESC)                     | P1          |
 | F-10 | Lazy-loading gambar + placeholder warna `#EBC7E8` / blur                | P1          |
@@ -382,7 +384,7 @@ Tampilan: chip berkelompok. Untuk tools, tampilkan **level jujur** (Canva: Mahir
 
 - `<title>`: "Julia Rahma Utami — Graphic & Social Media Designer".
 - Meta description ±155 karakter, Open Graph image 1200×630 (kartu desain bertema palet), Twitter card.
-- Data terstruktur `Person` (JSON-LD), `sitemap.xml`, `robots.txt`, favicon (monogram "J").
+- Data terstruktur `Person` (JSON-LD), `sitemap.xml`, `robots.txt`, favicon semanggi empat daun.
 - URL project ramah: `/karya/konten-ramadan-1447h`.
 
 **Kompatibilitas:** 2 versi terakhir Chrome, Safari, Firefox, Edge; iOS Safari & Chrome Android.
@@ -399,7 +401,7 @@ Tampilan: chip berkelompok. Untuk tools, tampilkan **level jujur** (Canva: Mahir
 | **Konten**    | File Markdown/MDX atau JSON per project di `/content/projects` | Julia mudah menambah karya tanpa mengubah kode      |
 | **Gambar**    | Optimasi bawaan Astro/`sharp`                                  |                                                     |
 | **Hosting**   | Vercel / Netlify / Cloudflare Pages (gratis)                   | Deploy otomatis dari GitHub                         |
-| **Domain**    | `juliarahma.com` / `julia-rahma.my.id` `[PILIH]`               | Domain `.my.id` murah & cocok untuk personal        |
+| **Domain**    | `juliarahma.my.id`               | Domain `.my.id` murah & cocok untuk personal        |
 | **Analytics** | Umami / Plausible / Cloudflare Web Analytics                   |                                                     |
 | **Form**      | Web3Forms / Formspree (opsional)                               |                                                     |
 
@@ -517,7 +519,7 @@ Alternatif **no-code/low-code** jika ingin cepat: Framer atau Webflow. Tetap iku
 
 1. **Recruiter dari LinkedIn** → Hero (kesan awal) → angka hasil → klik "Lihat Karya" → buka 1–2 project → "Unduh CV" / "Hubungi".
 2. **Hiring manager kreatif** → langsung ke Karya → filter kategori → buka detail → lihat proses & hasil → cek Pengalaman → hubungi.
-3. **Klien/organisasi** → Karya → lihat contoh campaign/event → Kontak via WhatsApp.
+3. **Klien/organisasi** → Karya → lihat contoh campaign/event → Kontak via email.
 
 ## 17. Rencana Rilis (Estimasi)
 
@@ -553,10 +555,12 @@ Alternatif **no-code/low-code** jika ingin cepat: Framer atau Webflow. Tetap iku
 - [ ] Screenshot Instagram Insights (bukti +42%)
 - [ ] Mockup mousepad / ID card / lanyard / yearbook (jika ada)
 - [ ] Izin penggunaan karya dari organisasi
-- [ ] Tautan sosial (LinkedIn, Instagram, Behance) jika ada
+- [x] LinkedIn Julia Rahma Utami
+- [x] GitHub Julia Rahma Utami
+- [ ] Instagram dan Behance jika ada
 - [ ] Tautan sertifikat (opsional)
 - [ ] Doodle/stiker buatan sendiri (minimal 5–8 elemen)
-- [ ] Domain dipilih dan dibeli
+- [ ] Konfirmasi pembelian domain juliarahma.my.id
 - [ ] Alt text semua gambar
 
 ## 20. Kriteria Penerimaan (Definition of Done)
@@ -566,7 +570,7 @@ Alternatif **no-code/low-code** jika ingin cepat: Framer atau Webflow. Tetap iku
 3. Filter kategori berfungsi; setiap kartu membuka detail project.
 4. Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95, Best Practices ≥ 95.
 5. Tampilan dan fungsi benar di 360px, 768px, 1024px, 1440px.
-6. Tombol Unduh CV, Email, dan WhatsApp berfungsi.
+6. Tombol Unduh CV dan Email berfungsi.
 7. Navigasi keyboard lengkap, fokus terlihat, `prefers-reduced-motion` dihormati.
 8. Open Graph preview tampil benar saat tautan dibagikan di WhatsApp/LinkedIn.
 9. Tidak ada teks/ikon klise generik; setiap elemen dekoratif terasa personal dan tujuannya jelas.
@@ -575,10 +579,10 @@ Alternatif **no-code/low-code** jika ingin cepat: Framer atau Webflow. Tetap iku
 ## 21. Pertanyaan Terbuka
 
 1. Target posisi utama: Graphic Designer, Social Media Designer/Content Creator, atau UI/UX (mengingat ketertarikan di Figma)? Ini menentukan peran di hero.
-2. Apakah ada akun Behance / LinkedIn / Instagram yang ingin ditautkan?
+2. Apakah ada akun Behance atau Instagram yang ingin ditautkan?
 3. Apakah ada karya pribadi di luar organisasi (personal project, latihan Figma/Illustrator) yang ingin ditambahkan?
 4. Apakah website hanya dalam Bahasa Indonesia atau perlu versi Inggris sejak awal?
-5. Preferensi domain dan budget (gratis subdomain vs domain sendiri)?
+5. Apakah juliarahma.my.id sudah terhubung ke hosting?
 6. Apakah Julia ingin foto asli atau karakter ilustrasi dirinya di hero?
 
 ---

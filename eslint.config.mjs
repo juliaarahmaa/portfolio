@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated middleware from the local Cloudflare preview.
+    ".wrangler/tmp/**",
   ]),
 ]);
 
