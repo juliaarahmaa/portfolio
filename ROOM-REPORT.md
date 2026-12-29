@@ -1,5 +1,15 @@
 # Meja Julia, MacBook dan iPhone
 
+## Pembaruan 30 Desember 2026
+
+- Klik MacBook atau gulir ke bawah untuk mendekati layar seperti pada [portofolio Elsa Cai](https://elsacai.com/). Gulir ke atas atau tekan Esc untuk membatalkan gerakan sebelum masuk. Petunjuk berpanah ke bawah mulai memudar setelah sepuluh detik.
+- Saat halaman dimuat, jeli turun ke meja dan memantul. Opsi pengurangan gerak menonaktifkan animasi ini. Kursor mengubah perspektif bidang meja dan pencahayaan latar. Posisi semua benda serta bentuk keyboard tetap. Ketika mendekat lewat scroll, sudut pandang terkunci. Profil muncul dari ikon Kontak setelah kamera tiba.
+- CV meratakan teks kedua sisi pada setiap bagian, termasuk daftar pengalaman. Nama dan kontak tetap di tengah.
+- Seret sudut kanan bawah jendela Mac untuk mengatur ukurannya. Dari papan ketik, fokuskan pegangan lalu tekan panah. Tahan Shift untuk langkah lebih besar. Jendela iPhone tetap memenuhi layar.
+- Toolbar Catatan menyediakan pintasan format dan daftar tugas. Status centang ikut tersimpan di berkas teks. Menu **Aa** menyediakan judul, tajuk, subjudul, isi, kutipan, daftar berpoin dan bernomor, coretan, tiga warna sorotan, serta penghapus format karakter. Lihat [panduan pemformatan Catatan di Mac](https://support.apple.com/guide/notes/format-notes-apd1955d3b21/mac).
+
+Pemeriksaan lokal menggunakan Chrome melalui Playwright pada lebar 360, 768, 1024 dan 1440 piksel. Pengujian Catatan mencakup penyuntingan lewat sentuhan dalam mode gelap, penyimpanan dan pembukaan kembali dari sesi pengunjung. Pengujian meja mencakup penangkapan jeli saat memantul, navigasi papan ketik, pembatalan zoom, waktu hilangnya petunjuk, dan posisi cipratan saat kursor berpindah setelah MacBook menyala kembali. Angka Lighthouse pada laporan sebelumnya berasal dari versi terdahulu.
+
 ## Pembaruan 29 Desember 2026
 
 Saat pertama kali masuk dari layar MacBook, pengunjung langsung melihat profil Julia, lokasi, email, [LinkedIn](https://www.linkedin.com/in/julia-rahma-utami/), [GitHub](https://github.com/juliaarahmaa), karya dan CV. Kedua profil sosial juga tercantum di bilah menu, Kontak, Pengaturan, data terstruktur Person dan halaman tanpa JavaScript. Tidak ada tombol telepon atau WhatsApp.
@@ -17,7 +27,7 @@ Saat pertama kali masuk dari layar MacBook, pengunjung langsung melihat profil J
 
 ## Rujukan dan aset
 
-Pola interaksi mengikuti [panduan Catatan di Mac](https://support.apple.com/guide/notes/create-and-edit-notes-not9474646a9/mac) dan [gestur iPhone](https://support.apple.com/en-asia/guide/iphone/iphca3d8b4e3/26/ios/26). Ikon dan animasi dibuat untuk situs ini. Fitur penyuntingan terbatas pada teks biasa.
+Pola interaksi mengikuti [panduan Catatan di Mac](https://support.apple.com/guide/notes/create-and-edit-notes-not9474646a9/mac) dan [gestur iPhone](https://support.apple.com/en-asia/guide/iphone/iphca3d8b4e3/26/ios/26). Ikon dan animasi dibuat untuk situs ini.
 
 Gerakan sudut pandang mengacu pada pengamatan [situs Elsa Cai](https://elsacai.com/). Pola jendela, Dock dan tab mengacu pada [panduan Desktop & Dock Apple](https://support.apple.com/en-mz/guide/mac-help/mchlp1119/mac), [pengelolaan jendela](https://support.apple.com/en-my/guide/mac-help/mchlp2469/mac) dan [panduan tab](https://support.apple.com/en-az/guide/mac-help/mchla4695cce/mac). Ukuran 12 piksel dengan jarak 8 piksel untuk tombol jendela desktop mengikuti [pengukuran antarmuka Big Sur](https://github.com/golepu/bigsur-design-specs/blob/main/macos-big-sur-design-specs.md). Target sentuhan diperbesar. Ikon berupa gambar SVG dan CSS buatan proyek. Indikator baterai dan Wi-Fi bersifat dekoratif.
 

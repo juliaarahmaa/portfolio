@@ -65,6 +65,8 @@ export function TeaCup({ onSpill, closed, restarting }: Props) {
   const position = useRef(origin);
   const [landed, setLanded] = useState(false);
   const motion = useRef<CupMotion | null>(null);
+  const released = useRef(false);
+  const landing = useRef({ x: 0, y: 0 });
   const drag = useRef<{
     id: number;
     start: typeof origin;
@@ -92,7 +94,8 @@ export function TeaCup({ onSpill, closed, restarting }: Props) {
     function resize() {
       const el = cup.current!;
       if (motion.current?.tipped) {
-        move(0, 0, 0);
+        const width = el.parentElement!.offsetWidth;
+        move(landing.current.x * width, landing.current.y * width, 0);
         motion.current.resize();
       } else {
         motion.current?.cancel();
@@ -118,6 +121,9 @@ export function TeaCup({ onSpill, closed, restarting }: Props) {
     const { lift } = position.current;
     if (!lift) return;
     motion.current?.cancel();
+    // Store the drop point in desk units so a viewport resize cannot reset it.
+    const width = el.parentElement!.offsetWidth || 1;
+    landing.current = { x: position.current.x / width, y: position.current.y / width };
     motion.current = releaseCup(el, canvas.current!, speed, lift, closed ? null : onSpill, () =>
       setLanded(true),
     );
@@ -131,7 +137,10 @@ export function TeaCup({ onSpill, closed, restarting }: Props) {
     drag.current = null;
     e.currentTarget.removeAttribute("data-held");
     if (e.type !== "pointerup") move(d.start.x, d.start.y, d.start.lift);
-    else drop(e.timeStamp - d.time < 95 ? d.speed : 0);
+    else {
+      released.current = position.current.lift > 0;
+      drop(e.timeStamp - d.time < 95 ? d.speed : 0);
+    }
   }
   return (
     <>
@@ -144,6 +153,7 @@ export function TeaCup({ onSpill, closed, restarting }: Props) {
         }
         aria-describedby="tea-help"
         onPointerDown={(e) => {
+          released.current = false;
           if (
             !e.isPrimary ||
             e.button !== 0 ||
@@ -184,6 +194,7 @@ export function TeaCup({ onSpill, closed, restarting }: Props) {
         onLostPointerCapture={finish}
         onClick={(e) => {
           if (e.currentTarget.hasAttribute("data-falling")) return;
+          if (e.detail && released.current) return;
           if (landed) reset();
           else if (!e.detail && !drag.current) drop(0);
         }}

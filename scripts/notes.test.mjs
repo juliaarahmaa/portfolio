@@ -45,13 +45,43 @@ test("public reads, protected writes and stale drafts", async () => {
     action: "save",
     ...saved.notes[0],
     text: "Edited",
+    format: [
+      [
+        "heading",
+        [
+          [3, 17],
+          [3, 0],
+        ],
+      ],
+    ],
     updated: saved.notes[0].updated,
   };
   await new Promise((resolve) => setTimeout(resolve, 4));
+  for (const line of [
+    ["script", [[6, 0]]],
+    ["body", [[6, 64]]],
+    ["title", [[1, 0]]],
+    ["title", [[6, 0, "html"]]],
+  ]) {
+    assert.equal((await api({ ...edit, format: [line] }, token)).status, 400);
+  }
   const updated = await (await api(edit, token)).json();
   assert.equal(updated.notes[0].text, "Edited");
+  assert.deepEqual((await (await api()).json()).notes[0].format, edit.format);
   assert.equal((await api(edit, token)).status, 409);
-  assert.equal((await api({ action: "delete", ...updated.notes[0] }, token)).status, 200);
+  const tasks = {
+    action: "save",
+    ...updated.notes[0],
+    text: "A\nB",
+    format: [
+      ["task", [[1, 1]]],
+      ["done", [[1, 0]]],
+    ],
+  };
+  const checklist = await (await api(tasks, token)).json();
+  assert.deepEqual((await (await api()).json()).notes[0].format, tasks.format);
+  assert.equal((await api({ ...tasks, updated: checklist.notes[0].updated })).status, 401);
+  assert.equal((await api({ action: "delete", ...checklist.notes[0] }, token)).status, 200);
   assert.equal(file, "");
   assert.match((await api({ action: "lock" }, token)).headers.get("Set-Cookie"), /Max-Age=0/);
   store.allowLogin = async () => false;

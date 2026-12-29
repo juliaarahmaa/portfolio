@@ -140,6 +140,16 @@ function Item({ name, label, children, activate, caption }: ItemProps) {
       onPointerDown={(e) => {
         if (!e.isPrimary || e.button !== 0) return;
         const el = e.currentTarget;
+        if (name === "cube") {
+          // A quick grab takes over the entrance, including its contact shadow.
+          for (const animation of el.getAnimations({ subtree: true })) {
+            if (
+              animation instanceof CSSAnimation &&
+              animation.animationName.startsWith("jelly-in-")
+            )
+              animation.finish();
+          }
+        }
         el.setPointerCapture(e.pointerId);
         drag.current = {
           id: e.pointerId,

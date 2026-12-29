@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { AppleMark, Battery, Clock, DesktopIcon, DockArt } from "./DesktopArt";
-import { site } from "@/lib/site";
+import { AppleMark } from "./DesktopArt";
 
-// Identical paper layers in both views keep the zoom anchored to Julia's portrait.
-export function Wallpaper() {
+// Keep one collage mounted in the physical LCD throughout the camera movement.
+function Wallpaper() {
   return (
     <span className="wallpaper" aria-hidden="true">
       <span className="collage">
@@ -56,10 +55,6 @@ export function Wallpaper() {
             <path d="M0 0q-18 34-48 37 35-8 44-40Z" />
           </g>
         </svg>
-        <span className="signature">
-          <b>{site.name}</b>
-          <span>{site.role}</span>
-        </span>
       </span>
     </span>
   );
@@ -108,18 +103,6 @@ export function Hero({
           <span className="bezel">
             <span className="lcd">
               <Wallpaper />
-              <span className="mini-bar">
-                <AppleMark /> <b>Julia</b>
-                <span>LinkedIn</span>
-                <span>GitHub</span>
-                <span>Email</span>
-                <Battery />
-                <DesktopIcon name="wifi" />
-                <Clock />
-              </span>
-              <span className="mini-apps">
-                <DockArt />
-              </span>
               <i className="screen-light" />
               {restarting && <BootScreen />}
             </span>

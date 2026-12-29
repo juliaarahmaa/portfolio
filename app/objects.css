@@ -330,7 +330,7 @@
   --horizon: #0b1211;
   --desk-edge: #17211f;
 }
-.scene::after {
+.studio::after {
   content: "";
   position: absolute;
   pointer-events: none;

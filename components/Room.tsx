@@ -12,7 +12,7 @@ import { createDeskCamera } from "@/lib/desk-camera";
 import { exploreHint, sections, type Destination } from "@/content/room";
 import { site } from "@/lib/site";
 import { type Project } from "@/lib/types";
-import { Hero, Wallpaper } from "./Hero";
+import { Hero } from "./Hero";
 import { Phone, isPhone } from "./Phone";
 import { Projects } from "./Projects";
 import { DeskProps } from "./DeskProps";
@@ -30,7 +30,6 @@ export type Panels = Record<Exclude<Destination, "karya">, ReactNode>;
 const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Room({ projects, panels }: { projects: Project[]; panels: Panels }) {
-  const [ready, prepare] = useState(false);
   const [view, setView] = useState<View>("");
   const [night, setNight] = useState(false);
   function changeTheme(value: boolean) {
@@ -42,9 +41,9 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
     }
   }
   function resetCamera() {
-    const table = main.current?.querySelector<HTMLElement>(".table");
-    table?.style.removeProperty("--px");
-    table?.style.removeProperty("--py");
+    const scene = main.current?.querySelector<HTMLElement>(".viewfinder");
+    scene?.style.removeProperty("--eye-x");
+    scene?.style.removeProperty("--eye-y");
   }
   const [closed, fold] = useState(false);
   const [power, setPower] = useState<Power>("on");
@@ -88,7 +87,6 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
       const next = sections.find((s) => s === hash) ?? (hash === "desktop" ? "desktop" : "");
       if (next) {
         fold(false);
-        prepare(true);
       }
       setView(next);
     }
@@ -108,7 +106,7 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
   }, []);
 
   useLayoutEffect(() => {
-    const controller = createDeskCamera(main.current!, () => prepare(true));
+    const controller = createDeskCamera(main.current!);
     camera.current = controller;
     return () => {
       controller.destroy();
@@ -194,6 +192,7 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
     }
     if (
       camera.current?.active ||
+      isPhone() ||
       focused ||
       spilling ||
       e.pointerType !== "mouse" ||
@@ -202,9 +201,11 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
       main.current?.querySelector("dialog[open], .cup[data-falling]")
     )
       return;
-    const table = main.current!.querySelector<HTMLElement>(".table")!;
-    table.style.setProperty("--px", String((e.clientX / innerWidth) * 2 - 1));
-    table.style.setProperty("--py", String((e.clientY / innerHeight) * 2 - 1));
+    const scene = main.current!.querySelector<HTMLElement>(".viewfinder")!;
+    // Project the entire still life with one camera, including the live desktop.
+    const angle = (value: number) => String(Math.sin((value - 0.5) * Math.PI).toFixed(3));
+    scene.style.setProperty("--eye-x", angle(e.clientX / innerWidth));
+    scene.style.setProperty("--eye-y", angle(e.clientY / innerHeight));
   }
   function startSwipe(e: PointerEvent<HTMLElement>) {
     if (!e.isPrimary || e.button !== 0 || isPhone()) return;
@@ -268,22 +269,10 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
       data-focus={focused}
       data-power={power}
       onPointerMove={handlePointer}
-      onPointerLeave={resetCamera}
+      onPointerLeave={() => {
+        if (!camera.current?.active) resetCamera();
+      }}
       data-night={night}
-      onPointerOver={
-        !ready
-          ? (e) => {
-              if ((e.target as Element).closest(".machine,.phone-body")) prepare(true);
-            }
-          : undefined
-      }
-      onFocusCapture={
-        !ready
-          ? (e) => {
-              if (e.target.closest(".machine,.phone-body")) prepare(true);
-            }
-          : undefined
-      }
       onPointerDownCapture={startSwipe}
       onPointerCancel={() => {
         swipe.current = null;
@@ -306,36 +295,60 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
       <h1 className="visually-hidden">
         {site.name} — {site.role}
       </h1>
-      <div
-        className="scene"
-        inert={focused}
-        onClick={(e) => {
-          if (camera.current?.active && !(e.target as Element).closest(".machine"))
-            camera.current.withdraw();
-        }}
-      >
-        <Clover night={night} changeTheme={changeTheme} />
-        <div className="table">
-          <Phone onOpen={open} restarting={spilling} />
-          <Hero closed={closed} onOpen={open} restarting={spilling} />
-          <DeskProps
-            onSpill={() => setPower("fault")}
-            closed={closed}
-            disabled={focused}
-            restarting={spilling}
-          />
+      <div className="viewfinder">
+        <div
+          className="scene"
+          inert={focused}
+          onClick={(e) => {
+            if (camera.current?.active && !(e.target as Element).closest(".machine"))
+              camera.current.withdraw();
+          }}
+        >
+          <Clover night={night} changeTheme={changeTheme} />
+          <div className="table">
+            <Phone onOpen={open} restarting={spilling} />
+            <Hero closed={closed} onOpen={open} restarting={spilling} />
+            <DeskProps
+              onSpill={() => setPower("fault")}
+              closed={closed}
+              disabled={focused}
+              restarting={spilling}
+            />
+          </div>
+          <span role="status" className="visually-hidden">
+            {power === "fault"
+              ? "Teh susu mengenai perangkat."
+              : power === "off"
+                ? "Perangkat mati."
+                : power === "booting"
+                  ? "Perangkat mulai menyala kembali."
+                  : power === "waking"
+                    ? "Perangkat siap digunakan."
+                    : ""}
+          </span>
         </div>
-        <span role="status" className="visually-hidden">
-          {power === "fault"
-            ? "Teh susu mengenai perangkat."
-            : power === "off"
-              ? "Perangkat mati."
-              : power === "booting"
-                ? "Perangkat mulai menyala kembali."
-                : power === "waking"
-                  ? "Perangkat siap digunakan."
-                  : ""}
-        </span>
+        <section
+          className="workspace"
+          id="mac-desktop"
+          ref={desk}
+          aria-label="Ruang kerja Julia"
+          tabIndex={-1}
+          inert={!focused}
+        >
+          <Projects
+            focused={focused}
+            leave={leave}
+            shut={() => {
+              leave();
+              if (!isPhone()) fold(true);
+            }}
+            night={night}
+            changeTheme={changeTheme}
+            projects={projects}
+            panels={panels}
+            section={view === "desktop" || !view ? null : view}
+          />
+        </section>
       </div>
       <button
         type="button"
@@ -346,33 +359,6 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
       >
         {exploreHint}
       </button>
-      <section
-        className="workspace"
-        id="mac-desktop"
-        ref={desk}
-        aria-label="Ruang kerja Julia"
-        tabIndex={-1}
-        inert={!focused}
-      >
-        {ready && (
-          <>
-            <Wallpaper />
-            <Projects
-              focused={focused}
-              leave={leave}
-              shut={() => {
-                leave();
-                if (!isPhone()) fold(true);
-              }}
-              night={night}
-              changeTheme={changeTheme}
-              projects={projects}
-              panels={panels}
-              section={view === "desktop" || !view ? null : view}
-            />
-          </>
-        )}
-      </section>
     </main>
   );
 }

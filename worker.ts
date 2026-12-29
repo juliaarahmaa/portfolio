@@ -1,4 +1,48 @@
-export type Note = { id: string; text: string; updated: number };
+const paragraphStyles = [
+  "title",
+  "heading",
+  "subheading",
+  "body",
+  "quote",
+  "bullet",
+  "number",
+  "task",
+  "done",
+] as const;
+// Run lengths use UTF-16 offsets, like browser selections. The low four bits are
+// bold, italic, underline and strike. The next two select the highlight colour.
+export type FormatLine = [(typeof paragraphStyles)[number], [length: number, mask: number][]];
+export type Note = { id: string; text: string; updated: number; format?: FormatLine[] };
+
+function validFormat(text: string, format: unknown): format is FormatLine[] {
+  const lines = text.split("\n");
+  if (!Array.isArray(format) || format.length !== lines.length) return false;
+  return format.every((line, index) => {
+    if (
+      !Array.isArray(line) ||
+      line.length !== 2 ||
+      !paragraphStyles.includes(line[0]) ||
+      !Array.isArray(line[1])
+    )
+      return false;
+    let remaining = lines[index].length;
+    for (const run of line[1]) {
+      if (!Array.isArray(run) || run.length !== 2) return false;
+      const [length, mask] = run;
+      if (
+        !Number.isInteger(length) ||
+        length <= 0 ||
+        length > remaining ||
+        !Number.isInteger(mask) ||
+        mask < 0 ||
+        mask > 63
+      )
+        return false;
+      remaining -= length;
+    }
+    return remaining === 0;
+  });
+}
 type Secrets = { NOTES_ACCESS_CODE?: string; NOTES_SESSION_SECRET?: string };
 type Store = {
   read(): Promise<{ contents: string; version: string | null }>;
@@ -122,7 +166,7 @@ async function handle(request: Request, env: Secrets, store: Store) {
     .filter(Boolean)
     .map((line) => JSON.parse(line));
   if (command.action === "save" || command.action === "delete") {
-    const { id, updated, text } = command;
+    const { id, updated, text, format } = command;
     const index = notes.findIndex((n) => n.id === id);
     const conflict = () =>
       reply(
@@ -138,9 +182,12 @@ async function handle(request: Request, env: Secrets, store: Store) {
     if (command.action === "save") {
       if (typeof text !== "string" || !text.trim() || text.length > 10000)
         return reply({ error: "Isi catatan harus 1 hingga 10.000 karakter." }, 400);
+      if (format !== undefined && !validFormat(text, format))
+        return reply({ error: "Format catatan tidak sesuai dengan teks." }, 400);
       notes.unshift({
         id: typeof id === "string" ? id : crypto.randomUUID(),
-        text: text.trim(),
+        text: format ? text : text.trim(),
+        format,
         updated: Date.now(),
       });
     }

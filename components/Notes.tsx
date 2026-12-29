@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, useImperativeHandle, type Ref } from "react";
-import type { Note } from "@/worker";
+import { FormatTools, NoteText, TaskProgress } from "./NoteText";
+import { readNote, syncChecks } from "@/lib/note-format";
+import type { Note, FormatLine } from "@/worker";
 import { AppArt, DesktopIcon, type DesktopSymbol } from "./DesktopArt";
 
 type Collection = { notes: Note[]; unlocked: boolean };
@@ -66,14 +68,19 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
   const [needle, search] = useState("");
   const [selected, select] = useState<string | null>(null);
   const [draft, write] = useState("");
+  const [format, setFormat] = useState<FormatLine[]>();
   const [editing, edit] = useState(false);
   const [detail, showDetail] = useState(false);
   const [hidden, collapse] = useState(false);
   const [prompt, ask] = useState<"unlock" | "delete" | "cancel" | "close" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const field = useRef<HTMLTextAreaElement>(null);
+  const field = useRef<HTMLDivElement>(null);
   const active = notes.find((n) => n.id === selected);
-  const dirty = editing && draft !== (active?.text ?? "");
+  const dirty =
+    editing &&
+    (draft !== (active?.text ?? "") ||
+      (!!draft && JSON.stringify(format) !== JSON.stringify(active?.format)));
+  const canSave = !!draft.trim() && draft.length <= 10000 && !pending;
   useImperativeHandle(guard, () => ({
     canClose() {
       if (dirty) {
@@ -140,6 +147,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
     report("");
     select(note?.id ?? null);
     write(note?.text ?? "");
+    setFormat(note?.format);
     edit(true);
     showDetail(true);
   }
@@ -156,6 +164,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
               id: active?.id,
               updated: active?.updated,
               text: action === "save" ? draft : undefined,
+              format: action === "save" ? format : undefined,
             }
           : {}),
       });
@@ -184,13 +193,17 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
       wait(false);
     }
   }
-  function insert(marker: string) {
-    const input = field.current!;
-    const start = input.selectionStart;
-    const prefix = (start && draft[start - 1] !== "\n" ? "\n" : "") + marker + " ";
-    input.setRangeText(prefix, start, start, "end");
-    write(input.value);
-    input.focus();
+  function toggleTask(item: Element) {
+    if (pending) return;
+    item.setAttribute("aria-checked", String(item.getAttribute("aria-checked") !== "true"));
+    sync();
+  }
+  function sync() {
+    if (!field.current) return;
+    syncChecks(field.current);
+    const note = readNote(field.current);
+    write(note.text);
+    setFormat(note.format);
   }
   function cancel() {
     report("");
@@ -210,6 +223,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
   return (
     <div
       className="notebook"
+      data-editing={editing}
       data-detail={detail}
       data-hidden={hidden}
       onKeyDown={(e) => {
@@ -221,7 +235,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
         }
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s" && editing) {
           e.preventDefault();
-          if (draft.trim()) void run("save");
+          if (canSave) void run("save");
         }
       }}
     >
@@ -263,10 +277,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
             />
           )}
           {editing ? (
-            <>
-              <Tool icon="checklist" label="Sisipkan kotak centang" onClick={() => insert("☐")} />
-              <Tool icon="list" label="Sisipkan poin" onClick={() => insert("•")} />
-            </>
+            <FormatTools editor={field} changed={sync} disabled={pending} />
           ) : (
             active &&
             unlocked && (
@@ -282,11 +293,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
             <button onClick={back} disabled={pending}>
               Batal
             </button>
-            <button
-              className="note-save"
-              disabled={!draft.trim() || pending}
-              onClick={() => void run("save")}
-            >
+            <button className="note-save" disabled={!canSave} onClick={() => void run("save")}>
               Simpan
             </button>
           </div>
@@ -309,7 +316,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
       <div className="note-columns">
         <aside aria-label="Daftar catatan" inert={hidden}>
           {matches.map((note, index) => {
-            const [title, ...body] = note.text.split("\n");
+            const [title, ...body] = note.text.trimStart().split("\n");
             const label = group(note.updated);
             return (
               <div key={note.id}>
@@ -341,26 +348,66 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
         </aside>
         <section className="note-paper" key={selected ?? "new"}>
           {active && <time>{displayDate(active.updated)}</time>}
+          <TaskProgress format={editing ? format : active?.format} />
           {editing ? (
             <>
-              <textarea
+              <div
                 ref={field}
-                rows={10}
-                maxLength={10000}
-                value={draft}
+                className="note-body"
+                role="textbox"
+                aria-multiline="true"
                 aria-label="Isi catatan"
-                placeholder="Judul"
-                onChange={(e) => write(e.target.value)}
-                readOnly={pending}
-              />
-              <small>Catatan yang disimpan dapat dibaca semua pengunjung.</small>
+                aria-readonly={pending}
+                contentEditable={!pending}
+                suppressContentEditableWarning
+                spellCheck
+                onInput={sync}
+                onClick={(event) => {
+                  const item =
+                    event.target instanceof Element
+                      ? event.target.closest("li[role=checkbox]")
+                      : null;
+                  if (!item) return;
+                  if (
+                    event.clientX - item.getBoundingClientRect().left <
+                    parseFloat(getComputedStyle(item).paddingLeft)
+                  )
+                    toggleTask(item);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" || (!event.metaKey && !event.ctrlKey)) return;
+                  const node = window.getSelection()?.anchorNode;
+                  const item = (node instanceof Element ? node : node?.parentElement)?.closest(
+                    "li[role=checkbox]",
+                  );
+                  if (item && event.currentTarget.contains(item)) {
+                    event.preventDefault();
+                    toggleTask(item);
+                  }
+                }}
+                onPaste={(e) => {
+                  e.preventDefault();
+                  if (!pending)
+                    document.execCommand(
+                      "insertText",
+                      false,
+                      e.clipboardData.getData("text/plain"),
+                    );
+                }}
+                onDrop={(e) => e.preventDefault()}
+              >
+                <NoteText note={active} editing />
+              </div>
+              <small className="note-foot">
+                Dapat dibaca semua pengunjung.
+                <span role={draft.length > 10000 ? "alert" : undefined}>
+                  {draft.length.toLocaleString("id-ID")} / 10.000
+                </span>
+              </small>
             </>
           ) : active ? (
-            <article tabIndex={0}>
-              <h2>{active.text.split("\n")[0]}</h2>
-              {active.text.slice(
-                active.text.indexOf("\n") < 0 ? active.text.length : active.text.indexOf("\n") + 1,
-              )}
+            <article tabIndex={0} className="note-body">
+              <NoteText note={active} />
             </article>
           ) : (
             <div className="note-blank">
