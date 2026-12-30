@@ -13,7 +13,6 @@
   --window-radius: 21px;
   --inner-radius: 16px;
   --bar-height: 32px;
-  --bar-fill: rgb(252 250 250/0.84);
   --mac-shadow: 0 24px 54px -14px #18132159, 0 4px 14px #180f221f;
   -webkit-font-smoothing: antialiased;
 }
@@ -22,7 +21,6 @@
   --sidebar-fill: #2d2e32;
   --sheet: #37383d;
   --frost: rgb(30 30 35/0.89);
-  --bar-fill: rgb(24 24 29/0.9);
   --mac-ink: #fafaff;
   --mac-muted: #c3c4cc;
   --mac-hover: rgba(235, 240, 255, 0.1);
@@ -60,7 +58,9 @@
   align-items: center;
   padding: 0 13px 0 10px;
   z-index: 22;
-  background: var(--bar-fill);
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 0 5px var(--frost);
   color: var(--mac-ink);
   font-size: 14px;
   letter-spacing: -0.015em;
@@ -96,6 +96,32 @@
 .studio .desktop .menu-bar .screen-clock {
   display: block;
   min-width: 51px;
+  font-weight: 560;
+}
+@media (min-width: 701px) {
+  /* Feather the wallpaper behind the system indicators without a menu strip. */
+  .studio .desktop::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: 292px;
+    height: 106px;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 100% 100% at 100% 0,
+      #fff5e9ed 12%,
+      #fff1dfb8 50%,
+      transparent
+    );
+  }
+  .studio[data-night="true"] .desktop::before {
+    background: radial-gradient(
+      ellipse 100% 100% at 100% 0,
+      #121216b3 12%,
+      #14141987 50%,
+      transparent
+    );
+  }
 }
 .user-tile {
   display: flex;
@@ -957,9 +983,8 @@
 .studio .employer img {
   background: #fff;
 }
-.mac-window:focus-visible {
-  outline: 2px solid var(--mac-blue);
-  outline-offset: -2px;
+.mac-window:focus {
+  outline: none;
 }
 .mac-window .personal:focus-visible,
 .mac-window .reader-page:focus-visible {

@@ -826,6 +826,11 @@ body:has(.offline) .scene {
   }
   .studio .workspace {
     background: transparent;
+    transition: opacity 0.19s ease-out;
+  }
+  .studio:is([data-opening], [data-closed="true"]) .workspace[inert] {
+    opacity: 0;
+    transition: none;
   }
   .studio[data-projected] .workspace[inert] {
     visibility: visible;

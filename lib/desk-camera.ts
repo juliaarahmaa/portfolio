@@ -68,7 +68,7 @@ function cameraView(root: HTMLElement) {
   };
 }
 
-export function createDeskCamera(root: HTMLElement) {
+export function createDeskCamera(root: HTMLElement, leave: () => void) {
   const scene = root.querySelector<HTMLElement>(".scene")!;
   const workspace = root.querySelector<HTMLElement>(".workspace")!;
   const hint = root.querySelector<HTMLElement>(".explore-hint")!;
@@ -161,8 +161,8 @@ export function createDeskCamera(root: HTMLElement) {
   function canScroll() {
     return (
       !phone.matches &&
-      root.dataset.focus === "false" &&
       root.dataset.closed === "false" &&
+      !root.hasAttribute("data-opening") &&
       root.dataset.power === "on" &&
       !root.querySelector("dialog[open],.prop[data-held],.cup[data-falling],.pendant[data-pull]")
     );
@@ -178,6 +178,7 @@ export function createDeskCamera(root: HTMLElement) {
   }
   function wheel(e: WheelEvent) {
     if (
+      e.defaultPrevented ||
       e.ctrlKey ||
       e.metaKey ||
       e.buttons ||
@@ -185,7 +186,20 @@ export function createDeskCamera(root: HTMLElement) {
       !canScroll()
     )
       return;
-    if (e.deltaY < 0 && !render) return;
+    if (root.dataset.focus === "true") {
+      if (e.deltaY >= 0) return;
+      // Let the app consume the gesture until the reader is back at its top.
+      for (let el = e.target as Element | null; el && el !== root; el = el.parentElement) {
+        if (el.scrollTop > 0 && /^(auto|scroll)$/.test(getComputedStyle(el).overflowY)) return;
+      }
+      e.preventDefault();
+      if (!render) {
+        target = position = 1;
+        speed = 0;
+        leave();
+        if (reduced.matches) return;
+      }
+    } else if (e.deltaY < 0 && !render) return;
     e.preventDefault();
     const pixels = e.deltaY * (e.deltaMode === 1 ? 30 : e.deltaMode === 2 ? root.clientHeight : 1);
     scroll(pixels);
@@ -203,8 +217,7 @@ export function createDeskCamera(root: HTMLElement) {
     render(scene, workspace, hint, position);
   }
   clear();
-  scene.addEventListener("wheel", wheel, { passive: false });
-  hint.addEventListener("wheel", wheel, { passive: false });
+  root.addEventListener("wheel", wheel, { passive: false });
   window.addEventListener("resize", resize);
   window.addEventListener("keydown", escape);
   reduced.addEventListener("change", resize);
@@ -222,7 +235,8 @@ export function createDeskCamera(root: HTMLElement) {
       if (canScroll()) scroll(dy * 3.6);
     },
     exit() {
-      if (phone.matches || reduced.matches) return;
+      if (render) return;
+      if (phone.matches || reduced.matches) return clear();
       position = 1;
       target = 1;
       move(0, 14);
@@ -232,8 +246,7 @@ export function createDeskCamera(root: HTMLElement) {
       reset();
       root.removeAttribute("data-projected");
       clearTimeout(hideHint);
-      scene.removeEventListener("wheel", wheel);
-      hint.removeEventListener("wheel", wheel);
+      root.removeEventListener("wheel", wheel);
       window.removeEventListener("resize", resize);
       window.removeEventListener("keydown", escape);
       reduced.removeEventListener("change", resize);

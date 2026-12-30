@@ -21,6 +21,15 @@ type HomeProps = {
   cv?: () => void;
   active?: boolean;
 };
+function PhoneIcon({ app }: { app: MacApp }) {
+  if (app !== "finder") return <AppArt app={app} />;
+  return (
+    <i className="dock-art ios-files">
+      <i className="folder-icon" />
+    </i>
+  );
+}
+
 function PhoneHome({ open, leave, cv, active }: HomeProps) {
   const Tile = open ? "button" : "span";
   const Link = open ? "a" : "span";
@@ -65,13 +74,7 @@ function PhoneHome({ open, leave, cv, active }: HomeProps) {
               onClick={() => open?.(key)}
               data-icon={open ? key : undefined}
             >
-              {key === "finder" ? (
-                <i className="dock-art ios-files">
-                  <i className="folder-icon" />
-                </i>
-              ) : (
-                <AppArt app={key} />
-              )}
+              <PhoneIcon app={key} />
               <span>{label}</span>
             </Tile>
           ))}
@@ -133,56 +136,155 @@ export function PhoneScreen({
   open,
   leave,
   home,
+  back,
   cv,
   active,
-}: Required<HomeProps> & { home: () => void }) {
-  const start = useRef<number | null>(null);
+  switching,
+  recents,
+  hasApps,
+}: Required<HomeProps> & {
+  home: () => void;
+  back: () => void;
+  recents: () => void;
+  switching: boolean;
+  hasApps: boolean;
+}) {
+  const start = useRef<{ y: number; time: number } | null>(null);
   const swiped = useRef(false);
-  const exit = active ? home : leave;
+  const exit = active || switching ? home : leave;
   return (
     <>
       <div className="ios-screen">
-        <PhoneHome open={open} leave={leave} active={active} cv={cv} />
+        <PhoneHome open={open} leave={leave} active={active || switching} cv={cv} />
       </div>
+      <nav className="ios-navigation" aria-label="Navigasi iPhone">
+        <button className="ios-back" onClick={back}>
+          <DesktopIcon name="left" />
+          {active ? "Kembali" : switching ? "Utama" : "Meja"}
+        </button>
+        <button
+          className="ios-home"
+          aria-label={active || switching ? "Kembali ke layar utama" : "Kembali ke meja"}
+          onPointerDown={(e) => {
+            swiped.current = false;
+            start.current = { y: e.clientY, time: e.timeStamp };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (!start.current || !active || matchMedia("(prefers-reduced-motion:reduce)").matches)
+              return;
+            const dy = Math.max(0, start.current.y - e.clientY);
+            e.currentTarget
+              .closest<HTMLElement>(".desktop")!
+              .style.setProperty("--swipe", String(Math.min(1, dy / 140)));
+          }}
+          onPointerCancel={(e) => {
+            start.current = null;
+            e.currentTarget.closest<HTMLElement>(".desktop")!.style.removeProperty("--swipe");
+          }}
+          onPointerUp={(e) => {
+            const desktop = e.currentTarget.closest<HTMLElement>(".desktop")!;
+            const app = desktop.querySelector<HTMLElement>(".mac-window[data-front=true]");
+            const progress = desktop.style.getPropertyValue("--swipe");
+            desktop.style.removeProperty("--swipe");
+            if (start.current && start.current.y - e.clientY > 32) {
+              if (app && progress) app.dataset.pull = progress;
+              swiped.current = true;
+              if (!switching && hasApps && (e.timeStamp - start.current.time > 315 || !active))
+                recents();
+              else home();
+            }
+            start.current = null;
+          }}
+          onClick={(e) => {
+            if (!e.detail || !swiped.current) exit();
+            swiped.current = false;
+          }}
+        >
+          <i />
+        </button>
+        {hasApps && (
+          <button
+            className="ios-recents"
+            aria-label="Aplikasi terbaru"
+            aria-expanded={switching}
+            onClick={switching ? home : recents}
+          >
+            <svg
+              viewBox="0 0 26 24"
+              width="25"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <rect x="2" y="7" width="18" height="15" rx="3.5" />
+              <path d="M6 4h14a4 4 0 0 1 4 4v10" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
+      </nav>
+    </>
+  );
+}
+
+export function TaskControls({
+  app,
+  resume,
+  dismiss,
+}: {
+  app: MacApp;
+  resume: (rect: DOMRect) => void;
+  dismiss: () => void;
+}) {
+  const label = apps.find(([key]) => key === app)![1];
+  const start = useRef<number | null>(null);
+  const swiped = useRef(false);
+  return (
+    <>
       <button
-        className="ios-home"
-        aria-label={active ? "Kembali ke layar utama" : "Kembali ke meja"}
+        type="button"
+        className="task-resume"
+        aria-label={"Buka " + label}
         onPointerDown={(e) => {
           swiped.current = false;
           start.current = e.clientY;
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
-          if (start.current === null || matchMedia("(prefers-reduced-motion:reduce)").matches)
+          if (start.current === null || matchMedia("(prefers-reduced-motion: reduce)").matches)
             return;
-          const dy = Math.max(0, start.current - e.clientY);
-          e.currentTarget.parentElement!.style.setProperty(
-            "--swipe",
-            String(Math.min(1, dy / 140)),
-          );
+          const y = Math.min(0, e.clientY - start.current);
+          e.currentTarget.parentElement!.style.setProperty("--pull", y + "px");
         }}
         onPointerCancel={(e) => {
           start.current = null;
-          e.currentTarget.parentElement!.style.removeProperty("--swipe");
+          e.currentTarget.parentElement!.style.removeProperty("--pull");
         }}
         onPointerUp={(e) => {
-          const desktop = e.currentTarget.parentElement!;
-          const app = desktop.querySelector<HTMLElement>(".mac-window[data-front=true]");
-          const progress = desktop.style.getPropertyValue("--swipe");
-          desktop.style.removeProperty("--swipe");
-          if (start.current !== null && start.current - e.clientY > 32) {
-            if (app && progress) app.dataset.pull = progress;
+          if (start.current !== null && start.current - e.clientY > 62) {
             swiped.current = true;
-            exit();
-          }
+            dismiss();
+          } else e.currentTarget.parentElement!.style.removeProperty("--pull");
           start.current = null;
         }}
         onClick={(e) => {
-          if (!e.detail || !swiped.current) exit();
-          swiped.current = false;
+          if (!e.detail || !swiped.current) resume(e.currentTarget.getBoundingClientRect());
         }}
       >
-        <i />
+        <span>
+          <PhoneIcon app={app} />
+          {label}
+        </span>
+      </button>
+      <button
+        type="button"
+        className="task-dismiss"
+        aria-label={"Tutup " + label}
+        onClick={dismiss}
+      >
+        <DesktopIcon name="close" />
       </button>
     </>
   );

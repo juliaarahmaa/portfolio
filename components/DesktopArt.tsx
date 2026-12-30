@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 const paths = {
+  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-6 4-6 16 0 20 6-4 6-16 0-20Z",
   compose: "M13 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-8M9 15l1-4L19 2l3 3-9 9zM17 4l3 3",
   trash: "M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7",
   unlock: "M6 9h12v12H6zm10 0V7a4 4 0 0 1 8 0m-12 6v2",

@@ -27,7 +27,7 @@ test("public reads, protected writes and stale drafts", async () => {
       env,
       store,
     );
-  const create = { action: "save", text: "Title\nTwo lines" };
+  const create = { action: "save", text: "Title\nTwo lines", visibility: "public" };
   assert.equal((await api(create)).status, 401);
   assert.equal((await api({ action: "delete" })).status, 401);
   assert.equal((await api({ action: "unlock", code: "" })).status, 401);
@@ -83,6 +83,27 @@ test("public reads, protected writes and stale drafts", async () => {
   assert.equal((await api({ ...tasks, updated: checklist.notes[0].updated })).status, 401);
   assert.equal((await api({ action: "delete", ...checklist.notes[0] }, token)).status, 200);
   assert.equal(file, "");
+  const legacy = { id: crypto.randomUUID(), text: "Before", updated: 1 };
+  file = JSON.stringify(legacy);
+  const hidden = await (await api({ action: "save", text: "Secret" }, token)).json();
+  const [privateNote] = hidden.notes;
+  assert.equal(privateNote.visibility, "private");
+  assert.ok(hidden.expiresAt > Date.now());
+  const guest = { notes: [{ ...legacy, visibility: "public" }], unlocked: false };
+  assert.deepEqual(await (await api()).json(), guest);
+  assert.deepEqual(await (await api(undefined, token + "0")).json(), guest);
+  assert.deepEqual(await (await api({ action: "lock" }, token)).json(), guest);
+  const publish = { action: "save", ...privateNote, visibility: "public" };
+  assert.equal((await api(publish)).status, 401);
+  assert.equal((await api({ ...publish, visibility: "other" }, token)).status, 400);
+  const published = await (await api(publish, token)).json();
+  assert.equal((await (await api()).json()).notes[0].text, "Secret");
+  assert.equal(
+    (await api({ action: "save", ...published.notes[0], visibility: "private" }, token)).status,
+    200,
+  );
+  assert.deepEqual(await (await api()).json(), guest);
+  assert.equal((await api(publish, token)).status, 409);
   assert.match((await api({ action: "lock" }, token)).headers.get("Set-Cookie"), /Max-Age=0/);
   store.allowLogin = async () => false;
   assert.equal((await api({ action: "unlock", code: env.NOTES_ACCESS_CODE })).status, 429);

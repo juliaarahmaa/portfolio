@@ -100,9 +100,9 @@ export default function Finder({
   }
   function navigate(event: KeyboardEvent) {
     if (event.defaultPrevented) return;
-    if (event.target instanceof HTMLAnchorElement && event.target.matches(".file-item")) {
+    if (event.target instanceof HTMLButtonElement && event.target.matches(".file-item")) {
       const list = event.target.parentElement!;
-      const items = Array.from(list.querySelectorAll<HTMLAnchorElement>(".file-item"));
+      const items = Array.from(list.querySelectorAll<HTMLButtonElement>(".file-item"));
       const columns =
         view === "Ikon" ? getComputedStyle(list).gridTemplateColumns.split(" ").length : 1;
       const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns };
@@ -146,6 +146,7 @@ export default function Finder({
       <div className="filebar" ref={bar} data-search={search}>
         <button
           className="finder-back"
+          data-back={gallery && !search}
           aria-label={gallery ? "Kembali ke album" : "Tutup Foto"}
           onClick={() => (gallery ? changeView(prior) : close())}
         >
@@ -189,6 +190,7 @@ export default function Finder({
             />
             <button
               aria-label="Tutup pencarian"
+              data-back="true"
               onClick={() => {
                 setQuery("");
                 setSearch(false);
@@ -237,25 +239,14 @@ export default function Finder({
               </div>
             )}
             {filtered.map((p) => (
-              <a
+              <button
+                type="button"
                 className="file-item"
-                href={"/karya/" + p.slug}
-                target="_blank"
-                rel="noopener noreferrer"
+                data-project={p.gallery.length ? undefined : p.slug}
                 key={p.slug}
                 data-current={selected === p.slug}
                 aria-label={(p.gallery.length ? "Pratinjau " : "Detail ") + p.title}
-                onClick={(e) => {
-                  if (!p.gallery.length || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-                  e.preventDefault();
-                  openPhoto(p);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === " " && p.gallery.length) {
-                    e.preventDefault();
-                    openPhoto(p);
-                  }
-                }}
+                onClick={p.gallery.length ? () => openPhoto(p) : undefined}
               >
                 {p.cover ? <ProjectCover project={p} /> : <DesktopIcon name="document" />}
                 <span className="filename">{p.title}</span>
@@ -265,7 +256,7 @@ export default function Finder({
                     <span className="file-count">{p.gallery.length || "—"}</span>
                   </>
                 )}
-              </a>
+              </button>
             ))}
           </div>
         )}

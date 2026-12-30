@@ -12,7 +12,7 @@ Toolbar Catatan menyediakan tebal, miring, garis bawah, sorot kuning, daftar tug
 
 Setiap catatan tersimpan sebagai satu baris JSON di `.notes/notes.txt` dengan teks, ID, waktu pembaruan dan data format opsional. Server memeriksa panjang setiap bagian dan jenis format. Catatan lama tetap dapat dibaca tanpa migrasi. Berkas ini dibuat saat menyimpan untuk pertama kali. Folder tersebut dan konfigurasi lokal diabaikan oleh Git. Catatan di komputer ini terpisah dari catatan produksi.
 
-Semua orang dapat membaca catatan tersimpan. Siapa pun yang mengetahui kode dapat mengubahnya. Pilih ikon gembok terbuka untuk mengakhiri sesi. Masa berlaku sesi satu jam. Server memeriksa asal permintaan dan tanda tangan kuki, serta membatasi percobaan masuk. [Rujukan sesi OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+Catatan baru memakai akses **Privat**. Masuk dengan kode editor untuk membaca dan mengubahnya. Untuk menerbitkan catatan, pilih **Publik** lalu **Terbitkan**. Untuk menariknya, buka **Edit**, pilih **Privat**, lalu **Simpan**. Catatan lama tanpa penanda akses tetap publik. Server memfilter respons sebelum mengirimkannya ke browser. Berkas teks tetap memuat isi catatan, jadi batasi akses ke berkas dan bucket R2. Siapa pun yang mengetahui kode dapat membaca dan mengubah seluruh catatan. Pilih ikon gembok terbuka untuk mengakhiri sesi. Masa berlaku sesi satu jam. Server memeriksa asal permintaan dan tanda tangan kuki, serta membatasi percobaan masuk. [Rujukan sesi OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
 ## Menyiapkan Cloudflare
 
@@ -29,4 +29,5 @@ pnpm lint
 pnpm typecheck
 pnpm test:notes
 pnpm build
+node --test scripts/export.test.mjs
 ```

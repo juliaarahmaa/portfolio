@@ -181,19 +181,17 @@
   display: flex;
   align-items: stretch;
   padding: 0 48px 0 10px;
-  background: var(--mac-bar);
   font-size: 14px;
   font-weight: 500;
   position: relative;
   z-index: 5;
   white-space: nowrap;
-  box-shadow: 0 1px var(--mac-border);
 }
 .menu-bar > a,
 .menu-bar button,
 .filebar button,
 .finder-side button,
-.photo-meta a {
+.photo-meta button[data-project] {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -519,8 +517,6 @@
   align-items: center;
   justify-content: flex-end;
   padding-inline: 6px;
-  border-bottom: var(--mac-hairline);
-  box-shadow: 0 2px 4px var(--mac-hover);
   z-index: 2;
 }
 .filebar button {
@@ -817,7 +813,7 @@
   color: var(--mac-muted);
 }
 .finder-empty button,
-.photo-meta a {
+.photo-meta button[data-project] {
   color: var(--mac-blue);
   font-weight: 550;
 }
@@ -880,12 +876,12 @@
   font-weight: 620;
   letter-spacing: -0.012em;
 }
-.photo-meta a {
+.photo-meta button[data-project] {
   justify-content: flex-start;
   min-height: 44px;
   flex: none;
 }
-.photo-meta a:hover {
+.photo-meta button[data-project]:hover {
   text-decoration: underline;
 }
 .photo-strip {
@@ -1090,7 +1086,7 @@
   .photo-meta > span {
     font-size: 12px;
   }
-  .photo-meta a {
+  .photo-meta button[data-project] {
     grid-area: 1/2/3/3;
     gap: 1px;
   }

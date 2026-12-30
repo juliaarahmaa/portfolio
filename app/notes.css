@@ -772,3 +772,56 @@
     display: none;
   }
 }
+
+.note-access {
+  display: flex;
+  align-self: center;
+  flex: none;
+  position: relative;
+  isolation: isolate;
+  margin: -4px 0 10px;
+}
+.note-access::before,
+.note-access::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  border-radius: 11px;
+  background: var(--mac-hover);
+  z-index: -1;
+}
+.note-access::after {
+  inset: 7px auto 7px 2px;
+  border-radius: 9px;
+  width: calc(50% - 2px);
+  background: var(--sheet);
+  box-shadow: 0 1px 4px var(--mac-border);
+  transition: transform 220ms var(--lift);
+}
+.note-access:has(button:last-child[aria-pressed="true"])::after {
+  transform: translateX(100%);
+}
+.notebook .note-access button {
+  width: 102px;
+  min-height: 44px;
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--mac-muted);
+  border-radius: 12px;
+  background: transparent;
+}
+.notebook .note-access button[aria-pressed="true"] {
+  font-weight: 650;
+  color: var(--accent);
+}
+.note-access svg {
+  width: 16px;
+  height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-access::after {
+    transition: none;
+  }
+}

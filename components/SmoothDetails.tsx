@@ -4,14 +4,8 @@ import { useId, useState, type ReactNode } from "react";
 
 type Entry = { title: string; body: ReactNode };
 
-export function SmoothDetails({
-  items,
-  firstOpen = false,
-}: {
-  items: Entry[];
-  firstOpen?: boolean;
-}) {
-  const [active, setActive] = useState(firstOpen ? 0 : -1);
+export function SmoothDetails({ items }: { items: Entry[] }) {
+  const [active, setActive] = useState(-1);
   const prefix = useId();
   return (
     <div className="accordion">

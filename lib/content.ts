@@ -25,22 +25,6 @@ export function getProjects(): Project[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export function getProject(slug: string): Project | undefined {
-  return getProjects().find((project) => project.slug === slug);
-}
-
-export function getRelatedProjects(project: Project, limit = 3): Project[] {
-  return getProjects()
-    .filter((item) => item.slug !== project.slug)
-    .sort((a, b) => {
-      const aShared = a.category.filter((category) => project.category.includes(category)).length;
-      const bShared = b.category.filter((category) => project.category.includes(category)).length;
-      if (aShared !== bShared) return bShared - aShared;
-      return a.order - b.order;
-    })
-    .slice(0, limit);
-}
-
 export function getExperience(): ExperienceEntry[] {
   return readContent<ExperienceEntry[]>("experience.json");
 }

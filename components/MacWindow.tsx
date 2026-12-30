@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } 
 import { isPhone } from "./Phone";
 import { DesktopIcon, type MacApp } from "./DesktopArt";
 
-export type WindowState = { app: MacApp; mode: "open" | "mini" | "closing" };
+export type WindowState = { app: MacApp; mode: "open" | "mini" | "closing"; origin?: DOMRect };
 type Props = {
   state: WindowState;
   title: string;
@@ -27,7 +27,7 @@ export function MacWindow({ state, title, front, layer, children, raise, onMode,
     size?: { width: number; height: number; right: number; bottom: number };
   } | null>(null);
   const prior = useRef<WindowState["mode"] | null>(null);
-  const { app, mode } = state;
+  const { app, mode, origin } = state;
   useLayoutEffect(() => {
     onClosed.current = remove;
   });
@@ -35,9 +35,11 @@ export function MacWindow({ state, title, front, layer, children, raise, onMode,
     const el = frame.current!;
     const previous = prior.current;
     const phone = isPhone();
-    const dock = el.parentElement!.querySelector<HTMLButtonElement>(
-      phone ? '[data-icon="' + app + '"]' : '[data-dock="' + app + '"]',
-    );
+    const dock = el
+      .closest<HTMLElement>(".desktop")!
+      .querySelector<HTMLButtonElement>(
+        phone ? '[data-icon="' + app + '"]' : '[data-dock="' + app + '"]',
+      );
     const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     const rect = el.getBoundingClientRect();
     const target = dock?.getBoundingClientRect();
@@ -89,6 +91,14 @@ export function MacWindow({ state, title, front, layer, children, raise, onMode,
         },
         { transform: "translate(" + dx + "px," + dy + "px) scale(.11)", opacity: 0, offset: 0 },
       );
+    } else if (phone && mode === "open" && origin) {
+      const dx = origin.x + origin.width / 2 - rect.x - rect.width / 2;
+      const dy = origin.y + origin.height / 2 - rect.y - rect.height / 2;
+      frames.push({
+        transform: `translate(${dx}px,${dy}px) scale(${origin.width / rect.width},${origin.height / rect.height})`,
+        opacity: 1,
+        borderRadius: "32px",
+      });
     } else if (phone && target) {
       const icon = dock!.querySelector("i")!.getBoundingClientRect();
       const dx = icon.x + icon.width / 2 - rect.x - rect.width / 2;
@@ -149,7 +159,7 @@ export function MacWindow({ state, title, front, layer, children, raise, onMode,
       animation.onfinish = null;
       animation.cancel();
     };
-  }, [mode, app]);
+  }, [mode, app, origin]);
   useLayoutEffect(() => {
     const el = frame.current!;
     function reset() {
@@ -164,7 +174,7 @@ export function MacWindow({ state, title, front, layer, children, raise, onMode,
   }, []);
   function place(x: number, y: number) {
     const el = frame.current!;
-    const desktop = el.parentElement!;
+    const desktop = el.closest<HTMLElement>(".desktop")!;
     const bar = desktop.querySelector("header")!.offsetHeight;
     const floor =
       desktop.querySelector<HTMLElement>(".app-dock")!.offsetTop || desktop.clientHeight;
@@ -173,7 +183,7 @@ export function MacWindow({ state, title, front, layer, children, raise, onMode,
   }
   function bounds() {
     const el = frame.current!,
-      desktop = el.parentElement!;
+      desktop = el.closest<HTMLElement>(".desktop")!;
     const floor =
       desktop.querySelector<HTMLElement>(".app-dock")!.offsetTop || desktop.clientHeight;
     return {
