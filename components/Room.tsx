@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -45,7 +46,28 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
     scene?.style.removeProperty("--eye-x");
     scene?.style.removeProperty("--eye-y");
   }
+  const main = useRef<HTMLElement>(null);
   const [closed, fold] = useState(false);
+  useLayoutEffect(() => {
+    if (closed || isPhone() || reduce()) return;
+    const root = main.current!;
+    const hinge = root.querySelector<HTMLElement>(".lid")!;
+    const motion = hinge
+      .getAnimations()
+      .filter((a) => "transitionProperty" in a && a.transitionProperty === "transform");
+    if (!motion.length) return;
+    // The live desktop is projected separately from the physical hinge.
+    // Wait for the actual transition, including a reversed or cancelled fold.
+    root.setAttribute("data-opening", "");
+    let current = true;
+    void Promise.allSettled(motion.map((animation) => animation.finished)).then(() => {
+      if (current) root.removeAttribute("data-opening");
+    });
+    return () => {
+      current = false;
+      root.removeAttribute("data-opening");
+    };
+  }, [closed]);
   const [power, setPower] = useState<Power>("on");
   const spilling = power !== "on";
   useEffect(() => {
@@ -54,13 +76,12 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
     const id = window.setTimeout(() => setPower(next), duration);
     return () => clearTimeout(id);
   }, [power]);
-  const main = useRef<HTMLElement>(null);
   const desk = useRef<HTMLElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
 
   const camera = useRef<ReturnType<typeof createDeskCamera> | null>(null);
   const entryOrigin = useRef<DOMRect | null>(null);
-  const entryAnimation = useRef<Animation | null>(null);
+  const phoneAnimations = useRef<Animation[]>([]);
   const wasFocused = useRef(false);
   const swipe = useRef<{ id: number; x: number; y: number; lastY: number; zoom: boolean } | null>(
     null,
@@ -105,41 +126,62 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
     };
   }, []);
 
+  const scrollingOut = useRef(false);
+  const onWithdraw = useEffectEvent(() => {
+    scrollingOut.current = true;
+    leave();
+  });
   useLayoutEffect(() => {
-    const controller = createDeskCamera(main.current!);
+    const controller = createDeskCamera(main.current!, onWithdraw);
     camera.current = controller;
     return () => {
       controller.destroy();
       camera.current = null;
-      entryAnimation.current?.cancel();
-      entryAnimation.current = null;
+      phoneAnimations.current.forEach((a) => a.cancel());
+      phoneAnimations.current = [];
     };
   }, []);
 
   useLayoutEffect(() => {
     const surface = desk.current!;
     function animateCamera(origin: DOMRect | null, enter: boolean) {
-      entryAnimation.current?.cancel();
       if (reduce() || !origin?.width || !origin.height) return;
-      const box = surface.getBoundingClientRect();
-      const start = {
-        transform: `translate(${origin.x - box.x}px,${origin.y - box.y}px) scale(${origin.width / box.width},${origin.height / box.height})`,
-        borderRadius: isPhone() ? "16% / 7.4%" : "12px",
-        visibility: "visible",
-      };
-      const end = { transform: "none", borderRadius: "0px", visibility: "visible" };
-      const animation = surface.animate(enter ? [start, end] : [end, start], {
-        duration: enter ? 590 : 445,
-        easing: enter ? "cubic-bezier(.24,.76,.18,1)" : "cubic-bezier(.32,.04,.14,1)",
+      const scene = main.current!.querySelector<HTMLElement>(".scene")!;
+      const { width, height } = surface.getBoundingClientRect();
+      const scale = Math.max(width / origin.width, height / origin.height) * 1.008;
+      const x = width / 2 - (origin.x + origin.width / 2) * scale;
+      const y = height / 2 - (origin.y + origin.height / 2) * scale;
+      const timing: KeyframeAnimationOptions = {
+        duration: enter ? 735 : 620,
+        direction: enter ? "normal" : "reverse",
+        easing: "cubic-bezier(.42,0,.15,1)",
         fill: "both",
-      });
-      entryAnimation.current = animation;
-      animation.onfinish = () => {
-        if (entryAnimation.current === animation) entryAnimation.current = null;
-        animation.cancel();
+      };
+      // Advance through the whole scene. Switch to live controls only once
+      // the glass fills the viewport, without stretching the phone frame.
+      const dolly = scene.animate(
+        [{ transform: "none" }, { transform: `translate3d(${x}px,${y}px,0) scale(${scale})` }],
+        timing,
+      );
+      const reveal = surface.animate(
+        [
+          { opacity: 0, visibility: "visible" },
+          { opacity: 0, visibility: "visible", offset: 0.74 },
+          { opacity: 1, visibility: "visible" },
+        ],
+        timing,
+      );
+      phoneAnimations.current = [dolly, reveal];
+      reveal.onfinish = () => {
+        if (!phoneAnimations.current.includes(reveal)) return;
+        dolly.cancel();
+        reveal.cancel();
+        phoneAnimations.current = [];
       };
     }
 
+    phoneAnimations.current.forEach((a) => a.cancel());
+    phoneAnimations.current = [];
     const machine = main.current!.querySelector<HTMLButtonElement>(
       isPhone() ? ".phone-body" : ".machine",
     )!;
@@ -157,8 +199,6 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
         preventScroll: true,
       });
     } else {
-      entryAnimation.current?.cancel();
-      entryAnimation.current = null;
       entryOrigin.current = null;
       if (!lastTrigger.current) {
         wasFocused.current = false;
@@ -167,8 +207,9 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
       if (main.current?.dataset.closed !== "true") {
         if (isPhone()) animateCamera(screenBox(), false);
         else camera.current?.exit();
-      }
-      lastTrigger.current?.focus({ preventScroll: true });
+      } else camera.current?.clear();
+      if (!scrollingOut.current) lastTrigger.current?.focus({ preventScroll: true });
+      scrollingOut.current = false;
       lastTrigger.current = null;
     }
     wasFocused.current = focused;
@@ -249,7 +290,7 @@ export function Room({ projects, panels }: { projects: Project[]; panels: Panels
     }
   }
   function open() {
-    if (swiped.current || spilling) return;
+    if (swiped.current || spilling || main.current?.hasAttribute("data-opening")) return;
     if (closed && !isPhone()) {
       fold(false);
     } else if (!isPhone() && camera.current) {

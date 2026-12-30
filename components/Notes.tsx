@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, useImperativeHandle, type Ref } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useImperativeHandle, type Ref } from "react";
 import { FormatTools, NoteText, TaskProgress } from "./NoteText";
 import { readNote, syncChecks } from "@/lib/note-format";
-import type { Note, FormatLine } from "@/worker";
+import type { Note, FormatLine, Visibility } from "@/worker";
 import { AppArt, DesktopIcon, type DesktopSymbol } from "./DesktopArt";
 
-type Collection = { notes: Note[]; unlocked: boolean };
+type Collection = { notes: Note[]; unlocked: boolean; expiresAt?: number };
 class LoginRequired extends Error {}
 export type NotesGuard = { canClose: () => boolean };
 type Action = "unlock" | "lock" | "save" | "delete";
@@ -68,6 +68,10 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
   const [needle, search] = useState("");
   const [selected, select] = useState<string | null>(null);
   const [draft, write] = useState("");
+  const [visibility, setVisibility] = useState<Visibility>("private");
+  const [seed, setSeed] = useState<Note>();
+  const paused = useRef<Note | undefined>(undefined);
+  const channel = useRef<BroadcastChannel | null>(null);
   const [format, setFormat] = useState<FormatLine[]>();
   const [editing, edit] = useState(false);
   const [detail, showDetail] = useState(false);
@@ -78,7 +82,8 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
   const active = notes.find((n) => n.id === selected);
   const dirty =
     editing &&
-    (draft !== (active?.text ?? "") ||
+    (visibility !== (active?.visibility ?? "private") ||
+      draft !== (active?.text ?? "") ||
       (!!draft && JSON.stringify(format) !== JSON.stringify(active?.format)));
   const canSave = !!draft.trim() && draft.length <= 10000 && !pending;
   useImperativeHandle(guard, () => ({
@@ -107,6 +112,50 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
     showDetail(!!id);
     report("");
   };
+  function lockEditor(keepDraft: boolean) {
+    paused.current =
+      keepDraft && dirty
+        ? { id: active?.id ?? "", updated: active?.updated ?? 0, text: draft, format, visibility }
+        : undefined;
+    composeAfterLogin.current = false;
+    update((old) => ({
+      unlocked: false,
+      notes: old.notes.filter((n) => n.visibility === "public"),
+    }));
+    setSeed(undefined);
+    write("");
+    setFormat(undefined);
+    setVisibility("private");
+    search("");
+    collapse(false);
+    showNote(null);
+    ask(null);
+    if (paused.current) report("Buka akses editor untuk melanjutkan draf.");
+  }
+  const onSessionEnd = useEffectEvent(() => {
+    if (unlocked) lockEditor(true);
+  });
+  useEffect(() => {
+    if (!unlocked || !collection.expiresAt) return;
+    const until = collection.expiresAt;
+    const timer = window.setTimeout(() => onSessionEnd(), Math.max(0, until - Date.now()));
+    const check = () => {
+      if (Date.now() >= until) onSessionEnd();
+    };
+    document.addEventListener("visibilitychange", check);
+    if (typeof BroadcastChannel !== "undefined") {
+      channel.current = new BroadcastChannel("julia-notes");
+      channel.current.onmessage = (e) => {
+        if (e.data === "lock") onSessionEnd();
+      };
+    }
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", check);
+      channel.current?.close();
+      channel.current = null;
+    };
+  }, [unlocked, collection.expiresAt]);
   useEffect(() => {
     const controller = new AbortController();
     request(undefined, controller.signal)
@@ -142,12 +191,14 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
     }
     startEditing(note);
   }
-  function startEditing(note?: Note) {
+  function startEditing(note?: Note, initial = note) {
     search("");
     report("");
     select(note?.id ?? null);
-    write(note?.text ?? "");
-    setFormat(note?.format);
+    setSeed(initial);
+    setVisibility(initial?.visibility ?? "private");
+    write(initial?.text ?? "");
+    setFormat(initial?.format);
     edit(true);
     showDetail(true);
   }
@@ -165,14 +216,28 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
               updated: active?.updated,
               text: action === "save" ? draft : undefined,
               format: action === "save" ? format : undefined,
+              visibility: action === "save" ? visibility : undefined,
             }
           : {}),
       });
-      update(action === "unlock" && editing ? { ...collection, unlocked: true } : data);
+      if (action === "lock") {
+        channel.current?.postMessage("lock");
+        lockEditor(false);
+      }
+      update(data);
       ask(null);
-      if (action === "unlock" && composeAfterLogin.current) {
+      if (action === "unlock" && paused.current) {
+        const draft = paused.current;
+        paused.current = undefined;
+        const original = data.notes.find((n) => n.id === draft.id && n.updated === draft.updated);
+        startEditing(original, original ? draft : { ...draft, visibility: "private" });
+        if (draft.id && !original)
+          report("Versi asli berubah. Draf dibuka sebagai salinan privat.");
+      } else if (action === "unlock" && composeAfterLogin.current) {
         composeAfterLogin.current = false;
         startEditing();
+      } else if (action === "unlock" && !active) {
+        select(data.notes[0]?.id ?? null);
       }
       if (action === "save") {
         showNote(data.notes[0].id);
@@ -185,7 +250,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
       }
     } catch (err) {
       if (err instanceof LoginRequired && action !== "unlock") {
-        composeAfterLogin.current = false;
+        lockEditor(true);
         ask("unlock");
       }
       report(err instanceof Error ? err.message : "Tidak dapat terhubung.");
@@ -248,7 +313,12 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
           >
             <DesktopIcon name="sidebar" />
           </button>
-          <button className="notes-back" aria-label="Daftar catatan" onClick={back}>
+          <button
+            data-back={detail}
+            className="notes-back"
+            aria-label="Daftar catatan"
+            onClick={back}
+          >
             <DesktopIcon name="left" />
           </button>
           <span>
@@ -294,7 +364,7 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
               Batal
             </button>
             <button className="note-save" disabled={!canSave} onClick={() => void run("save")}>
-              Simpan
+              {visibility === "public" && active?.visibility !== "public" ? "Terbitkan" : "Simpan"}
             </button>
           </div>
         ) : (
@@ -332,8 +402,8 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
                     {new Date(note.updated).toLocaleDateString("id-ID")}　{body.join(" ")}
                   </span>
                   <small>
-                    <DesktopIcon name="folder" />
-                    Catatan
+                    <DesktopIcon name={note.visibility === "private" ? "lock" : "folder"} />
+                    {unlocked ? (note.visibility === "private" ? "Privat" : "Publik") : "Catatan"}
                   </small>
                 </button>
               </div>
@@ -347,7 +417,29 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
           )}
         </aside>
         <section className="note-paper" key={selected ?? "new"}>
-          {active && <time>{displayDate(active.updated)}</time>}
+          {editing ? (
+            <div className="note-access" role="group" aria-label="Akses catatan">
+              {(["private", "public"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={visibility === value}
+                  disabled={pending}
+                  onClick={() => setVisibility(value)}
+                >
+                  <DesktopIcon name={value === "private" ? "lock" : "globe"} />
+                  {value === "private" ? "Privat" : "Publik"}
+                </button>
+              ))}
+            </div>
+          ) : (
+            active && (
+              <time>
+                {active.visibility === "private" && "Privat · "}
+                {displayDate(active.updated)}
+              </time>
+            )
+          )}
           <TaskProgress format={editing ? format : active?.format} />
           {editing ? (
             <>
@@ -396,10 +488,14 @@ export default function Notes({ guard, close }: { guard: Ref<NotesGuard>; close:
                 }}
                 onDrop={(e) => e.preventDefault()}
               >
-                <NoteText note={active} editing />
+                <NoteText note={seed} editing />
               </div>
               <small className="note-foot">
-                Dapat dibaca semua pengunjung.
+                <span aria-live="polite">
+                  {visibility === "private"
+                    ? "Hanya dengan kode akses."
+                    : "Semua pengunjung bisa membaca."}
+                </span>
                 <span role={draft.length > 10000 ? "alert" : undefined}>
                   {draft.length.toLocaleString("id-ID")} / 10.000
                 </span>

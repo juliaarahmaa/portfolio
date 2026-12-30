@@ -1,9 +1,10 @@
 # MacBook asset inventory
 
-217 files, 271,522,169 bytes. 85 files are at least 200,000 bytes each. This inventory includes public files, local fonts, licenses and app icons. Build output and local tooling are excluded. Source references do not imply an initial page request. The previous room and original high-resolution sources have been retained.
+220 files, 272,004,079 bytes. 86 files are at least 200,000 bytes each. This inventory includes public files, local fonts, licenses and app icons. Build output and local tooling are excluded. Source references do not imply an initial page request. The previous room and original high-resolution sources have been retained.
 
 | Path | Bytes | Referenced by | Review |
 | --- | ---: | --- | --- |
+| app/apple-icon.png | 11,894 | app/layout.tsx, Next.js file convention | Clover for iOS, rendered from app/icon.svg |
 | app/bricolage-wall.woff2 | 1,584 | No direct reference |  |
 | app/bricolage.woff2 | 40,908 | app/layout.tsx |  |
 | app/bricolagegrotesque-OFL.txt | 4,403 | Font license, keep with font |  |
@@ -12,7 +13,7 @@
 | app/cormorant-OFL.txt | 4,387 | Font license, keep with font |  |
 | app/cormorant-monitor.woff2 | 1,968 | No direct reference |  |
 | app/cormorant.woff2 | 37,640 | No direct reference |  |
-| app/favicon.ico | 10,215 | Next.js file convention |  |
+| app/favicon.ico | 25,245 | Next.js file convention | Clover in five sizes, rendered from app/icon.svg |
 | app/ibmplexmono-OFL.txt | 4,456 | Font license, keep with font |  |
 | app/icon.svg | 792 | Next.js file convention, app/phone.css |  |
 | app/instrument-wall.woff2 | 2,180 | No direct reference |  |
@@ -151,6 +152,7 @@
 | public/atelier.webp | 181,132 | components/RoomView.tsx | Previous room, inactive |
 | public/calf-smile.webp | 17,418 | components/DeskProps.tsx |  |
 | public/calf.webp | 17,626 | app/page.tsx, components/DeskProps.tsx |  |
+| public/clover-96.png | 6,423 | app/layout.tsx | 96 × 96 search icon, rendered from app/icon.svg |
 | public/campaign-zis-dan-kurban-1.webp | 175,412 | content/projects/campaign-zis-dan-kurban.json |  |
 | public/campaign-zis-dan-kurban-2.webp | 79,784 | content/projects/campaign-zis-dan-kurban.json |  |
 | public/campaign-zis-dan-kurban-3.webp | 78,786 | content/projects/campaign-zis-dan-kurban.json |  |
@@ -165,7 +167,7 @@
 | public/feed-highlight-story-instagram-2.webp | 50,434 | content/projects/feed-highlight-story-instagram.json |  |
 | public/feed-highlight-story-instagram-3.webp | 89,976 | content/projects/feed-highlight-story-instagram.json |  |
 | public/feed-highlight-story-instagram.webp | 43,908 | content/projects/feed-highlight-story-instagram.json |  |
-| public/julia.webp | 45,894 | components/Hero.tsx, components/Polaroid.tsx, components/DeskProps.tsx, components/About.tsx, components/Settings.tsx, components/Contact.tsx, scripts/render-studio.py |  |
+| public/julia.webp | 45,894 | app/layout.tsx, components/Hero.tsx, components/Polaroid.tsx, components/DeskProps.tsx, components/About.tsx, components/Settings.tsx, components/Contact.tsx, scripts/render-studio.py |  |
 | public/keys.svg | 18,685 | app/room.css | Keyboard texture from scripts/desk-assets.mjs |
 | public/kika.svg | 668 | components/DeskProps.tsx, components/Experience.tsx (redrawn from supplied sample) |  |
 | public/konten-bright-scholarship-1.webp | 168,786 | content/projects/konten-bright-scholarship.json |  |
@@ -199,6 +201,7 @@
 | public/merchandise-mousepad-yearbook.webp | 40,262 | content/projects/merchandise-mousepad-yearbook.json |  |
 | public/milk-tea.webp | 17,834 | No direct reference |  |
 | public/mobile.webp | 207,658 | No direct reference | Over 200 kB (check poster/cover) |
+| public/portfolio-julia.png | 448,563 | app/layout.tsx, app/opengraph-image.tsx | 1200 × 630 desktop capture for search and sharing. Not fetched on entry. |
 | public/portrait.glb | 55,596 | lib/roomScene.ts | Previous room, inactive |
 | public/publikasi-kegiatan-organisasi-1.webp | 145,960 | content/projects/publikasi-kegiatan-organisasi.json |  |
 | public/publikasi-kegiatan-organisasi-2.webp | 159,256 | content/projects/publikasi-kegiatan-organisasi.json |  |

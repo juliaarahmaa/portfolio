@@ -22,6 +22,9 @@ const text = localFont({
 const description =
   "Portofolio Julia Rahma Utami, graphic & social media designer asal Bogor. Lihat karya campaign sosial, edukasi, event, dan cetak, lalu hubungi Julia.";
 
+const preview = "/portfolio-julia.png";
+const previewAlt = "Meja kerja Julia Rahma Utami dengan portofolio di layar MacBook";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: {
@@ -41,7 +44,12 @@ export const metadata: Metadata = {
     "Bogor",
   ],
   alternates: { canonical: "/" },
+  icons: {
+    icon: [{ url: "/clover-96.png", sizes: "96x96", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
+    images: [{ url: preview, width: 1200, height: 630, alt: previewAlt }],
     type: "website",
     locale: "id_ID",
     url: "/",
@@ -51,10 +59,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    images: [preview],
     title: "Julia Rahma Utami — Graphic & Social Media Designer",
     description,
   },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
 };
 
 export const viewport: Viewport = {
@@ -65,6 +74,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  image: new URL("/julia.webp", site.siteUrl).href,
   jobTitle: [site.role, position],
   worksFor: { "@type": "Organization", name: employer },
   email: `mailto:${site.email}`,
@@ -81,6 +91,20 @@ const personJsonLd = {
   sameAs: [site.linkedin, site.github, site.portfolioUrl],
 };
 
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  url: site.siteUrl,
+  name: "Portofolio Julia Rahma Utami",
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: new URL(preview, site.siteUrl).href,
+    width: 1200,
+    height: 630,
+    caption: previewAlt,
+  },
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${display.variable} ${text.variable}`}>
@@ -91,7 +115,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, pageJsonLd]) }}
         />
       </body>
     </html>

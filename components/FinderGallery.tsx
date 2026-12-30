@@ -111,9 +111,9 @@ export function FinderGallery({ projects, project, choose }: GalleryProps) {
         )}
         <p>{project.organization}</p>
         <p>{project.period}</p>
-        <a href={"/karya/" + project.slug} target="_blank" rel="noopener noreferrer">
+        <button type="button" data-project={project.slug}>
           Detail karya <DesktopIcon name="external" />
-        </a>
+        </button>
       </div>
       <div className="photo-strip" ref={strip} role="group" aria-label="Pilih karya">
         {projects.map((p) => (

@@ -64,9 +64,10 @@ export default function Home() {
           <ul>
             {projects.map((item) => (
               <li key={item.slug}>
-                <a className="link" href={"/karya/" + item.slug}>
-                  {item.title}
-                </a>
+                <details>
+                  <summary>{item.title}</summary>
+                  <p>{item.summary}</p>
+                </details>
               </li>
             ))}
           </ul>

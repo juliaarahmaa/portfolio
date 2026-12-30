@@ -1,6 +1,7 @@
 .phone-stand,
 .ios-screen,
 .studio .ios-home,
+.ios-navigation,
 .phone-action {
   display: none;
 }
@@ -11,13 +12,16 @@
     --phone-steel: #aca8a5;
     --phone-glass: #141415;
     --phone-status: max(44px, env(safe-area-inset-top));
-    --phone-bottom: max(28px, env(safe-area-inset-bottom));
+    --phone-bottom: max(48px, calc(env(safe-area-inset-bottom) + 28px));
   }
   .studio::after {
     top: calc(var(--axis) - var(--w) * 0.3);
   }
   .rig,
   .mac-action,
+  /* The phone on the stand already shows the home screen. Lay out the
+     interactive copy on first entry and keep it mounted for later visits. */
+  .studio .desktop[data-entered="false"],
   .studio .desktop :is(.menu-bar, .app-dock, .folders, .user-tile) {
     display: none;
   }
@@ -535,7 +539,7 @@
     height: 5px;
     background: var(--mac-ink);
     border-radius: 6px;
-    margin-bottom: 8px;
+    margin-bottom: max(8px, env(safe-area-inset-bottom) * 0.5);
   }
 }
 @media (max-width: 700px) and (max-aspect-ratio: 1/1) and (min-aspect-ratio: 3/5) {
@@ -568,5 +572,185 @@
   }
   .studio .cow {
     --size: 31cqw;
+  }
+}
+
+.app-stack,
+.task-card {
+  display: contents;
+}
+@media (max-width: 700px) {
+  .ios-navigation {
+    position: absolute;
+    z-index: 24;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    inset: auto 0 0;
+    height: var(--phone-bottom);
+    padding: 0 10px;
+    color: white;
+    text-shadow: 0 1px 4px #231711;
+  }
+  .studio .ios-navigation :is(.ios-back, .ios-recents) {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 550;
+    font-size: 15px;
+    letter-spacing: -0.025em;
+    text-shadow: inherit;
+  }
+  .ios-navigation svg {
+    filter: drop-shadow(0 1px 2px #221412aa);
+  }
+  .ios-back svg {
+    margin-left: -5px;
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.35;
+  }
+  .ios-navigation button:active {
+    opacity: 0.52;
+  }
+  .ios-navigation .ios-home i {
+    background: currentColor;
+    box-shadow: 0 0 4px #1511144d;
+  }
+  .desktop[data-window="true"] .ios-navigation {
+    color: var(--mac-blue);
+    text-shadow: none;
+    background: var(--pane);
+  }
+  .desktop[data-window="true"] .ios-navigation svg {
+    filter: none;
+  }
+  .desktop[data-window="true"] .ios-home i {
+    background: var(--mac-ink);
+    box-shadow: none;
+  }
+  .desktop[data-switching="true"] .ios-icons {
+    opacity: 0;
+    scale: 0.91;
+  }
+  .desktop[data-switching="true"] .app-stack {
+    display: flex;
+    position: absolute;
+    z-index: 12;
+    inset: 0;
+    align-items: center;
+    padding: var(--phone-status) 12% var(--phone-bottom);
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    background: rgb(22 16 21/0.37);
+    backdrop-filter: blur(14px) saturate(1.25);
+  }
+  .desktop[data-switching="true"] .ios-status {
+    color: white;
+  }
+  .desktop[data-switching="true"] .task-card {
+    display: block;
+    position: relative;
+    flex: 0 0 100%;
+    height: 76%;
+    scroll-snap-align: center;
+    translate: 0 var(--pull, 0px);
+    border-radius: 24px;
+    box-shadow: var(--mac-shadow);
+    isolation: isolate;
+    animation: show-task 0.37s var(--lift);
+  }
+  .desktop[data-switching="true"] .task-card[data-closing="true"] {
+    pointer-events: none;
+    animation: hide-task 0.32s cubic-bezier(0.4, 0, 0.7, 0.4) forwards;
+  }
+  .studio .desktop[data-switching="true"] .task-card .mac-window {
+    inset: 0 auto auto 0 !important;
+    width: calc(100% / 0.76);
+    height: calc(100% / 0.76);
+    scale: 1;
+    translate: none;
+    transform: scale(0.76) !important;
+    transform-origin: 0 0;
+    opacity: 1 !important;
+    border-radius: 32px !important;
+    pointer-events: none;
+  }
+  .desktop[data-switching="true"] .files[data-min="true"] {
+    visibility: visible;
+    transform: none;
+    opacity: 1;
+  }
+  .task-resume,
+  .task-dismiss {
+    position: absolute;
+    z-index: 15;
+    color: white;
+    touch-action: pan-x;
+  }
+  .task-resume {
+    inset: 0;
+    border-radius: inherit;
+  }
+  .task-resume > span {
+    position: absolute;
+    left: 6px;
+    bottom: calc(100% + 10px);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    font-weight: 590;
+    text-shadow: 0 1px 5px #100c09b3;
+  }
+  .task-resume .dock-art {
+    font-size: 29px;
+  }
+  .task-dismiss {
+    right: -4px;
+    bottom: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .task-dismiss svg {
+    width: 25px;
+    height: 25px;
+    background: #19171970;
+    border-radius: 50%;
+    padding: 4px;
+  }
+  .studio .task-resume:focus-visible {
+    outline: 2px solid var(--mac-white);
+    outline-offset: 3px;
+  }
+}
+@keyframes show-task {
+  from {
+    opacity: 0;
+    transform: scale(1.12) translateY(16px);
+  }
+}
+@keyframes hide-task {
+  to {
+    opacity: 0;
+    transform: translateY(-110dvh);
+  }
+}
+@media (max-width: 700px) and (max-height: 535px) {
+  .desktop[data-switching="true"] .app-stack {
+    padding-top: calc(var(--phone-status) + 35px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop[data-switching="true"] .task-card,
+  .desktop[data-switching="true"] .task-card[data-closing="true"] {
+    animation: none;
   }
 }

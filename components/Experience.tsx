@@ -27,9 +27,9 @@ export function Experience({ entries }: { entries: ExperienceEntry[] }) {
       body: (
         <div className="pin">
           {project?.cover && (
-            <a href={"/karya/" + project.slug} target="_blank" rel="noopener noreferrer">
+            <button type="button" data-project={project.slug}>
               <Image width="320" height="320" unoptimized src={project.cover} alt={project.title} />
-            </a>
+            </button>
           )}
           <div>
             <small>{entry.period}</small>
@@ -51,7 +51,7 @@ export function Experience({ entries }: { entries: ExperienceEntry[] }) {
           <strong>{employer}</strong>
         </p>
       </div>
-      <SmoothDetails firstOpen items={organizations} />
+      <SmoothDetails items={organizations} />
     </section>
   );
 }

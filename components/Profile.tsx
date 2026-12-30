@@ -36,7 +36,12 @@ export function Profile({ active, panels, home, navigate }: Props) {
       <div className="filebar">
         {active ? (
           <>
-            <button aria-label="Kembali ke Berkas Julia" className="files-home" onClick={home}>
+            <button
+              data-back="true"
+              aria-label="Kembali ke Berkas Julia"
+              className="files-home"
+              onClick={home}
+            >
               <DesktopIcon name="left" />
             </button>
             <CategoryPicker

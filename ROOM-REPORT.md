@@ -2,13 +2,41 @@
 
 ## Pembaruan 30 Desember 2026
 
-- Klik MacBook atau gulir ke bawah untuk mendekati layar seperti pada [portofolio Elsa Cai](https://elsacai.com/). Gulir ke atas atau tekan Esc untuk membatalkan gerakan sebelum masuk. Petunjuk berpanah ke bawah mulai memudar setelah sepuluh detik.
-- Saat halaman dimuat, jeli turun ke meja dan memantul. Opsi pengurangan gerak menonaktifkan animasi ini. Kursor mengubah perspektif bidang meja dan pencahayaan latar. Posisi semua benda serta bentuk keyboard tetap. Ketika mendekat lewat scroll, sudut pandang terkunci. Profil muncul dari ikon Kontak setelah kamera tiba.
+- Klik MacBook atau gulir ke bawah untuk mendekati layar seperti pada [portofolio Elsa Cai](https://elsacai.com/). Gulir ke atas untuk menjauh, termasuk setelah masuk. Saat membaca isi jendela, gulir akan kembali ke awal dokumen dahulu. Setelah itu, lanjutkan menggulir untuk kembali ke meja. Aplikasi yang terbuka tetap terlihat di MacBook. Petunjuk berpanah ke bawah mulai memudar setelah sepuluh detik.
+- Saat halaman dimuat, jeli turun ke meja dan memantul. Opsi pengurangan gerak menonaktifkan animasi ini. Kursor mengubah sudut pandang kamera. Meja, posisi benda, dan bentuk keyboard tetap. Saat memperbesar layar, kamera menghadap lurus. Profil muncul dari ikon Kontak setelah kamera tiba.
+- Saat MacBook dibuka kembali, ikon dan jendela muncul setelah engsel selesai bergerak. Area wallpaper di belakang baterai, Wi-Fi, dan jam menyesuaikan kontras dengan mode terang atau gelap.
+- Pengalaman menampilkan pekerjaan sekarang. Rincian YBM BRILiaN dan organisasi lain mulai dalam keadaan tertutup.
+- Di Catatan, pilih **Privat** atau **Publik**. Catatan baru dimulai sebagai privat. Tanpa kode editor, server hanya mengirim catatan publik. Catatan yang sudah terbit sebelum adanya pilihan akses tetap publik.
 - CV meratakan teks kedua sisi pada setiap bagian, termasuk daftar pengalaman. Nama dan kontak tetap di tengah.
 - Seret sudut kanan bawah jendela Mac untuk mengatur ukurannya. Dari papan ketik, fokuskan pegangan lalu tekan panah. Tahan Shift untuk langkah lebih besar. Jendela iPhone tetap memenuhi layar.
 - Toolbar Catatan menyediakan pintasan format dan daftar tugas. Status centang ikut tersimpan di berkas teks. Menu **Aa** menyediakan judul, tajuk, subjudul, isi, kutipan, daftar berpoin dan bernomor, coretan, tiga warna sorotan, serta penghapus format karakter. Lihat [panduan pemformatan Catatan di Mac](https://support.apple.com/guide/notes/format-notes-apd1955d3b21/mac).
 
-Pemeriksaan lokal menggunakan Chrome melalui Playwright pada lebar 360, 768, 1024 dan 1440 piksel. Pengujian Catatan mencakup penyuntingan lewat sentuhan dalam mode gelap, penyimpanan dan pembukaan kembali dari sesi pengunjung. Pengujian meja mencakup penangkapan jeli saat memantul, navigasi papan ketik, pembatalan zoom, waktu hilangnya petunjuk, dan posisi cipratan saat kursor berpindah setelah MacBook menyala kembali. Angka Lighthouse pada laporan sebelumnya berasal dari versi terdahulu.
+Pemeriksaan lokal menggunakan Chrome melalui Playwright pada lebar 360, 768, 1024 dan 1440 piksel. Pengujian Catatan mencakup penyuntingan lewat sentuhan dalam mode gelap, penyimpanan dan pembukaan kembali dari sesi pengunjung. Pengujian meja mencakup penangkapan jeli saat memantul, navigasi papan ketik, pembatalan zoom, waktu hilangnya petunjuk, dan posisi cipratan saat kursor berpindah setelah MacBook menyala kembali. Di sesi editor dan pengunjung terpisah, pengujian pada lebar 360, 768 dan 1440 piksel mencakup penyimpanan privat, penerbitan, pengembalian ke privat, dan penguncian editor.
+
+### Lighthouse pada build terbaru
+
+Lighthouse 12.8.2 menguji beranda hasil ekspor melalui Wrangler lokal. Tabel menampilkan median masing-masing metrik dari tiga pengujian per profil. Skor tiap pengujian dicantumkan berurutan agar variasinya terlihat.
+
+| Profil | Performa | Tiga skor performa | Aksesibilitas | Praktik terbaik | SEO | LCP | CLS | TBT |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 86 | 82, 86, 91 | 100 | 100 | 100 | 3,91 dtk | 0 | 124 ms |
+| Desktop | 98 | 98, 100, 98 | 100 | 100 | 100 | 0,89 dtk | 0 | 19 ms |
+
+LCP mobile melampaui target 2,5 detik. Elemen terbesar adalah wallpaper iPhone. Penundaan render menyumbang 67–83% dari LCP, dan penghitungan tata letak memakan waktu paling banyak pada utas utama. Lighthouse memberi peringatan CPU lambat pada dua pengujian mobile. Skor desktop bervariasi bersama waktu pemuatan dan waktu pemblokiran. INP pengguna nyata memerlukan data kunjungan. TBT di tabel adalah hasil pengukuran lab.
+
+Chrome dengan emulasi sentuhan menjadi dasar pengujian iPhone. Pengujian mencakup tujuh aplikasi, membuka kembali tab Safari dari daftar aplikasi terbaru, usapan tepi kiri, menutup kartu, dan masuk kembali dari meja. Pengujian MacBook memeriksa visibilitas ikon selama gerakan engsel, gulir dua arah, fokus keyboard, serta membuka dan menutup tujuh aplikasi tanpa kesalahan konsol. Simulasi kedaluwarsa sesi editor menyembunyikan draf dan memulihkannya sesudah autentikasi ulang.
+
+### Navigasi iPhone
+
+Ketuk iPhone untuk mendekati layar. Tombol **Kembali** dan usapan ke kanan dari tepi kiri membantu kembali dari detail ke tampilan sebelumnya. Garis bawah membawa pengunjung ke layar utama. Pilih **Meja** di kiri bawah untuk keluar.
+
+Usap ke atas dari garis bawah lalu tahan atau ketuk ikon dua jendela di kanan bawah untuk melihat aplikasi terbaru. Geser ke samping, ketuk kartu untuk melanjutkan, atau usap kartu ke atas untuk menutup. Polanya mengacu pada [panduan berpindah aplikasi iPhone](https://support.apple.com/en-us/118408).
+
+### Halaman lama dan hasil pencarian
+
+Detail karya terbuka di tab Safari dalam portofolio. Ekspor hanya mencantumkan beranda di sitemap. Keempat belas URL lama di bawah `/karya/` mengembalikan HTTP 404 di pratinjau Cloudflare lokal. Pengujian juga mencakup variasi garis miring akhir dan ekstensi HTML pada URL TechTalk. Tidak ada aset karya yang dihapus.
+
+Ikon semanggi tersedia dalam format ICO dan PNG. Metadata pratinjau memakai [tangkapan meja Julia](public/portfolio-julia.png). Setelah publikasi, mesin pencari perlu merayapi ulang URL lama dan beranda. Google menentukan kapan perubahan muncul serta gambar yang ditampilkan. Lihat panduan Google tentang [respons HTTP](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes), [favicon](https://developers.google.com/search/docs/appearance/favicon-in-search), dan [gambar di hasil pencarian](https://developers.google.com/search/docs/appearance/google-images).
 
 ## Pembaruan 29 Desember 2026
 

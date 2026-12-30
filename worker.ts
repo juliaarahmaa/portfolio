@@ -12,7 +12,14 @@ const paragraphStyles = [
 // Run lengths use UTF-16 offsets, like browser selections. The low four bits are
 // bold, italic, underline and strike. The next two select the highlight colour.
 export type FormatLine = [(typeof paragraphStyles)[number], [length: number, mask: number][]];
-export type Note = { id: string; text: string; updated: number; format?: FormatLine[] };
+export type Visibility = "public" | "private";
+export type Note = {
+  id: string;
+  text: string;
+  updated: number;
+  format?: FormatLine[];
+  visibility: Visibility;
+};
 
 function validFormat(text: string, format: unknown): format is FormatLine[] {
   const lines = text.split("\n");
@@ -95,11 +102,12 @@ async function handle(request: Request, env: Secrets, store: Store) {
       .find((c) => c.startsWith(cookieName + "="))
       ?.slice(cookieName.length + 1) ?? "";
   const [expiry, signature] = token.split(".");
+  let expiresAt = Number(expiry);
   const session = (expiry: string) => "session:" + expiry + ":" + code;
   let unlocked =
     !!key &&
     /^\d{13}\.[\da-f]{64}$/.test(token) &&
-    Number(expiry) > Date.now() &&
+    expiresAt > Date.now() &&
     (await verify(
       session(expiry),
       Uint8Array.from(signature.match(/../g)!, (pair) => parseInt(pair, 16)),
@@ -145,7 +153,8 @@ async function handle(request: Request, env: Secrets, store: Store) {
         !(await verify("code:" + command.code, await sign("code:" + code)))
       )
         return reply({ error: "Kode akses salah." }, 401);
-      const until = String(Date.now() + lifetime * 1000);
+      expiresAt = Date.now() + lifetime * 1000;
+      const until = String(expiresAt);
       const mac = await sign(session(until));
       setCookie = cookie(
         until + "." + Array.from(mac, (b) => b.toString(16).padStart(2, "0")).join(""),
@@ -164,7 +173,12 @@ async function handle(request: Request, env: Secrets, store: Store) {
   const notes: Note[] = contents
     .split("\n")
     .filter(Boolean)
-    .map((line) => JSON.parse(line));
+    .map((line) => {
+      // Notes saved before access options existed were explicitly public.
+      const note: Note = JSON.parse(line);
+      if (note.visibility === undefined) note.visibility = "public";
+      return note;
+    });
   if (command.action === "save" || command.action === "delete") {
     const { id, updated, text, format } = command;
     const index = notes.findIndex((n) => n.id === id);
@@ -178,8 +192,13 @@ async function handle(request: Request, env: Secrets, store: Store) {
       (index < 0 || notes[index].updated !== updated)
     )
       return conflict();
+    const previous = notes[index];
     if (index >= 0) notes.splice(index, 1);
     if (command.action === "save") {
+      const visibility =
+        command.visibility === undefined ? (previous?.visibility ?? "private") : command.visibility;
+      if (visibility !== "private" && visibility !== "public")
+        return reply({ error: "Pilih akses Privat atau Publik." }, 400);
       if (typeof text !== "string" || !text.trim() || text.length > 10000)
         return reply({ error: "Isi catatan harus 1 hingga 10.000 karakter." }, 400);
       if (format !== undefined && !validFormat(text, format))
@@ -188,14 +207,21 @@ async function handle(request: Request, env: Secrets, store: Store) {
         id: typeof id === "string" ? id : crypto.randomUUID(),
         text: format ? text : text.trim(),
         format,
-        updated: Date.now(),
+        visibility,
+        updated: Math.max(Date.now(), (previous?.updated ?? 0) + 1),
       });
     }
     const data = notes.map((note) => JSON.stringify(note)).join("\n");
     if (data.length > 2000000) return reply({ error: "Berkas catatan penuh." }, 413);
     if (!(await store.write(data, version))) return conflict();
   }
-  return reply({ notes, unlocked }, 200, setCookie);
+  return reply(
+    unlocked
+      ? { notes, unlocked, expiresAt }
+      : { notes: notes.filter((note) => note.visibility === "public"), unlocked },
+    200,
+    setCookie,
+  );
 }
 
 export async function notesAPI(request: Request, env: Secrets, store: Store) {

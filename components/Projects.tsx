@@ -17,7 +17,7 @@ import {
 } from "./DesktopArt";
 import { MacWindow, type WindowState } from "./MacWindow";
 import { Avatar, Settings, type ThemeProps } from "./Settings";
-import { PhoneScreen, isPhone } from "./Phone";
+import { PhoneScreen, TaskControls, isPhone } from "./Phone";
 import type { NotesGuard } from "./Notes";
 import { Reader } from "./Reader";
 
@@ -103,6 +103,10 @@ export function Projects({
 }: Props) {
   const noteGuard = useRef<NotesGuard>(null);
   const [windows, setWindows] = useState<WindowState[]>([]);
+  const [switching, setSwitching] = useState(false);
+  const [source, setSource] = useState<MacApp | null>(null);
+  const edge = useRef<{ x: number; y: number } | null>(null);
+  const stack = useRef<HTMLDivElement>(null);
   const [fileSection, selectFile] = useState<keyof Panels | null>(null);
   const [request, read] = useState<{ slug: string } | null>(null);
   const [filter, setFilter] = useState<Filter>(null);
@@ -110,13 +114,17 @@ export function Projects({
   const [lastSection, rememberSection] = useState<Destination | null | undefined>(undefined);
   const [entered, setEntered] = useState(false);
   const front = windows.filter((w) => w.mode === "open").at(-1)?.app;
-  function open(app: MacApp) {
+  const hasApps = windows.some((w) => w.mode !== "closing");
+  if (switching && (!focused || !windows.length)) setSwitching(false);
+  function open(app: MacApp, origin?: DOMRect) {
     const phone = isPhone();
+    setSwitching(false);
+    if (phone) setSource(front && front !== app ? front : null);
     setWindows((list) => [
       ...list
         .filter((w) => w.app !== app)
         .map((w): WindowState => (phone && w.mode === "open" ? { ...w, mode: "mini" } : w)),
-      { app, mode: "open" },
+      { app, mode: "open", origin },
     ]);
   }
   function mode(app: MacApp, value: WindowState["mode"], confirmed = false) {
@@ -125,9 +133,33 @@ export function Projects({
       app === "notes" &&
       value === "closing" &&
       noteGuard.current?.canClose() === false
-    )
+    ) {
+      if (switching) open("notes");
       return;
+    }
     setWindows((list) => list.map((w) => (w.app === app ? { ...w, mode: value } : w)));
+  }
+  function home() {
+    setSwitching(false);
+    setSource(null);
+    if (front) mode(front, "mini");
+  }
+  function back() {
+    if (switching) return home();
+    if (!front) return leave();
+    const current = stack.current?.querySelector<HTMLElement>('.mac-window[data-front="true"]');
+    const up = current?.querySelector<HTMLButtonElement>("[data-back=true]");
+    if (up) return up.click();
+    if (source && windows.some((w) => w.app === source && w.mode === "mini")) {
+      open(source);
+      setSource(null);
+      return;
+    }
+    home();
+  }
+  function recents() {
+    home();
+    setSwitching(true);
   }
   function remove(app: MacApp) {
     setWindows((list) => list.filter((w) => w.app !== app || w.mode !== "closing"));
@@ -161,6 +193,8 @@ export function Projects({
   useEffect(() => {
     const media = matchMedia("(max-width: 700px)");
     function resize() {
+      setSwitching(false);
+      setSource(null);
       if (media.matches)
         setWindows((list) => list.map((w) => (w.mode === "open" ? { ...w, mode: "mini" } : w)));
     }
@@ -171,6 +205,14 @@ export function Projects({
       window.removeEventListener("portfolio:filter", onFilter);
     };
   }, []);
+  useEffect(() => {
+    if (switching && stack.current) {
+      stack.current.scrollLeft = 0;
+      stack.current
+        .querySelector<HTMLButtonElement>('[data-first="true"] .task-resume')
+        ?.focus({ preventScroll: true });
+    }
+  }, [switching]);
   function content({ app, mode: state }: WindowState) {
     const close = () => mode(app, "closing");
     switch (app) {
@@ -225,8 +267,33 @@ export function Projects({
     <section
       className="desktop"
       aria-label="Desktop Julia"
+      data-entered={entered}
       data-window={!!front}
+      data-switching={switching}
+      onTouchStartCapture={(e) => {
+        const touch = e.touches[0];
+        edge.current =
+          isPhone() && !switching && touch.clientX < 24 && e.touches.length === 1
+            ? { x: touch.clientX, y: touch.clientY }
+            : null;
+      }}
+      onTouchCancelCapture={() => {
+        edge.current = null;
+      }}
+      onTouchEndCapture={(e) => {
+        const start = edge.current;
+        edge.current = null;
+        if (!start || document.querySelector("dialog[open]")) return;
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        if (dx > 70 && dx > 1.6 * Math.abs(touch.clientY - start.y)) back();
+      }}
       onKeyDown={(e) => {
+        if (e.key === "Escape" && switching && !e.defaultPrevented) {
+          e.stopPropagation();
+          home();
+          return;
+        }
         if (
           e.key === "Escape" &&
           front &&
@@ -234,13 +301,21 @@ export function Projects({
           !document.querySelector("dialog[open]")
         ) {
           e.stopPropagation();
-          mode(front, isPhone() ? "mini" : "closing");
+          if (isPhone()) back();
+          else mode(front, "closing");
         }
       }}
       onClick={(e) => {
         if (e.defaultPrevented || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
         if (e.target === e.currentTarget && front) {
           setWindows((list) => list.map((w) => (w.mode === "open" ? { ...w, mode: "mini" } : w)));
+          return;
+        }
+        const project = (e.target as Element).closest<HTMLElement>("[data-project]")?.dataset
+          .project;
+        if (project) {
+          read({ slug: project });
+          open("browser");
           return;
         }
         const link = (e.target as Element).closest("a");
@@ -252,20 +327,16 @@ export function Projects({
           navigate(dest);
           return;
         }
-        const project = projects.find((item) => href === "/karya/" + item.slug);
-        if (project) {
-          e.preventDefault();
-          read({ slug: project.slug });
-          open("browser");
-        }
       }}
     >
       <PhoneScreen
         open={open}
         leave={leave}
-        home={() => {
-          if (front) mode(front, "mini");
-        }}
+        home={home}
+        back={back}
+        switching={switching}
+        recents={recents}
+        hasApps={hasApps}
         cv={() => navigate("cv")}
         active={!!front}
       />
@@ -308,24 +379,48 @@ export function Projects({
           <span>CV Julia</span>
         </button>
       </div>
-      {dockApps.map((app) => {
-        const layer = windows.findIndex((w) => w.app === app);
-        const state = windows[layer];
-        return state ? (
-          <MacWindow
-            key={app}
-            state={state}
-            title={titles[app]}
-            front={front === app}
-            layer={layer}
-            raise={() => open(app)}
-            onMode={(value) => mode(app, value)}
-            remove={() => remove(app)}
-          >
-            {content(state)}
-          </MacWindow>
-        ) : null;
-      })}
+      <div
+        ref={stack}
+        className="app-stack"
+        role={switching ? "group" : undefined}
+        aria-label={switching ? "Aplikasi terbaru" : undefined}
+        onClick={(e) => {
+          if (switching && e.target === e.currentTarget) home();
+        }}
+      >
+        {dockApps.map((app) => {
+          const layer = windows.findIndex((w) => w.app === app);
+          const state = windows[layer];
+          return state ? (
+            <div
+              className="task-card"
+              key={app}
+              style={{ order: windows.length - layer }}
+              data-first={layer === windows.length - 1}
+              data-closing={state.mode === "closing"}
+            >
+              <MacWindow
+                state={state}
+                title={titles[app]}
+                front={front === app}
+                layer={layer}
+                raise={() => open(app)}
+                onMode={(value) => mode(app, value)}
+                remove={() => remove(app)}
+              >
+                {content(state)}
+              </MacWindow>
+              {switching && state.mode !== "closing" && (
+                <TaskControls
+                  app={app}
+                  resume={(rect) => open(app, rect)}
+                  dismiss={() => mode(app, "closing")}
+                />
+              )}
+            </div>
+          ) : null;
+        })}
+      </div>
       <nav className="app-dock" aria-label="Dock">
         {dockApps.map((app) => (
           <button
